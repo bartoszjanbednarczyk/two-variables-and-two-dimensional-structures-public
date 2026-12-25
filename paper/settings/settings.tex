@@ -1,0 +1,52 @@
+\usepackage[abbreviations,british]{foreign} %
+\usepackage{booktabs} %
+\usepackage{colortbl} %
+\newcommand{\myqed}{\hfill{$\clubsuit$}}
+
+\usepackage{tikz}
+\usepackage{todonotes}
+\usepackage{xspace}
+
+\usepackage{mathtools} %
+\theoremstyle{plain}
+\newtheorem*{theorem*}{Theorem} %
+\newtheorem*{lemma*}{Lemma} %
+\newtheorem*{observation*}{Observation} %
+\newtheorem*{proposition*}{Proposition} %
+\newtheorem*{fact*}{Fact} %
+\newtheorem{fact}[theorem]{Fact}
+\crefname{fact}{Fact}{Facts}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/claim/begin}{\crefalias{theorem}{claim}}
+\AddToHook{env/fact/begin}{\crefalias{theorem}{fact}}
+\AddToHook{env/observation/begin}{\crefalias{theorem}{observation}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/remark/begin}{\crefalias{theorem}{remark}}
+\AddToHook{env/conjecture/begin}{\crefalias{theorem}{conjecture}}
+\AddToHook{env/exercise/begin}{\crefalias{theorem}{exercise}}
+\AddToHook{env/note/begin}{\crefalias{theorem}{note}}
+
+\makeatletter
+\def\desclabel#1#2{\begingroup
+\def\@currentlabel{#1}%
+\protected@edef\cref@currentlabel{[desclabel][][]#1}%
+#1\label{#2}\endgroup
+}
+\makeatother
+\crefname{desclabel}{condition}{conditions}
+\Crefname{desclabel}{Condition}{Conditions}
+
+\DeclareMathAlphabet{\mathdutchcal}{U}{dutchcal}{m}{n}
+\SetMathAlphabet{\mathdutchcal}{bold}{U}{dutchcal}{b}{n}
+\DeclareMathAlphabet{\mathdutchbcal}{U}{dutchcal}{b}{n}
+
+\usepackage{bbe-tikz}
+\input{graphics/fo2-tikz}
+
+\usepackage[style=american]{csquotes} %
+\makeatletter
+\def\@cite#1#2{[{#1\if@tempswa ,~#2\fi}]}
+\makeatother

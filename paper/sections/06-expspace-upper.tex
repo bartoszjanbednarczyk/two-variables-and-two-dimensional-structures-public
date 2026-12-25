@@ -1,0 +1,611 @@
+\section{Processing Lines:
+An \texorpdfstring{$\ExpSpace$}{ExpSpace} Upper Bound}
+\label{sec:upper-bound}
+
+\newcommand{\wst}[2]{\mathrm{wst}^{#1}(#2)}  %
+\newcommand{\pro}[2]{\mathrm{pl}^{#1}(#2)}   %
+\newcommand{\bx}{\mathbf{x}}                 %
+\newcommand{\opp}[1]{\bar{#1}}               %
+
+\noindent We now add the successor of one of the two linear orders.
+Without auxiliary binary symbols, the resulting problem lies
+in~$\ExpSpace$~\cite[Thm.~3.1]{SchwentickZ12}, whereas with them only a
+$\TwoNExpTime$ upper bound was known~\cite[Thm.~7]{ZeumeH16}.
+Zeume and Harwath conjectured that $\ExpSpace$ suffices~\cite[\S4]{ZeumeH16},
+and we confirm~this.
+
+% lax begin Lax238815.ExpspaceMembership
+\begin{theorem}\label{thm:expspace-membership}
+  The finite satisfiability problem for
+  $\FOt[\set{\lesseq_1, \pS_1, \lesseq_2}]$ is in~$\ExpSpace$, even over
+  signatures with arbitrary auxiliary~symbols.
+\end{theorem}
+% lax end
+
+\noindent Swapping the two orders, we work with
+$\FOt[\set{\lesseq_1, \lesseq_2, \pS_2}]$ instead, where the successor belongs
+to the vertical order~$\lesseq_2$.
+We follow the plane-sweep approach of Schwentick and
+Zeume~\cite[\S3.3]{SchwentickZ12}: a horizontal line sweeps a model bottom-up,
+and an algorithm guesses, line by line, a description of what the line sees,
+checking consecutive lines only.
+With auxiliary binary symbols around, such a description has to be a
+substructure of the model, as in the profiles of Zeume and
+Harwath~\cite[proof of Lem.~8]{ZeumeH16}, but it must also keep the witnesses
+that elements have on the other side of the line.
+The crux is to keep the size of these substructures exponential
+(Lemma~\ref{lem:small-lines}) and to glue them back into a model
+(Lemma~\ref{lem:lines-imply-sat}).
+So let $\varphi$ be an $\FOt[\set{\lesseq_1, \lesseq_2, \pS_2}]$-sentence in
+Scott normal form~(Fact~\ref{fact:scott}), with universal conjunct~$\chi$ and
+existential conjuncts $\chi_1, \ldots, \chi_m$.
+
+\subparagraph*{Processing lines.}
+Picture a horizontal line just above an element~$\ela$ of a model: the elements
+below it, $\ela$~included, count as \emph{processed}, and those above it as
+\emph{to be processed}.
+A processing line records what the sweep has to remember at this point.
+We define it in terms of~$\varphi$ alone, and extract one from every element of
+a model afterwards.
+% lax begin Lax238815.ProcessingLine
+Given a finite structure~$\lambda$ with domain~$\domP$ and linear
+orders~$\lesseq_1, \lesseq_2$, and an element $\ela \in \domP$, we split~$\domP$
+into
+$\domP^{\downarrow} \deff
+\set{\elb \in \domP \mid \lambda \models \elb \lesseq_2 \ela}$ and
+$\domP^{\uparrow} \deff
+\set{\elb \in \domP \mid \lambda \models \ela \less_2 \elb}$.
+For $\rmX \subseteq \domP$, the sets $\min(\rmX)$ and~$\max(\rmX)$ consist of
+the $m{+}1$ leftmost and the $m{+}1$ rightmost elements of~$\rmX$, respectively,
+or all of~$\rmX$ if it is smaller; and
+$\rmX(\alpha) \deff \set{\elb \in \rmX \mid \tp{\lambda}{\elb} = \alpha}$ for
+$\alpha \in \tpone{\varphi}$.
+
+\begin{definition}\label{def:processing-line}
+  A \emph{processing line} is a finite structure~$\lambda$ over the signature
+  of~$\varphi$, with domain~$\domP$, equipped with a \emph{distinguished
+  element}~$\ela \in \domP$, with sets $\domB^{\delta,\eta} \subseteq \domP$ for
+  $\delta \in \set{\downarrow, \uparrow}$ and $\eta \in \set{\min, \max}$, whose
+  union we call $\domB$, and, for every $\elb \in \domP$, with a \emph{partial
+  witness set} $\wst{\lambda}{\elb} \subseteq \domP \setminus \set{\elb}$ of at
+  most~$m$ \emph{recorded witnesses} of~$\elb$, such that:
+  \begin{description}
+    \item[\desclabel{\textup{(L1)}}{cond:validity}
+      \textup{Local validity.}]
+      Both $\lesseq_1$ and~$\lesseq_2$ are linear orders, every realised
+      $1$-type entails~$\chi(\varx, \varx)$, and every realised $2$-type
+      entails~$\chi(\varx, \vary)$.
+      Every $\pS_2$-edge points to the immediate successor in the local
+      $\lesseq_2$-order, but elements need not have an $\pS_2$-successor or
+      $\pS_2$-predecessor.
+    \item[\desclabel{\textup{(L2)}}{cond:extremal}
+      \textup{Extremal elements.}]
+      $\domB^{\delta,\eta}(\alpha) = \eta(\domP^{\delta}(\alpha))$ for
+      all~$\alpha$, $\delta$ and~$\eta$ (read as an operator).
+    \item[\desclabel{\textup{(L3)}}{cond:witnesses}
+      \textup{Witnesses at the distinguished element.}]
+      At the distinguished element all demands are served: for every
+      $t \leqslant m$, some $\elw \in \wst{\lambda}{\ela}$ satisfies
+      $\lambda \models \chi_t[\ela, \elw]$.
+  \end{description}
+\end{definition}
+% lax end
+
+\noindent Intuitively, $\domP^{\downarrow}$ holds processed elements, whilst
+$\domP^{\uparrow}$ holds elements to be processed.
+The \emph{extremal} sets $\domB^{\delta,\eta}$ hold the $m{+}1$ leftmost and
+rightmost elements of every $1$-type on either side of the line, much like the
+royal court of Section~\ref{sec:one-order-one-succ}.
+In the sequel we write
+$\domB^{\delta} \deff \domB^{\delta,\min} \cup \domB^{\delta,\max}$.
+
+\subparagraph*{Lines of a model.}
+% lax begin Lax238815.LinesOfModel
+Let $\strA \models \varphi$.
+A \emph{witnessing set} of $\ela \in \domA$ is a set
+$\rmU \subseteq \domA \setminus \set{\ela}$ such that, for every
+$t \leqslant m$, some $\elw \in \rmU$ satisfies
+$\strA \models \chi_t[\ela, \elw]$.
+Without loss of generality, we assume that each $\elw \in \rmU$ serves some
+demand.
+For every~$\ela$, we fix a witnessing set~$\wst{\strA}{\ela}$ of size at
+most~$m$, and call its elements \emph{the witnesses} of~$\ela$.
+Now fix $\ela \in \domA$.
+An element~$\elb$ is \emph{below} the line of~$\ela$ if $\elb \lesseq_2 \ela$,
+and \emph{above} it otherwise.
+Note that $\ela$ itself lies below its line, whilst its $\pS_2$-successor, if
+any, lies above it.
+We collect the elements below and above the line in $\domA_{\ela}^{\downarrow}$
+and~$\domA_{\ela}^{\uparrow}$.
+For $\delta \in \set{\downarrow, \uparrow}$ write
+$\domA_{\ela}^{\delta}(\alpha)$ for the elements of $1$-type~$\alpha$ in
+$\domA_{\ela}^{\delta}$, with types taken in~$\strA$.
+For all~$\alpha$, $\delta$ and~$\eta \in \set{\min, \max}$, let
+$\domB_{\ela}^{\delta,\eta}(\alpha) \deff \eta(\domA_{\ela}^{\delta}(\alpha))$,
+with extrema taken in~$\strA$; let $\domB_{\ela}^{\delta,\eta}$ be their union
+over~$\alpha$, and $\domB_{\ela}$ the union over~$\delta$ and~$\eta$.
+Write $\opp{\delta}$ for the direction opposite to~$\delta$.
+For both~$\delta$, define the \emph{exceptional} sets
+$\domC_{\ela}^{\delta,\times} \deff
+\set{\elb \in \domA_{\ela}^{\opp{\delta}} \mid
+\wst{\strA}{\elb} \cap (\domA_{\ela}^{\delta} \setminus \domB_{\ela})
+\neq \emptyset}$ and
+$\domC_{\ela}^{\delta,\mathrm{wst}} \deff
+\bigl(\bigcup_{\elb \in \domC_{\ela}^{\delta,\times}} \wst{\strA}{\elb}\bigr)
+\cap (\domA_{\ela}^{\delta} \setminus \domB_{\ela})$.
+Let $\domC_{\ela}$ be the union of the four sets $\domC_{\ela}^{\delta,\times}$
+and~$\domC_{\ela}^{\delta,\mathrm{wst}}$.
+Informally, the elements in~$\domC_{\ela}^{\delta,\times}$ are those whose
+chosen witnesses across the line, on the side~$\delta$, cannot all be found
+among the extrema in~$\domB_{\ela}$.
+The set~$\domC_{\ela}^{\delta,\mathrm{wst}}$ collects these exceptional
+witnesses.
+So $\domB_{\ela}^{\downarrow,\min}(\alpha)$ holds the $m{+}1$ leftmost elements
+of $1$-type~$\alpha$ below the line, and $\domC_{\ela}^{\downarrow,\times}$
+holds the elements above the line that have a witness $\elw \notin \domB_{\ela}$
+below it.
+Let $\domP_{\ela}$ be the union of~$\set{\ela}$, its $\pS_2$-neighbours,
+$\wst{\strA}{\ela}$, $\domB_{\ela}$ and~$\domC_{\ela}$.
+The \emph{processing line} $\pro{\strA}{\ela}$ of~$\ela$ is the substructure
+of~$\strA$ induced by $\domP_{\ela}$, equipped with the distinguished
+element~$\ela$, the sets $\domB_{\ela}^{\delta,\eta}$, and the partial witness
+sets $\wst{\pro{\strA}{\ela}}{\elb} \deff \wst{\strA}{\elb} \cap \domP_{\ela}$.
+% lax end
+It is easy to verify that every element of a model of~$\varphi$ gives rise to a
+processing~line (Lemma~\ref{lem:model-line}).
+In general, the sets~$\domC_{\ela}$ may be as large as the model itself.
+The next lemma shrinks all lines to exponential size by rewiring.
+If~$\eld$ has a non-extremal witness~$\elv$ across the line, then some extremal
+element of the same $1$-type lies on the same side of~$\eld$ as~$\elv$ in both
+orders, and we can use it instead of~$\elv$, with the $2$-type
+of~$(\eld, \elv)$.
+This works for all but exponentially many~$\eld$.
+% lax begin Lax238815.LineBound
+Put $\rmM \deff 2m(m{+}1)|\tpone{\varphi}| + 1$ and
+$\rmL \deff 3 + m + 4(m{+}1)|\tpone{\varphi}| + 2(m{+}1)|\tpone{\varphi}|\rmM$,
+both in~$2^{O(|\varphi|)}$.
+% lax end
+
+% lax begin Lax238815.SmallLines
+\begin{lemma}\label{lem:small-lines}
+  Let $\strA \models \varphi$.
+  Then there is a structure $\strA^{*} \models \varphi$ over the same domain,
+  with the same orders and $1$-types, together with witnessing sets for it, such
+  that, for each $\ela \in \domA$, the line~$\pro{\strA^{*}}{\ela}$ has at
+  most~$\rmL$~elements.
+\end{lemma}
+% lax end
+% lax begin Lax238815Proofs.SmallLines
+\begin{proof}
+We shrink the model-defined sets~$\domC_{\ela}^{\delta,\times}$ one line after
+another by rewiring witnesses into extremal sets, and then check that the sets
+for other elements do not grow.
+
+\emph{Shrinking one line.}
+Fix $\ela \in \domA$ and $\alpha \in \tpone{\varphi}$, and let
+$\elb_1, \ldots, \elb_k$ be the elements of~$\domC_{\ela}^{\downarrow,\times}$
+of $1$-type~$\alpha$.
+Each of them lies above the line and has a witness below it
+outside~$\domB_{\ela}$.
+We rewire witnesses one by one until at most $\rmM$ of the~$\elb_j$ remain
+in~$\domC_{\ela}^{\downarrow,\times}$.
+The set~$\domB_{\ela}^{\downarrow}$ has at most $2(m{+}1)|\tpone{\varphi}|$
+elements, so at most $\rmM{-}1$ of the~$\elb_j$ are witnesses of elements
+of~$\domB_{\ela}^{\downarrow}$.
+Let $\eld_1, \ldots, \eld_r$ be the~$\elb_j$ that are neither such witnesses nor
+the $\pS_2$-successor of~$\ela$; we spare the latter since we are about to
+redefine $2$-types, which must not create or destroy $\pS_2$-edges.
+Consider such a~$\eld$ and a witness~$\elv$ of~$\eld$ below the line.
+If $\elv \in \domB_{\ela}$, we leave it alone.
+Otherwise, say $\elv \less_1 \eld$.
+(The case $\eld \less_1 \elv$ is symmetric, with rightmost instead of leftmost
+elements.)
+As $\elv \notin \domB_{\ela}$, the set
+$\domB_{\ela}^{\downarrow,\min}(\tp{\strA}{\elv})$ consists of $m{+}1$ elements
+to the left of~$\elv$, at most $m$ of which are witnesses of~$\eld$.
+So we can pick one, say~$\ele$, that is not, give $(\eld, \ele)$ the $2$-type
+of~$(\eld, \elv)$, and fix $\ele$ instead of~$\elv$ as a witness of~$\eld$.
+Notice that this operation is legal: $\ele$ and~$\elv$ have the same $1$-type,
+both lie to the left of and below~$\eld$, and neither is close to~$\eld$, as
+$\eld$ lies above the $\pS_2$-successor of~$\ela$.
+So the orders survive, the imposed $2$-type was realised before and hence
+entails~$\chi$, and no witness is lost: $\ele$ was no witness of~$\eld$, and
+$\eld$ is no witness of~$\ele \in \domB_{\ela}^{\downarrow}$ by the choice of
+the~$\eld_j$.
+Doing so for all~$\eld_j$ and all their witnesses below the line of~$\ela$, and
+then for all~$\alpha$, we obtain $\strA' \models \varphi$ in which
+$|\domC_{\ela}^{\downarrow,\times}| \leqslant |\tpone{\varphi}| \cdot \rmM$.
+The analogous construction for~$\domC_{\ela}^{\uparrow,\times}$, applied
+to~$\strA'$ and discounting~$\ela$ from $\elb_1, \ldots, \elb_k$ instead of its
+successor, yields $\strA'' \models \varphi$ in which both sets
+$\domC_{\ela}^{\delta,\times}$ are bounded as given above.
+As also
+$|\domC_{\ela}^{\delta,\mathrm{wst}}| \leqslant
+m|\domC_{\ela}^{\delta,\times}|$, the line of~$\ela$ in~$\strA''$ has at most
+$\rmL$~elements: besides~$\domC_{\ela}$, it contains only~$\ela$, at most two
+$\pS_2$-neighbours, at most $m$~witnesses, and at most
+$4(m{+}1)|\tpone{\varphi}|$ extremal elements.
+
+\emph{Other exceptional sets do not grow.}
+The sets~$\domB$ depend only on $1$-types and orders, which have not changed.
+Only the elements~$\eld$ removed from
+$\domC_{\ela}^{\downarrow,\times} \cup \domC_{\ela}^{\uparrow,\times}$ above
+change their witnesses, so it suffices to show that no such~$\eld$ enters
+$\domC_{\ela'}^{\downarrow,\times}$ or~$\domC_{\ela'}^{\uparrow,\times}$ for any
+$\ela' \neq \ela$.
+Let $\ela' \less_2 \ela$.
+(The case $\ela \less_2 \ela'$ is symmetric.)
+The elements below the line of~$\ela'$ are among those below the line of~$\ela$,
+and the elements above the line of~$\ela$ are among those above the line
+of~$\ela'$.
+Hence an element below the line of~$\ela'$ that lies in~$\domB_{\ela}$ lies
+in~$\domB_{\ela'}$, and an element above the line of~$\ela$
+outside~$\domB_{\ela}$ lies outside~$\domB_{\ela'}$.
+If $\eld$ is above the line of~$\ela$, then its witnesses below the line
+of~$\ela'$ now lie in~$\domB_{\ela}$, hence in~$\domB_{\ela'}$, and so
+$\eld \notin \domC_{\ela'}^{\downarrow,\times}$.
+If $\eld$ is below the line of~$\ela$ but above that of~$\ela'$, then only its
+witnesses above the line of~$\ela$ changed, and these do not matter
+for~$\domC_{\ela'}^{\downarrow,\times}$.
+Finally, if $\eld$ is below the line of~$\ela'$ and now lies
+in~$\domC_{\ela'}^{\uparrow,\times}$, then it did so before: in~$\strA$, it had
+a witness above the line of~$\ela$ outside~$\domB_{\ela}$, hence
+outside~$\domB_{\ela'}$.
+
+\emph{All lines at once.}
+We treat the elements of~$\domA$ one by one, each time in the current model.
+Since no step enlarges the sets $\domC_{\ela}^{\delta,\times}$ for the elements
+treated before, all lines of the resulting $\strA^{*} \models \varphi$ have at
+most $\rmL$~elements, by the same count.
+\end{proof}
+% lax end
+
+\subparagraph*{Gluing lines.}
+A sweep visits the lines of a model bottom-up, so consecutive lines have to fit
+together (see Figure~\ref{fig:processing-lines}).
+% lax begin Lax238815.GluingRules
+For a sequence $\lambda_1, \ldots, \lambda_k$ of processing lines, we attach the
+index~$i$ to the data of~$\lambda_i$, writing $\domP_i$, $\ela_i$,
+$\domB_i^{\delta,\eta}(\alpha)$, and so on, and take $\min$ and~$\max$ in the
+line indexed by the $\domB$-set in their argument.
+A line is \emph{initial} if $\domP^{\downarrow} = \set{\ela}$, and \emph{final}
+if $\domP^{\uparrow} = \emptyset$.
+
+\input{graphics/fig-processing-lines.tex}
+
+\begin{definition}\label{def:gluing-rules}
+  A sequence $\lambda_1, \ldots, \lambda_k$ of processing lines satisfies the
+  \emph{gluing rules} if $\lambda_1$ is initial, $\lambda_k$ is final, and the
+  following hold for all~$i < k$:
+  \begin{description}
+    \item[\desclabel{\textup{(G1)}}{cond:succession}
+      \textup{Line succession.}]
+      $\ela_i, \ela_{i+1} \in \domP_i \cap \domP_{i+1}$, and
+      $\pS_2(\ela_i, \ela_{i+1})$ holds in both $\lambda_i$ and~$\lambda_{i+1}$.
+    \item[\desclabel{\textup{(G2)}}{cond:agreement}
+      \textup{Agreement and witness continuity.}]
+      Both $\lambda_i$ and~$\lambda_{i+1}$ induce the same substructure on
+      $\domP_i \cap\nobreak \domP_{i+1}$, and
+      $\wst{\lambda_i}{\elb} \cap \domP_{i+1} =
+      \wst{\lambda_{i+1}}{\elb} \cap \domP_i$ for all
+      $\elb \in \domP_i \cap \domP_{i+1}$.
+    \item[\desclabel{\textup{(G3)}}{cond:persistence}
+      \textup{Persistence of elements.}]
+      $\domP_i^{\uparrow} \setminus \set{\ela_{i+1}} \subseteq
+      \domP_{i+1}^{\uparrow}$ and
+      $\domP_{i+1}^{\downarrow} \setminus \set{\ela_{i+1}} \subseteq
+      \domP_i^{\downarrow}$.
+    \item[\desclabel{\textup{(G4)}}{cond:update}
+      \textup{Extremal element update.}]
+      For $\alpha \in \tpone{\varphi}$, let
+      $\rmT_{i,\alpha} \deff \set{\ela_{i+1}}$ if
+      $\tp{\lambda_i}{\ela_{i+1}} = \alpha$, and
+      $\rmT_{i,\alpha} \deff \emptyset$ otherwise.
+      Then, for both~$\eta \in \set{\min, \max}$, when read as an operator,
+      \[
+        \domB_{i+1}^{\downarrow,\eta}(\alpha) =
+        \eta\bigl(\domB_i^{\downarrow,\eta}(\alpha) \cup
+        \rmT_{i,\alpha}\bigr)
+        \quad \text{and} \quad
+        \domB_i^{\uparrow,\eta}(\alpha) =
+        \eta\bigl(\domB_{i+1}^{\uparrow,\eta}(\alpha) \cup
+        \rmT_{i,\alpha}\bigr).
+      \]
+  \end{description}
+\end{definition}
+% lax end
+
+\noindent Intuitively, \ref{cond:succession} moves the line up
+past~$\ela_{i+1}$, \ref{cond:agreement} and~\ref{cond:persistence} make
+consecutive lines describe the same model, with $\ela_{i+1}$ the only element
+crossing the line, and~\ref{cond:update} updates the extremal sets as
+$\ela_{i+1}$~crosses (see $\elb$ and~$\elc$ in
+Figure~\ref{fig:processing-lines}).
+
+\subparagraph*{Model-induced lines.}
+As expected, the lines of a model satisfy the gluing~rules, so \emph{if
+$\varphi$ has a finite model, then some sequence of processing lines satisfies
+them} (Lemma~\ref{lem:sat-implies-lines}).
+Fix a finite $\strA \models \varphi$ and its witnessing sets.
+Recall that, for $\ela \in \domA$, the set $\domP_{\ela}$ consists of~$\ela$,
+its $\pS_2$-neighbours, the witnesses $\wst{\strA}{\ela}$, and the elements of
+$\domB_{\ela} \cup \domC_{\ela}$.
+
+% lax begin Lax238815.ModelLine
+\begin{lemma}\label{lem:model-line}
+  For every $\ela \in \domA$, the structure $\pro{\strA}{\ela}$ is a processing
+  line.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.ModelLine
+\begin{proof}
+Fix~$\ela$ and put $\lambda \deff \pro{\strA}{\ela}$ and
+$\domP \deff \domP_{\ela}$.
+Note that $\domP^{\delta} = \domP \cap \domA_{\ela}^{\delta}$.
+All types and orders of~$\lambda$ are inherited from~$\strA$, and every retained
+$\pS_2$-edge joins consecutive elements in~$\strA$, and hence also in~$\lambda$.
+This establishes~\ref{cond:validity}.
+For~\ref{cond:extremal}, fix $\alpha$, $\delta$ and~$\eta$.
+Since $\domB_{\ela}^{\delta,\eta}(\alpha) = \eta(\domA_{\ela}^{\delta}(\alpha))$
+lies in~$\domP$, restricting to~$\domP$ leaves these $m{+}1$ extrema unchanged.
+Hence $\eta(\domP^{\delta}(\alpha)) = \domB_{\ela}^{\delta,\eta}(\alpha)$.
+Finally, for~\ref{cond:witnesses},
+$\wst{\lambda}{\ela}=\wst{\strA}{\ela}$, and the underlying structure
+of~$\lambda$ is $\strA \restr \domP$.
+As the $\chi_t$ are quantifier-free, these witnesses still serve all
+demands of~$\ela$.
+\end{proof}
+% lax end
+
+% lax begin Lax238815.ModelGluing
+\begin{lemma}\label{lem:model-gluing}
+  Let $\ela_1 \less_2 \cdots \less_2 \ela_k$ be an enumeration of~$\domA$, and
+  set $\lambda_i \deff \pro{\strA}{\ela_i}$ for all~$i$.
+  Then~$\lambda_1,\ldots,\lambda_k$ satisfy
+  the~gluing~rules.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.ModelGluing
+\begin{proof}
+The first and last lines are initial and final, as $\ela_1$ is bottommost
+and~$\ela_k$ topmost.
+Fix~$i<k$ and put $\els \deff \ela_{i+1}$.
+Write $\domC_j^{\delta,\times}$ and~$\domC_j^{\delta,\mathrm{wst}}$ for the
+model-defined sets $\domC_{\ela_j}^{\delta,\times}$
+and~$\domC_{\ela_j}^{\delta,\mathrm{wst}}$.
+Only~$\els$ changes sides between the two lines.
+
+\emph{Succession and extrema.}
+The element~$\els$ is the $\pS_2$-successor of~$\ela_i$ in~$\strA$.
+Both lines contain these elements and inherit their $\pS_2$-edge,
+giving~\ref{cond:succession}.
+For both $\eta \in \set{\min,\max}$ and any finite ordered set~$\rmX$,
+$\eta(\rmX) = \eta(\eta(\rmX))$ and
+$\eta(\rmX \cup \set{\els}) = \eta(\eta(\rmX) \cup \set{\els})$.
+On both sides of the two lines, the second identity for the $1$-type of~$\els$
+and the first for all other $1$-types give~\ref{cond:update}.
+
+\emph{Persistence.}
+Deleting~$\els$ preserves every other extremal element, while adding it
+cannot make a non-extremal element extremal.
+Consider $\elb \in \domP_i^{\uparrow} \setminus \set{\els}$.
+If it is extremal, it remains so in $\lambda_{i+1}$.
+Now, if $\elb$ is a witness of~$\ela_i$ or of an element
+of~$\domC_i^{\uparrow,\times}$, it lies in~$\domB_{i+1}$ or
+$\domC_{i+1}^{\uparrow,\mathrm{wst}}$.
+Lastly, if $\elb \in \domC_i^{\downarrow,\times}$, its non-extremal witness
+below the first line remains non-extremal below the second, so
+$\elb \in \domC_{i+1}^{\downarrow,\times}$.
+These cases exhaust~$\domP_i^{\uparrow} \setminus \set{\els}$ and prove the
+first inclusion in~\ref{cond:persistence}.
+
+Conversely, let $\elb \in \domP_{i+1}^{\downarrow} \setminus \set{\els}$.
+An extremal element stays extremal when~$\els$ is removed.
+Now, if $\elb$ is a witness of~$\els$ or of an element
+of~$\domC_{i+1}^{\downarrow,\times}$, it lies in~$\domB_i$
+or~$\domC_i^{\downarrow,\mathrm{wst}}$.
+And again, if $\elb \in \domC_{i+1}^{\uparrow,\times}$, its non-extremal witness
+above the line of $\lambda_{i+1}$ remains non-extremal above the line of
+$\lambda_i$.
+Thus, $\elb \in \domC_i^{\uparrow,\times}$.
+Finally, by definition, $\ela_i \in \domP_i$.
+These cases exhaust~$\domP_{i+1}^{\downarrow} \setminus \set{\els}$ and prove
+the second inclusion.
+
+\emph{Agreement and witnesses.}
+Both lines are induced substructures of~$\strA$, so they agree on their
+common domain.
+For $\elb \in \domP_i \cap \domP_{i+1}$, both
+$\wst{\lambda_i}{\elb} \cap \domP_{i+1}$ and
+$\wst{\lambda_{i+1}}{\elb} \cap \domP_i$ equal
+$\wst{\strA}{\elb} \cap \domP_i \cap \domP_{i+1}$.
+This proves~\ref{cond:agreement}.
+\end{proof}
+% lax end
+
+% lax begin Lax238815.SatImpliesLines
+\begin{lemma}\label{lem:sat-implies-lines}
+  If $\varphi$ has a finite model, then some sequence of processing lines, each
+  with at most~$\rmL$ elements named in~$\set{1, \ldots, 2\rmL}$, satisfies the
+  gluing~rules.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.SatImpliesLines
+\begin{proof}
+Take $\strA^{*}$ from Lemma~\ref{lem:small-lines}, let
+$\ela_1 \less_2 \cdots \less_2 \ela_k$ be its elements, and let
+$\lambda_i \deff \pro{\strA^{*}}{\ela_i}$.
+By Lemmas~\ref{lem:model-line} and~\ref{lem:model-gluing}, these are
+processing lines that satisfy the gluing rules, with at most $\rmL$~elements
+each.
+Rename their elements line by line: those of~$\lambda_1$ arbitrarily, and each
+element of $\domP_{i+1} \setminus \domP_i$ to a number unused in~$\lambda_i$
+and~$\lambda_{i+1}$; one is free, as fewer than $2\rmL$ are taken.
+The renaming is injective on every $\domP_i \cup \domP_{i+1}$, so it preserves
+the~rules.
+\end{proof}
+% lax end
+
+\noindent The converse, where we glue the lines into a model, is the main part
+of the proof.
+We use recorded witnesses only at distinguished elements, and extremal sets only
+above the~line.
+
+% lax begin Lax238815.LinesImplySat
+\begin{lemma}\label{lem:lines-imply-sat}
+  If processing lines $\lambda_1, \ldots, \lambda_k$ satisfy the gluing rules,
+  then $\varphi$ has a finite~model.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.LinesImplySat
+\begin{proof}
+We build a model~$\strA$ whose elements are the distinguished elements of
+the~lines.
+
+\emph{Renaming.}
+An \emph{interval of occurrence} of an element is a maximal interval
+$\lambda_i, \ldots, \lambda_j$ of lines containing it.
+We rename every element apart in each of its intervals of occurrence.
+That is to say, for each element~$\elb$ and each interval of occurrence
+$\lambda_i, \ldots, \lambda_j$, we replace~$\elb$ with a fresh symbol,
+say~$\elb_{i,j}$, in $\lambda_i, \ldots, \lambda_j$.
+This preserves the gluing rules, so we may speak of \emph{the} interval of
+occurrence of an~element.
+We write $\ela_i$ for the distinguished element of~$\lambda_i$.
+
+\emph{Crossings.}
+Take any distinguished element~$\ela_i$, with interval of occurrence
+$\lambda_j, \ldots, \lambda_l$.
+We claim that $\ela_i$ is below the lines of $\lambda_i, \ldots, \lambda_l$ and
+above those of $\lambda_j, \ldots, \lambda_{i-1}$.
+Indeed, $\ela_i$ is below the line of~$\lambda_i$ by definition.
+We proceed by induction on~$r$ with $i \leqslant r < l$: we have
+$\lambda_r \models \ela_i \lesseq_2 \ela_r$ by the induction hypothesis,
+$\lambda_{r} \models \pS_2(\ela_r, \ela_{r+1})$ by~\ref{cond:succession}, and
+thus $\lambda_r \models \ela_i \less_2 \ela_{r+1}$ by~\ref{cond:validity}.
+Then, by~\ref{cond:agreement}, $\lambda_{r+1} \models \ela_i \less_2 \ela_{r+1}$
+as required.
+The \enquote{above} direction is similar.
+In fact, by the above induction, the elements $\ela_1, \ldots, \ela_k$ are
+distinct.
+
+\emph{Every element is processed.}
+Every element occurring in a line is some~$\ela_i$.
+Otherwise, let $\elb \notin \set{\ela_1, \ldots, \ela_k}$ have interval
+$\lambda_i, \ldots, \lambda_j$.
+Then $\elb$ is above the lines of all of $\lambda_i, \ldots, \lambda_j$ or below
+all of them: if it were above the line of~$\lambda_l$ but below that
+of~$\lambda_{l+1}$, then~\ref{cond:persistence} would give $\elb = \ela_{l+1}$.
+A crossing from below to above is impossible too: $\elb \lesseq_2 \ela_l$
+in~$\lambda_l$ implies $\elb \less_2 \ela_{l+1}$ there by~\ref{cond:succession}
+and~\ref{cond:validity}, and hence also in~$\lambda_{l+1}$
+by~\ref{cond:agreement}.
+If $\elb$ is above all of them, then $j = k$, as by~\ref{cond:persistence} it
+can only leave the lines as~$\ela_{j+1}$, which contradicts
+$\domP_k^{\uparrow} = \emptyset$; symmetrically, if it is below all of them,
+then $i = 1$, which contradicts $\domP_1^{\downarrow} = \set{\ela_1}$.
+
+\emph{Domain and orders.}
+Let $\domA \deff \set{\ela_1, \ldots, \ela_k}$, set $\ela_i \less_2 \ela_j$ for
+all~$i < j$, so that $\pS_2$ consists of the pairs $(\ela_i, \ela_{i+1})$, and
+set $\tp{\strA}{\ela_i} \deff \tp{\lambda_i}{\ela_i}$.
+We claim the $\lesseq_2$-order defined in $\strA$ coincides with that in the
+processing lines.
+To see this, take $\ela_j, \ela_l \in \domP_i$ with $j < l$.
+If $j < i < l$, then, as argued above, $\ela_j$ is below the line of $\lambda_i$
+whilst $\ela_l$ is above it.
+Hence, $\lambda_{i} \models \ela_j \less_2 \ela_i \less_2 \ela_l$.
+By the above, $\lambda_{i} \models \neg \pS_2(\ela_j, \ela_l)$ as well.
+If $i \leqslant j < l$, we see that $\ela_l$ occurs in $\lambda_{j}$.
+Since $\ela_j$ is below the line of $\lambda_j$, whilst $\ela_l$ is above it,
+we have that $\lambda_{j} \models \ela_j \less_2 \ela_l$.
+Now, by~\ref{cond:succession}, $\lambda_{j} \models \pS_2(\ela_j, \ela_{j+1})$.
+Thus, by~\ref{cond:validity}, $\lambda_{j} \models \pS_2(\ela_j, \ela_{l})$
+exactly when $l = j{+}1$.
+The case $j < l \leqslant i$ is then symmetric.
+By~\ref{cond:agreement} this is consistent throughout all $\lambda_i$ in which
+$\ela_j$ and $\ela_l$ appear.
+
+For~$\lesseq_1$, we pick an injection $\bx \colon \domA \to \Q$ and let
+$\elb \lesseq_1 \elc$ if and only if $\bx(\elb) \leqslant \bx(\elc)$.
+We define~$\bx$ on~$\domP_1, \domP_2, \ldots$ in turn.
+When we reach~$\domP_{i+1}$, its elements placed so far are those it shares
+with~$\domP_i$, as each has a single interval of occurrence.
+They are placed in the order of~$\lambda_i$, and thus also that
+of~$\lambda_{i+1}$ by~\ref{cond:agreement}.
+As $\Q$ is dense, we can place the remaining elements of $\domP_{i+1}$ at fresh
+positions so that $\bx$ respects the order of~$\lambda_{i+1}$.
+Hence $\bx$ respects~$\lesseq_1$ in every~line.
+
+\emph{Extremal elements.}
+For all $i$, $\alpha$ and~$\eta$, the set~$\domB_i^{\downarrow,\eta}(\alpha)$
+consists of the up to $m{+}1$ leftmost ($\eta = \min$) or rightmost
+($\eta = \max$) elements of $1$-type~$\alpha$ among $\ela_1, \ldots, \ela_i$
+in~$\strA$, and $\domB_i^{\uparrow,\eta}(\alpha)$ of those among
+$\ela_{i+1}, \ldots, \ela_k$.
+This holds for $\domB_1^{\downarrow,\eta}(\alpha)$
+and~$\domB_k^{\uparrow,\eta}(\alpha)$ by~\ref{cond:extremal}, as
+$\domP_1^{\downarrow} = \set{\ela_1}$ and $\domP_k^{\uparrow} = \emptyset$, and
+propagates by induction, upwards for~$\downarrow$ and downwards for~$\uparrow$,
+using~\ref{cond:update}.
+For instance, $\domB_{i+1}^{\downarrow,\min}(\alpha)$ consists of the $m{+}1$
+leftmost elements of
+$\domB_i^{\downarrow,\min}(\alpha) \cup \rmT_{i,\alpha} \subseteq \domP_i$
+in~$\lambda_i$, \ie in~$\bx$, and hence of the $m{+}1$ leftmost elements of
+$1$-type~$\alpha$ among $\ela_1, \ldots, \ela_{i+1}$.
+
+\emph{Types of pairs.}
+Distinct elements occurring together in a line take their $2$-type from it.
+That is to say, if $\ela, \elb \in \domP_i$, then
+$\tp{\strA}{\ela, \elb} = \tp{\lambda_i}{\ela, \elb}$.
+By~\ref{cond:agreement}, this is well defined, as all lines in the intersection
+of the elements' intervals of occurrence agree on it.
+In particular, by~\ref{cond:witnesses}, each~$\ela_i$ finds in~$\lambda_i$ a
+witness $\elw \in \wst{\lambda_i}{\ela_i}$ for every~$\chi_t$, and
+by~\ref{cond:validity}, all types assigned so far entail~$\chi$.
+It remains to assign $2$-types to pairs $\ela_i, \ela_j$ with $i < j$ that never
+occur together.
+By~\ref{cond:succession}, $\ela_i$ occurs in~$\lambda_{i+1}$, and hence $\ela_j$
+does not; thus $j > i{+}1$, and $\ela_{i+1} \less_2 \ela_j$.
+Let $\alpha \deff \tp{\strA}{\ela_j}$.
+By the claim on extremal elements, $\domB_{i+1}^{\uparrow,\min}(\alpha)$ and
+$\domB_{i+1}^{\uparrow,\max}(\alpha)$ consist of $m{+}1$ elements each, all to
+the left and all to the right of~$\ela_j$, respectively.
+Pick $\elb$ from the former if $\bx(\ela_j) < \bx(\ela_i)$, and from the latter
+otherwise.
+Then $\elb$ has the $1$-type of~$\ela_j$ and lies on the same $\lesseq_1$-side
+of~$\ela_i$, and $\ela_i \less_2 \ela_{i+1} \less_2 \elb$ holds
+in~$\lambda_{i+1}$, so $\elb$ is not the $\pS_2$-successor of~$\ela_i$.
+We may therefore set
+$\tp{\strA}{\ela_i, \ela_j} \deff \tp{\lambda_{i+1}}{\ela_i, \elb}$, which
+respects the orders of~$\strA$ and, by~\ref{cond:validity}, entails~$\chi$.
+This completes~$\strA$, and we have~$\strA \models \varphi$.
+\end{proof}
+% lax end
+
+% lax begin Lax238815Proofs.ExpspaceMembership
+\begin{proof}[Proof of Theorem~\ref{thm:expspace-membership}]
+Given a sentence, we guess a run of the normal-form procedure in
+Fact~\ref{fact:scott}, with output~$\varphi$.
+We guess an initial line~$\lambda_1$ and, given~$\lambda_i$, a
+line~$\lambda_{i+1}$, each with at most $\rmL$~elements named
+in~$\set{1,\ldots,2\rmL}$,
+check~\ref{cond:validity}--\ref{cond:witnesses}
+and~\ref{cond:succession}--\ref{cond:update}, and forget~$\lambda_i$.
+We accept at a final line and reject after $2^s$~lines, where
+$s \in 2^{O(|\varphi|)}$ bits store a line: the gluing rules relate only
+consecutive lines, so a shortest sequence satisfying them repeats no line.
+\looseness=-1
+By Lemmas~\ref{lem:sat-implies-lines} and~\ref{lem:lines-imply-sat}, some run
+accepts if and only if $\varphi$ has a finite model.
+All runs halt in exponential~space.
+% lax begin Lax238815.NondeterministicSpace
+By Savitch's theorem~\cite[Thm.~1]{Savitch70}, this yields membership
+in~$\ExpSpace$.
+% lax end
+\end{proof}
+% lax end

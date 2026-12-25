@@ -1,0 +1,417 @@
+\section{Encoding Runs: Proof of Lemma~\ref{lem:runs}}\label{app:runs}
+
+\noindent The construction of~$\varphi_{\autM,u}$ and its correctness over
+configuration trees (Lemma~\ref{lem:runs-tree}) follow
+Kiero\'{n}ski~\cite[Thm.~5, pp.~1671--1676]{Kieronski06}, with his transitive
+relation~$\prec$ replaced by~$\desc$; we claim no novelty here.
+We reproduce it for the reader's convenience, and because the original contains
+a minor gap, easily repaired, and several typos, which we list first.
+The passage from configuration trees to arbitrary models of~$\phitree$ in
+which~$\desc$ is merely transitive (Lemmas~\ref{lem:pullback}
+and~\ref{lem:tree}) is straightforward.
+
+\subparagraph*{Errors in Kiero\'{n}ski's proof.}
+His transition formul{\ae} do not cover a head standing on cell~$0$.
+In his notation, $\bar{P}(x)$ and~$\bar{C}(x)$ are the position and the depth of
+a cell~$x$, which we write $\pC(\varx)$ and~$\pD(\varx)$, his predicates~$A_i$
+stand for the letters, $H$ marks the head, and $N$ holds for all cells of the
+tree.
+His formul{\ae}~$\Phi^{\mathit{exist}}_{a,q}$
+and~$\Phi^{\mathit{univ}}_{a,q}$~\cite[pp.~1674--1675]{Kieronski06}, which
+describe transitions, quantify over the cell~$y$ of a child configuration one
+to the left of the head, \ie with~$\bar{P}(x) = \bar{P}(y){+}1$.
+If the head is on cell~$0$, no such~$y$ exists, and both formul{\ae} hold
+vacuously.
+This happens already in the initial configuration, whose head is on cell~$0$
+by his~$\Phi_7$.
+His assumption that the head never moves left of its initial position does
+not help, as the formul{\ae} anchor~$y$ one cell to the left of the head for
+right moves as~well.
+Hence the children of the root configuration may carry no head at all; then
+no transition formula ever applies again, his~$\Phi_{10}$ merely copies the
+tape, and his~$\Phi_{11}$, which forbids the rejecting state, holds trivially.
+Consequently, his~$\Phi$ (with the typo in~$\Phi_4$ below corrected) is
+satisfiable whenever the initial state is not rejecting, regardless of whether
+the machine accepts, so the reduction fails as stated.
+To repair this, note that a head on cell~$0$ can only move right, so it suffices
+to add conjuncts for this case, with~$y$ on cell~$0$ as~well.
+They only look forward along~$\prec$, as his one-way guards
+require~\cite[Def.~2(3)]{Kieronski06}.
+Not being bound by this restriction, we choose a simpler version: we
+locate~$y$ at the cell under the head, and require explicitly that the cell
+receiving the head exists (see~$\psi_t$ below).
+This also treats all combinations of head moves uniformly, whereas he spells out
+only one of them~\cite[p.~1674]{Kieronski06}.
+The other issues are~minor.
+\begin{itemize}
+  \item The second conjunct of~$\Phi_4$~\cite[p.~1673]{Kieronski06} reads
+    $\bigwedge_i \forall x\, (A_i x \to \bigwedge_{i \neq j} \neg A_i x)$, which
+    empties every~$A_i$, but the first gives each cell a letter, so~$\Phi$ is
+    unsatisfiable; $\neg A_j x$ is~meant.
+  \item The left-move parts of $\Phi^{\mathit{exist}}_{a,q}$
+    and~$\Phi^{\mathit{univ}}_{a,q}$ end with
+    $\forall x\, (y \prec x \to \mathrm{Next}(y,x) \to A''y)$, which
+    writes~$a''$ into the cell receiving the head; $A''x$ is~meant.
+  \item The machine accepts or rejects exactly in the $2^{n^k}$-th
+    step~\cite[p.~1671]{Kieronski06}, but the deepest configurations of the
+    tree have number~$2^{n^k}{-}1$ (his~$\Phi_3$), so runs are cut one step
+    before they halt, and $\Phi_{11}$ never sees a halting configuration;
+    halting at step~$2^{n^k}{-}1$ is~meant.
+  \item $\Phi_6$~\cite[p.~1674]{Kieronski06} allows the head cell to carry
+    several states.
+    This is harmless, but we forbid it, as our proof reads off one state
+    per~configuration.
+  \item In the correctness proof~\cite[p.~1676]{Kieronski06}, the sequence
+    $b_0, \ldots, b_{2^{n^k}}$ should end with~$b_{2^{n^k}-1}$, the
+    transition formul{\ae} are called~$\Phi^{\mathit{exists}}_{a,q}$ instead
+    of~$\Phi^{\mathit{exist}}_{a,q}$, and \enquote{an accepting computation
+    tree of~$\mathcal{M}$ on~$w$} names the model~$\mathcal{M}$ where the
+    machine~$M$ is~meant.
+\end{itemize}
+Apart from these repairs, we deviate from his proof only in presentation.
+The run encoding works over the given tree, so it needs neither his axioms
+for its shape ($\Phi_1$--$\Phi_3$), which we adapt in~$\phitree$ instead, nor
+his auxiliary predicate~$N$.
+We also put his separate guard~$x \prec y$ into the definition
+of~$\mathrm{Next}$, and add the macro~$\fDown$.
+Finally, as the tree is given, we need not extract configurations from
+witnesses, and we derive acceptance by a bottom-up induction instead of filling
+undefined subtrees according to the transition
+function~\cite[p.~1676]{Kieronski06}.
+
+\subparagraph*{The machine.}
+% lax begin Lax238815.Machines
+Recall that $\autM$ has a single tape, which initially holds the input, and
+works in time~$2^{n^k}$ for some~$k \geqslant 1$, \ie all its computation paths
+on inputs of length~$n$ have at most that many steps.
+In every step, its head moves by one~cell.
+Let $u = u_0 \cdots u_{n-1}$ be an input.
+The states of~$\autM$ are existential, universal, accepting, or rejecting; the
+latter two are \emph{halting}.
+A configuration is \emph{accepting} if its state is accepting, or existential
+and some successor configuration is accepting, or universal and all successor
+configurations are accepting; $\autM$ \emph{accepts}~$u$ if its initial
+configuration on~$u$ is accepting.
+% lax begin Lax238815.Normalisation
+Following Kiero\'{n}ski~\cite[pp.~1671--1672]{Kieronski06}, we assume without
+loss of generality that $q_0$ is the initial and~$q_{\mathrm{rej}}$ the only
+rejecting state, that every non-halting configuration has exactly two successor
+configurations, and that the head never moves left of its initial position; this
+affects the running time only by a constant factor.
+We do not need his assumption that all paths halt in the same~step.
+Hence there is a constant~$r$, which does not depend on~$u$, such that, for
+$\rmN \deff n^k{+}r$, we have $n < 2^{\rmN}$, and every computation path
+of~$\autM$ on~$u$ has fewer than $2^{\rmN}$~steps.
+Thus every computation tree of~$\autM$ on~$u$ fits into the
+$\rmN$-configuration tree~$\strA$: configurations at depth~$d$ are those
+reached after $d$~steps, those at depth~$2^{\rmN}{-}1$ are halting, and the
+head stays on the cells $0, \ldots, 2^{\rmN}{-}1$.
+% lax end
+
+We describe configurations in the standard way, by unary
+predicates~$\pA_a$ for letters~$a$, $\pQ_q$ for states~$q$, and~$\pH$, which
+form~$\sigaux$: every cell carries the predicate of its letter, and the cell
+under the head also carries~$\pH$ and the predicate of the state.
+The blank letter is~$\sqcup$.
+A transition~$t = (q', a', d)$ writes~$a'$, enters~$q'$, and moves the head
+by~$d \in \set{-1, +1}$; we write~$t(c)$ for the configuration obtained
+from~$c$ by applying~$t$.
+For every non-halting state~$q$ and letter~$a$, we fix an order
+$t^1_{q,a}, t^2_{q,a}$ of the two transitions applicable in~$q$
+reading~$a$.
+% lax end
+
+\subparagraph*{Navigation.}
+% lax begin Lax238815.RunFormula
+% lax begin Lax238815.PolynomialSize
+For fixed~$\ell < 2^{\rmN}$, the comparisons
+$\pD(\varx) = \ell$, $\pC(\varx) = \ell$, $\pC(\varx) \geqslant \ell$,
+$\pD(\varx) = \pD(\vary)$, $\pC(\varx) = \pC(\vary)$,
+$\pD(\vary) = \pD(\varx){+}1$ and~$\pC(\vary) = \pC(\varx){+}1$ of the depths
+and positions encoded at~$\varx$ and~$\vary$ (see Section~\ref{sec:lower-bound})
+are expressible by quantifier-free formul{\ae} of size polynomial in~$\rmN$.
+% lax end
+For instance, as bits are numbered most significant first, the last one
+is~expressed~by
+\[
+  \textstyle\bigvee_{i < \rmN} \big( \neg\pC_i(\varx) \land \pC_i(\vary) \land
+  \bigwedge_{j > i} (\pC_j(\varx) \land \neg\pC_j(\vary)) \land
+  \bigwedge_{j < i} (\pC_j(\varx) \iff \pC_j(\vary)) \big).
+\]
+With their help, we define two navigation~macros:
+\begin{align*}
+  \fNext(\varx, \vary) &\deff \varx \desc \vary \land \pD(\varx) = \pD(\vary)
+    \land \pC(\vary) = \pC(\varx){+}1, \\
+  \fDown(\varx, \vary) &\deff \varx \desc \vary \land
+    \pD(\vary) = \pD(\varx){+}1 \land \pC(\vary) = \pC(\varx).
+\end{align*}
+Thus $\fNext(\varx, \vary)$ says that $\vary$ is the next cell after~$\varx$,
+and $\fDown(\varx, \vary)$ that $\vary$ has the position of~$\varx$ and lies in
+a child of its configuration, the left one if and only if~$\pL(\vary)$.
+We need the conjunct $\varx \desc \vary$ in both, as otherwise $\vary$ could lie
+in any configuration of the required~depth.
+
+\subparagraph*{The formula.}
+The formul{\ae} $\Phi_1$--$\Phi_3$ say that
+every cell carries exactly one letter, that every configuration has at most
+one head, and that exactly the head cells carry a state, one~each:
+\begin{align*}
+  \Phi_1 &\deff \forall\varx\, \textstyle\bigvee_{a} \big( \pA_a(\varx) \land
+    \bigwedge_{\hat{a} \neq a} \neg\pA_{\hat{a}}(\varx) \big), \\
+  \Phi_2 &\deff \forall\varx\forall\vary\, \big( (\varx \desc \vary \land
+    \pD(\varx) = \pD(\vary)) \to \neg(\pH(\varx) \land \pH(\vary)) \big), \\
+  \Phi_3 &\deff \forall\varx\, \big( (\pH(\varx) \iff \textstyle\bigvee_{q}
+    \pQ_q(\varx)) \land \bigwedge_{q \neq \hat{q}} \neg(\pQ_q(\varx) \land
+    \pQ_{\hat{q}}(\varx)) \big).
+\end{align*}
+The formul{\ae} $\Phi_4$--$\Phi_6$ say that the root configuration is the
+initial configuration of~$\autM$ on~$u$, and $\Phi_7$ that cells not under the
+head keep their letters in both child~configurations:
+\begin{align*}
+  \Phi_4 &\deff \forall\varx\, \big( (\pD(\varx) = 0 \land \pC(\varx) = 0) \to
+    (\pH(\varx) \land \pQ_{q_0}(\varx)) \big), \\
+  \Phi_5 &\deff \textstyle\bigwedge_{i < n} \forall\varx\, \big( (\pD(\varx) = 0
+    \land \pC(\varx) = i) \to \pA_{u_i}(\varx) \big), \\
+  \Phi_6 &\deff \forall\varx\, \big( (\pD(\varx) = 0 \land
+    \pC(\varx) \geqslant n) \to \pA_{\sqcup}(\varx) \big), \\
+  \Phi_7 &\deff \forall\varx\forall\vary\, \big( (\fDown(\varx, \vary) \land
+    \neg\pH(\varx)) \to \textstyle\bigwedge_{a} (\pA_a(\varx) \iff \pA_a(\vary))
+    \big).
+\end{align*}
+For a transition~$t = (q', a', d)$, the formula~$\psi_t(\vary)$ says
+that~$\vary$ looks like the formerly scanned cell after applying~$t$: it
+carries~$a'$, and the cell receiving the head, \ie the next cell after~$\vary$
+if~$d = +1$ and the previous one if~$d = -1$, exists and carries the head in
+state~$q'$:
+\begin{align*}
+  \psi_{(q', a', +1)}(\vary) &\deff \pA_{a'}(\vary) \land
+    \pC(\vary) \neq 2^{\rmN}{-}1 \land \forall\varx\, \big(
+    \fNext(\vary, \varx) \to (\pH(\varx) \land \pQ_{q'}(\varx)) \big), \\
+  \psi_{(q', a', -1)}(\vary) &\deff \pA_{a'}(\vary) \land
+    \pC(\vary) \neq 0 \land \forall\varx\, \big(
+    \fNext(\varx, \vary) \to (\pH(\varx) \land \pQ_{q'}(\varx)) \big).
+\end{align*}
+Let $q$ be a non-halting state, $a$ a letter, and~$t^i \deff t^i_{q,a}$.
+If $q$ is existential, $\Phi^{\exists}_{q,a}$ enforces that the left child
+configuration arises by~$t^1$ or by~$t^2$, and says nothing about the right
+one.
+If $q$ is universal, $\Phi^{\forall}_{q,a}$ enforces that the left child
+arises by~$t^1$ and the right one by~$t^2$:
+\begin{align*}
+  \Phi^{\exists}_{q,a} &\deff \forall\varx\forall\vary\, \big(
+    (\pA_a(\varx) \land \pQ_q(\varx) \land \pH(\varx) \land
+    \fDown(\varx, \vary) \land \pL(\vary)) \to (\psi_{t^1}(\vary) \lor
+    \psi_{t^2}(\vary)) \big), \\
+  \Phi^{\forall}_{q,a} &\deff \forall\varx\forall\vary\, \big(
+    (\pA_a(\varx) \land \pQ_q(\varx) \land \pH(\varx) \land
+    \fDown(\varx, \vary)) \\
+  &\qquad\qquad\to ((\pL(\vary) \to \psi_{t^1}(\vary)) \land
+    (\neg\pL(\vary) \to \psi_{t^2}(\vary))) \big).
+\end{align*}
+Finally, $\Phi_8 \deff \forall\varx\, \neg\pQ_{q_{\mathrm{rej}}}(\varx)$
+forbids rejection, and we~put
+\[
+  \varphi_{\autM,u} \deff \textstyle\bigwedge_{i \leqslant 8} \Phi_i \land
+  \bigwedge_{q \text{ existential},\, a} \Phi^{\exists}_{q,a} \land
+  \bigwedge_{q \text{ universal},\, a} \Phi^{\forall}_{q,a}.
+\]
+% lax end
+% lax begin Lax238815.RunFormulaSize
+Clearly, $\varphi_{\autM,u}$ is computable in time polynomial in~$|\autM|$
+and~$\rmN$.
+As $\autM$ is fixed, and $k$ and~$r$ do not depend on~$u$, this time is
+polynomial~in~$n$.
+% lax end
+% lax begin Lax238815.UniversalSentences
+A sentence is \emph{universal} if its negation normal form has no
+existential quantifier, and \emph{equality-free} if none of its atoms is an
+equality; $\desc$ \emph{occurs only negatively} in it if, in its negation
+normal form, it occurs only in literals~$\neg(t \desc t')$ with
+$t, t' \in \set{\varx, \vary}$.
+% lax end
+% lax begin Lax238815.UniversalRun
+By construction, $\varphi_{\autM,u}$ is universal, equality-free, and
+uses~$\desc$ only negatively, namely in antecedents of implications, directly
+or within~$\fNext$ and~$\fDown$.
+% lax end
+We next prove that it is correct over configuration~trees.
+
+% lax begin Lax238815.RunsTree
+\begin{lemma}\label{lem:runs-tree}
+  $\autM$ accepts~$u$ if and only if some expansion of~$\strA$ by~$\sigaux$
+  satisfies~$\varphi_{\autM,u}$.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.RunsTree
+\begin{proof}
+We identify a prefix~$w$ with the configuration
+$\set{ww' \colon |w'| = \rmN}$ of~$\strA$, whose children are~$w0$, the left
+one, and~$w1$.
+In an expansion of~$\strA$ by~$\sigaux$, the configuration~$w$
+\emph{encodes} a configuration~$c$ of~$\autM$ if the only predicates
+of~$\sigaux$ holding in cells of~$w$ are~$\pA_a$ in the cell of each
+position~$i$, where~$a$ is the $i$-th letter of~$c$, and~$\pH$ and~$\pQ_q$ in
+the cell of position~$p$, where the head of~$c$ is on cell~$p$ in state~$q$.
+
+($\Rightarrow$) Let $\autM$ accept~$u$.
+Top-down, we assign to each configuration~$w$ of~$\strA$ either an accepting
+configuration~$c_w$ of~$\autM$, or the label \emph{junk} together with a
+sequence of letters.
+The root gets the initial configuration, which is accepting.
+Every~$c_w$ below will be reached from it after $|w|$~steps.
+Let $c_w$ be non-halting, so that $|w| < 2^{\rmN}{-}1$, with state~$q$ and
+letter~$a$ under the head.
+If $q$ is universal, then $t^1_{q,a}(c_w)$ and~$t^2_{q,a}(c_w)$ are
+accepting, and we assign them to $w0$ and~$w1$, respectively.
+If $q$ is existential, then $t(c_w)$ is accepting for some
+$t \in \set{t^1_{q,a}, t^2_{q,a}}$; we assign it to~$w0$, and declare $w1$
+and all configurations below it junk, carrying the letters of~$c_w$.
+If $c_w$ is halting, all configurations below~$w$, if any, are junk carrying
+the letters of~$c_w$.
+We expand~$\strA$ so that every~$w$ encodes its~$c_w$, while junk
+configurations carry their letters, but neither head nor~state.
+Then $\Phi_1$--$\Phi_6$ hold by construction, and $\Phi_8$ holds as no~$c_w$
+is rejecting.
+For~$\Phi_7$, note that the letters of~$c_w$ and of the configurations assigned
+to the children of~$w$ differ at most in the cell under the head of~$c_w$, and
+that junk copies the letters of its parent.
+Finally, heads occur only in configurations~$w$ with $c_w$ defined, and if
+$c_w$ is non-halting, the non-junk children of~$w$ encode the successors
+of~$c_w$ prescribed above.
+As the head never leaves the cells $0, \ldots, 2^{\rmN}{-}1$, the cells
+receiving the heads exist, so all $\Phi^{\exists}_{q,a}$
+and~$\Phi^{\forall}_{q,a}$~hold.
+
+($\Leftarrow$) Let an expansion~$\strA'$ of~$\strA$
+satisfy~$\varphi_{\autM,u}$.
+By~$\Phi_1$--$\Phi_6$, the root encodes the initial configuration
+of~$\autM$ on~$u$.
+Let~$w$ encode a non-halting configuration~$c$ reached after $|w|$~steps,
+whose head is in state~$q$ on cell~$p$, reading~$a$.
+Then $|w| < 2^{\rmN}{-}1$, and for the cells~$\elx$ of~$w$, $\ely_0$ of~$w0$
+and~$\ely_1$ of~$w1$ of position~$p$, we have
+$\strA' \models \fDown(\elx, \ely_j)$, with $\ely_0 \in \pL$
+and~$\ely_1 \notin \pL$.
+If $\strA' \models \psi_t(\ely_j)$ for a transition~$t$, then $wj$
+encodes~$t(c)$: $\psi_t$ fixes the letter of~$\ely_j$ and, by its guard, the
+cell receiving the head with its state; $\Phi_1$--$\Phi_3$ exclude further
+letters, heads, and states; and $\Phi_7$ fixes the remaining letters.
+Thus if $q$ is universal, $\Phi^{\forall}_{q,a}$ makes $w0$ and~$w1$ encode
+$t^1_{q,a}(c)$ and~$t^2_{q,a}(c)$, \ie all successors of~$c$; if $q$ is
+existential, $\Phi^{\exists}_{q,a}$ makes $w0$ encode a successor of~$c$.
+Let $\rmR$ collect the configurations of~$\strA$ reachable from the root by
+passing from those encoding universal configurations to both children, and
+from those encoding existential ones to the left child.
+By the above, every $w \in \rmR$ encodes a configuration~$c_w$ reached from
+the initial one after $|w|$~steps; in particular, $c_w$ is halting
+if~$|w| = 2^{\rmN}{-}1$.
+By induction on $2^{\rmN}{-}1{-}|w|$, every such~$c_w$ is accepting: if
+$c_w$ is halting, it is not rejecting by~$\Phi_8$; otherwise, all successors
+of~$c_w$ (if universal), or one of them (if existential), are encoded by
+children of~$w$ in~$\rmR$, which are accepting by induction.
+For the root, this means that $\autM$ accepts~$u$.
+\end{proof}
+% lax end
+
+\subparagraph*{From configuration trees to arbitrary models.}
+Models
+of~$\phitree$ need not be configuration trees, as witnesses may coincide, but
+it suffices that they contain an image of~$\strA$ that is faithful on unary
+predicates, in the following~sense.
+
+% lax begin Lax238815.TreeHom
+\begin{definition}\label{def:tree-hom}
+  A \emph{tree homomorphism} into a $\sigenc$-structure~$\strB$ is a map
+  $\homoh \colon \domA \to \domB$ such that, for all $\ela, \elb \in \domA$
+  and every unary~$\pP \in \sigenc$, we have $\ela \in \pP^{\strA}$ if and
+  only if $\homoh(\ela) \in \pP^{\strB}$, and $\ela \desc \elb$
+  implies~$\homoh(\ela) \desc \homoh(\elb)$.
+\end{definition}
+% lax end
+
+\noindent Universal sentences using~$\desc$ only negatively pull back along
+tree~homomorphisms.
+
+% lax begin Lax238815.Pullback
+\begin{lemma}\label{lem:pullback}
+  Let $\homoh$ be a tree homomorphism into~$\strB$, let $\strB'$ be an
+  expansion of~$\strB$ by~$\sigaux$, and let $\strA'$ be the expansion
+  of~$\strA$ by~$\sigaux$ with $\pP^{\strA'} \deff \homoh^{-1}(\pP^{\strB'})$
+  for every~$\pP \in \sigaux$.
+  Then $\strA'$ satisfies all universal equality-free sentences that hold
+  in~$\strB'$ and use~$\desc$ only~negatively.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.Pullback
+\begin{proof}
+  We show, by induction on a formula~$\theta$ of this kind in negation normal
+  form, that $\strB' \models \theta[\homoh \circ \nu]$ implies
+  $\strA' \models \theta[\nu]$ for every assignment~$\nu$ into~$\domA$.
+  Unary literals are preserved and reflected by~$\homoh$: those
+  over~$\sigenc$ since $\homoh$ is a tree homomorphism, and those
+  over~$\sigaux$ by the definition of~$\strA'$.
+  Literals $\neg(t \desc t')$ transfer since $\homoh$
+  preserves~$\desc$, and conjunctions and disjunctions are immediate.
+  Finally, if $\strB' \models \forall\varx\, \theta\,[\homoh \circ \nu]$,
+  then $\strB' \models \theta\,[\homoh \circ \nu[\varx \mapsto \ela]]$ for
+  every~$\ela \in \domA$, so $\strA' \models \forall\varx\, \theta\,[\nu]$
+  by~induction.
+\end{proof}
+% lax end
+
+\noindent Equality and positive occurrences of~$\desc$ would break the
+argument, since $\homoh$ need not be injective and need not reflect~$\desc$.
+We next show that $\phitree$ gives us tree~homomorphisms.
+
+% lax begin Lax238815.Tree
+\begin{lemma}\label{lem:tree}
+  We have $\strA \models \phitree$.
+  Moreover, for every $\sigenc$-structure~$\strB \models \phitree$
+  interpreting~$\desc$ as a transitive relation, there is a tree homomorphism
+  into~$\strB$.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.Tree
+\begin{proof}
+  The conjuncts of~$\phitree$ hold in~$\strA$ by
+  Definition~\ref{def:configuration-tree}, with witnesses~$0^{\rmN}$, the next
+  cell, and the first cells $\cell{w0}{0^{\rmN}}$ and~$\cell{w1}{0^{\rmN}}$ of
+  the children of~$w$ for the last cell~$\cell{w}{1^{\rmN}}$, respectively.
+
+  Now let $\strB \models \phitree$ with~$\desc^{\strB}$ transitive.
+  We define~$\homoh$ by increasing depth and, within a configuration, by
+  increasing position, maintaining that $\homoh(ww')$ agrees with~$ww'$ on
+  depth, position, and membership in~$\pL$.
+  Let $\homoh(0^{\rmN})$ be a witness of the first conjunct.
+  As the image of the next cell after~$ww'$, for~$w' \neq 1^{\rmN}$, we take
+  a witness of the second conjunct for~$\homoh(ww')$; as the image
+  of~$\cell{wb}{0^{\rmN}}$, for~$b \in \set{0,1}$, a witness of the third
+  conjunct for~$\homoh(\cell{w}{1^{\rmN}})$ and~$b$.
+  The invariant is maintained since $\cell{wb}{0^{\rmN}} \in \pL^{\strA}$ if and
+  only if~$b = 0$.
+  As the~$\pD_i$ and~$\pC_i$ encode depths and positions exactly, the
+  invariant means that $\homoh$ preserves and reflects all unary predicates.
+  Finally, $\desc^{\strA}$ is the transitive closure of the pairs of a cell
+  and its next cell, and of all~$(\cell{w}{1^{\rmN}}, \cell{wb}{0^{\rmN}})$.
+  As $\homoh$ maps them into the transitive relation~$\desc^{\strB}$, it
+  preserves~$\desc$.
+\end{proof}
+% lax end
+
+% lax begin Lax238815Proofs.Runs
+\begin{proof}[Proof of Lemma~\ref{lem:runs}]
+  Take $r$, $\sigaux$, and~$\varphi_{\autM,u}$ as above.
+  By Lemmas~\ref{lem:runs-tree} and~\ref{lem:tree}, (i)~implies~(ii), which
+  implies~(iii) as $\strA$ is finite and $\desc^{\strA}$ is transitive.
+  Conversely, let $\strB'$ be a finite model of
+  $\phitree \land \varphi_{\autM,u}$ in which~$\desc$ is transitive.
+  Lemma~\ref{lem:tree} yields a tree homomorphism into the $\sigenc$-reduct
+  of~$\strB'$, along which~$\varphi_{\autM,u}$, which is universal,
+  equality-free, and uses~$\desc$ only negatively, pulls back to an expansion
+  of~$\strA$ by Lemma~\ref{lem:pullback}; so $\autM$ accepts~$u$ by
+  Lemma~\ref{lem:runs-tree}.
+\end{proof}
+% lax end

@@ -1,0 +1,65 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=6.2mm, y=6.2mm, baseline=(current bounding box.center)]
+  \draw[fo2 grid, step=1] (0.5,0.5) grid (5.5,5.5);
+  \draw[fo2 axis] (0.35,0.35) -- (6.0,0.35);
+  \draw[fo2 axis] (0.35,0.35) -- (0.35,6.0);
+  \node[bbe label, anchor=west]  at (5.95,0.35) {$\lesseq_1, \pS_1$};
+  \node[bbe label, anchor=south] at (0.35,5.9)  {$\lesseq_2, \pS_2$};
+  \foreach \i in {1,...,5} {
+    \node[bbe note, anchor=north] at (\i,0.28) {$\i$};
+    \node[bbe note, anchor=east]  at (0.28,\i) {$\i$};
+  }
+  \node[bbe vertex, fo2 shaded] (a) at (1,1) {$\ela$};
+  \node[bbe vertex]             (b) at (2,2) {$\elb$};
+  \node[bbe vertex]             (c) at (3,4) {$\elc$};
+  \node[bbe vertex, fo2 shaded] (d) at (4,3) {$\eld$};
+  \node[bbe vertex]             (e) at (5,5) {$\ele$};
+  \draw[fo2 s1] (a) to[bend left=14]  (b);
+  \draw[fo2 s1] (b) to[bend left=9]   (c);
+  \draw[fo2 s1] (c) to[bend left=13]  (d);
+  \draw[fo2 s1] (d) to[bend left=9]   (e);
+  \draw[fo2 s2] (a) to[bend right=14] (b);
+  \draw[fo2 s2] (b) to[bend right=9]  (d);
+  \draw[fo2 s2] (d) to[bend left=13]  (c);
+  \draw[fo2 s2] (c) to[bend right=9]  (e);
+  \draw[fo2 r]  (a) to[bend left=30]  (c);
+  \draw[fo2 r]  (a) to[bend right=22] (d);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+  \draw[fo2 s1] (0,30) -- (7,30);
+  \node[bbe legend] at (7.5,30) {$\pS_1$};
+  \draw[fo2 s2] (18,30) -- (25,30);
+  \node[bbe legend] at (25.5,30) {$\pS_2$};
+  \draw[fo2 r]  (36,30) -- (43,30);
+  \node[bbe legend] at (43.5,30) {$\pR$};
+  \node[bbe world, fo2 shaded] at (54,30) {};
+  \node[bbe legend] at (55.5,30) {$\pP$~holds};
+  \node[bbe legend, anchor=base west] at (-0.5,21.5) {\textbf{Ranks.}};
+  \foreach \y/\o in {21.5/1, 16.5/2}
+    \node[bbe legend, anchor=base west] at (14,\y) {along $\lesseq_\o$:};
+  \foreach \x/\u/\v in {32/\ela/\ela, 41/\elb/\elb, 50/\elc/\eld,
+                        59/\eld/\elc, 68/\ele/\ele} {
+    \node[bbe edge label, anchor=base] at (\x,21.5) {$\u$};
+    \node[bbe edge label, anchor=base] at (\x,16.5) {$\v$};
+  }
+  \foreach \x in {36.5, 45.5, 54.5, 63.5} {
+    \node[bbe edge label, anchor=base] at (\x,21.5) {$\less_1$};
+    \node[bbe edge label, anchor=base] at (\x,16.5) {$\less_2$};
+  }
+  \node[bbe legend, anchor=base west] at (-0.5,9) {\textbf{Closeness.}};
+  \foreach \x/\t in {28.5/{$\ela, \elb$}, 40/{$\elb, \elc$},
+                     51.5/{$\elb, \eld$}, 66/{$\ela$ and $\elc, \eld, \ele$}}
+    \node[bbe edge label, anchor=base] at (\x,9) {\t};
+  \foreach \y/\o in {4/1, -1/2}
+    \node[bbe legend, anchor=base west] at (14,\y) {$\lesseq_\o$:};
+  \foreach \x/\y in {28.5/4, 28.5/-1, 40/4, 51.5/-1}
+    \node[bbe edge label, anchor=base] at (\x,\y) {close};
+  \foreach \x/\y in {40/-1, 51.5/4, 66/4, 66/-1}
+    \node[bbe note, anchor=base] at (\x,\y) {remote};
+\end{tikzpicture}
+\caption{A visualisation of an ordered structure~$\strA$ over
+$\sigma \deff \set{\pP, \pR} \cup \rmO$ with
+$\rmO \deff \set{\lesseq_1, \pS_1, \lesseq_2, \pS_2}$.}
+\label{fig:plane}
+\end{figure}

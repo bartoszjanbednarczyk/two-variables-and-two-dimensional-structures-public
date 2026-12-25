@@ -1,0 +1,33 @@
+\section{Conclusions}\label{sec:conclusions}
+
+\noindent We have settled the complexity of the finite satisfiability
+problem for~$\FOt$ over two-dimensional structures, as summarised in
+Table~\ref{tab:results}.
+Two linear orders, with or without the successor of one of them, yield an
+$\ExpSpace$-complete logic (Theorems~\ref{thm:expspace-hardness}
+and~\ref{thm:expspace-membership}), while one linear order and one (possibly
+foreign) successor reduce the complexity to just~$\NExpTime$
+(Theorem~\ref{thm:one-order-one-succ}).
+Moreover, order-invariance and order-successor-invariance of~$\FOt$
+are $\coNExpTime$-complete (Theorem~\ref{thm:orderinv}).
+All our proofs are relatively simple, which we see as their main~strength.
+Our lower bound relies on unary predicates that may hold simultaneously;
+whether it survives over data words with an explicit
+alphabet~\cite[\S5]{SchwentickZ12} remains~open.
+
+Future work could go in two directions.
+The first is to lift our results from finite to arbitrary structures, \eg to
+data $\omega$-words.
+Over arbitrary structures, satisfiability of~$\FOt$ with two linear orders and
+any auxiliary symbols is known to be decidable~\cite[Thm.~5.4]{TorunczykZ22}, so
+the task is to pin down its complexity.
+Our lower bound transfers immediately, but the upper bounds need extra work:
+instead of a small-model property, we would need a small \emph{ultimately
+periodic} model property, which we expect to hold for~$\omega$-words.
+The second is to go beyond two dimensions.
+For~$\FOt$ with any number of successor relations, finite satisfiability was
+recently shown to be in~$\TwoExpSpace$~\cite[Thm.~1]{JezMW26}, which answers a
+question of Zeume and Harwath~\cite[\S7,~Question~1]{ZeumeH16}, and
+satisfiability to be in~$\TwoNExpTime$~\cite[Thm.~1]{MichaliszynW26}.
+The best known lower bound is the $\NExpTime$ one from~$\FOt$, so the exact
+complexity remains~open.

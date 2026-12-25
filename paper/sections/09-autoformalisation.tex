@@ -1,0 +1,27 @@
+\subparagraph*{Autoformalisation.}
+Together with Claude, we formalised this paper's results in Lean~4 with Mathlib;
+the formalisation is archived on Lax~(\url{https://laxarchive.org/lax-238815/}).
+Claude produced it in three stages under our supervision.
+First, it translated the definitions, lemmas, theorems, and claims into Lean
+statements, each of which we checked and approved before it was frozen.
+Second, it turned each proof, sentence by sentence, into a proof skeleton with
+the same case distinctions and intermediate steps, which we checked against the
+paper and approved.
+Third, it filled in the remaining steps.
+An automatic check ensures that every completed proof follows its approved
+skeleton, and Lean's kernel verifies all proofs.
+One known result is assumed, only for
+\ifappendix Corollaries~\ref{cor:counting}
+and~\ref{cor:counting-signatures}\else Corollary~\ref{cor:counting}\fi:
+the decidability of finite satisfiability
+for~$\Logic{C}^2$ with a linear order and its
+successor~\cite[Thm.~6.20]{CharatonikW16}.
+Lean proves the $\NExpTime$-hardness of unary~$\FOt$~\cite[pp.~65--66]{GraedelKV97},
+the $\coNExpTime$-hardness of
+order-invariance~\cite[Thm.~3.2]{BednarczykG25},
+$\AExpTime = \ExpSpace$~\cite[Cor.~3.6]{ChandraKS81} and Savitch's
+theorem~\cite[Thm.~1]{Savitch70} for exponential space, and derives
+\ifappendix our theorems\else Theorems~\ref{thm:one-order-one-succ}, \ref{thm:orderinv},
+\ref{thm:expspace-hardness}, \ref{thm:expspace-membership}\fi,
+Corollary~\ref{cor:counting} and our bounds of
+Table~\ref{tab:results}\ifappendix; see Appendix~\ref{app:lean}\fi.

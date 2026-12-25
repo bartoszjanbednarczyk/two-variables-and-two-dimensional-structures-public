@@ -1,0 +1,64 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=5mm, y=4.4mm, baseline=(current bounding box.center)]
+  \draw[fo2 set] (0.7,0.5) rectangle (2.5,7.3);
+  \draw[fo2 set] (8.0,0.5)  rectangle (10.6,7.3);
+  \node[fo2 set, ellipse, minimum width=15mm, minimum height=7mm]
+    (g1) at (4.15,5.9) {};
+  \node[fo2 set, ellipse, minimum width=15mm, minimum height=7mm]
+    (g2) at (6.15,3.95) {};
+  \draw[fo2 axis] (0.35,0.1) -- (11.2,0.1);
+  \draw[fo2 axis] (0.35,0.1) -- (0.35,7.9);
+  \node[bbe label, anchor=west]  at (11.1,0.1) {$\lesseq_1$};
+  \node[bbe label, anchor=south] at (0.35,7.8) {$\lesseq_2$};
+  \node[bbe label] at (1.6,6.7) {$\Wz$};
+  \node[bbe label] at (9.3,6.7) {$\Wz$};
+  \node[bbe label, anchor=south] at (4.15,6.65) {$\Wo$};
+  \node[bbe label, anchor=south] at (6.4,4.7) {$\Wt$};
+  \foreach \x/\y in {3.35/5.85, 4.15/6.1, 4.95/5.75,
+                     5.35/3.9, 6.15/4.15, 6.95/3.8}
+    \node[bbe marked] at (\x,\y) {};
+  \node[bbe vertex, fo2 shaded] (s) at (1.75,4.95) {$\alpha$};
+  \node[bbe vertex, fo2 shaded]     at (1.3,2.95) {$\alpha$};
+  \node[bbe vertex, fo2 shaded]     at (1.9,1.75) {$\alpha$};
+  \node[bbe vertex]                 at (3.3,1.05) {$\alpha$};
+  \node[bbe vertex]             (w) at (6.1,1.35) {$\alpha$};
+  \node[bbe vertex, fo2 shaded] (v) at (8.7,3.15) {$\alpha$};
+  \node[bbe vertex, fo2 shaded]     at (9.3,1.5) {$\alpha$};
+  \node[bbe vertex, fo2 shaded]     at (9.9,5.2) {$\alpha$};
+  \draw[bbe edge] (s) -- (g1);
+  \draw[bbe edge] (g1) -- (g2);
+  \node[bbe vertex] (a) at (3.9,2.35) {$\ela$};
+  \draw[fo2 r old] (a) to[bend right=12] (w);
+  \draw[fo2 r]     (a) to[bend right=5]  (v);
+  \node[bbe label, anchor=west] at (6.5,1.15) {$\elw_i$};
+  \node[bbe label, anchor=west] at (9.1,3.3) {$\elv_{\elw_i}$};
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=6.9mm, y=6mm, baseline=(current bounding box.center)]
+  \draw[bbe panel] (2.6,-0.45) rectangle (5.4,0.45);
+  \foreach \n/\x in {b1/0, b2/9} \node[bbe marked] (\n) at (\x,0) {};
+  \foreach \n/\x in {y1/1, a1/2, c2/6, c3/7, y2/8}
+    \node[bbe world] (\n) at (\x,0) {};
+  \foreach \n/\x in {a2/3, a3/4, c1/5} \node[bbe ghost] (\n) at (\x,0) {};
+  \foreach \s/\t in {b1/y1, y1/a1, c2/c3, c3/y2, y2/b2}
+    \draw[fo2 s2] (\s) -- (\t);
+  \foreach \s/\t in {a1/a2, a2/a3, a3/c1, c1/c2}
+    \draw[fo2 s2 cut] (\s) -- (\t);
+  \draw[fo2 s2] (a1) to[out=65, in=115, looseness=0.75] (c2);
+  \node[bbe edge label, text=bbeGreen, anchor=south] at (0.5,0.15) {$\pS_2$};
+  \foreach \x/\t in {0/{\elb_1}, 2/{\ela_1}, 3/{\ela_2},
+                     5/{\elc_1}, 6/{\elc_2}, 9/{\elb_2}}
+    \node[bbe label, anchor=base] at (\x,-1.0) {$\t$};
+  \foreach \x in {3,6}
+    \node[bbe note, anchor=base] at (\x,-1.7) {$\succ_1\!\ela_1$};
+  \draw[fo2 axis] (-0.2,-2.15) -- (9.6,-2.15);
+  \node[bbe label, anchor=north east] at (9.7,-2.2) {$\lesseq_2$};
+\end{tikzpicture}
+\caption{Not all elements are shown; those in~$\rmW$ are filled.
+Left: $\elv_{\elw_i} \in \Wz$ replaces $\ela$'s remote witness~$\elw_i$
+(dashed), and $\Wo,\Wt$ close $\Wz$ under witnesses.
+Right: along~$\lesseq_2$, we cut out $[\ela_2,\elc_2)$ between $\pS_2$-pairs
+$(\ela_1,\ela_2)$, $(\elc_1,\elc_2)$ of equal $2$-type, as $(\dagger)$ allows:
+$\ela_2,\elc_2$ lie on the same $\lesseq_1$-side of~$\ela_1$.}
+\label{fig:warmup}
+\end{figure}

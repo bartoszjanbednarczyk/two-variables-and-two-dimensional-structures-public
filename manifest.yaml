@@ -6,10 +6,26 @@ title: "Two Variables and Two-Dimensional Structures"
 authors:
   - name: "Bartosz Jan Bednarczyk"
     orcid: "0000-0002-8267-7554"
+    github: "bartoszjanbednarczyk"
   - name: "Daumantas Kojelis"
     orcid: "0000-0002-1632-9498"
   - name: "Krzysztof Szymański"
-bibEntries: []
+bibEntries:
+  - |
+    @article{BednarczykKS26,
+      author        = {Bartosz Jan Bednarczyk and Daumantas Kojelis and Krzysztof
+                       Szyma{\'n}ski},
+      title         = {{Two Variables and Two-Dimensional Structures}},
+      journal       = {CoRR},
+      year          = {2026},
+      eprint        = {2610.20937},
+      archivePrefix = {arXiv},
+      doi           = {10.48550/arXiv.2610.20937}
+    }
+paper:
+  folder: "paper"
+  main: "main.tex"
+  engine: "pdflatex"
 issue:
   repositoryId: 1320232165
   number: 271

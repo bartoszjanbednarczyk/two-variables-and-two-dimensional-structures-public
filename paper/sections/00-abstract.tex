@@ -1,0 +1,31 @@
+\begin{abstract}
+We study the two-variable fragment~$\FOt$ of first-order logic over
+two-dimensional structures.
+Formul{\ae} may employ two linear orders~$\lesseq_1, \lesseq_2$, their
+successor relations~$\pS_1, \pS_2$, and auxiliary predicates of any arity.
+Three cases of finite satisfiability in this setting were still open; we settle
+all three.
+First, finite satisfiability of~$\FOt$ with one linear order and one successor
+relation, of the same or of a different order, is $\NExpTime$-complete, even
+with arbitrary auxiliary predicates and constant symbols.
+This closes a gap left open by Manuel and Zeume (CSL~2013).
+Moreover, a simple reduction based on swaps of adjacent elements places
+order-invariance and order-successor-invariance of~$\FOt$ in~$\coNExpTime$,
+which is optimal.
+This reproves the main result of Zeume and Harwath (LICS~2016) and settles
+their question on order-successor-invariance.
+Second, finite satisfiability of~$\FOt$ with two linear orders is
+$\ExpSpace$-hard, already without auxiliary non-unary predicates, matching the
+known upper bound.
+Our reduction combines Kiero\'{n}ski's encoding of alternating Turing machines
+with the classical fact that the pre-order and post-order traversals of a tree
+define its descendant~relation.
+Third, with two linear orders and the successor of one of them, finite
+satisfiability is in~$\ExpSpace$ even with arbitrary auxiliary predicates,
+improving the previous $\TwoNExpTime$ bound and confirming a conjecture of
+Zeume and Harwath.
+Together with known results, our theorems show that, in two dimensions,
+auxiliary (non-unary) predicates and constants do not increase the complexity
+of finite~satisfiability.
+All our proofs are simple.
+\end{abstract}

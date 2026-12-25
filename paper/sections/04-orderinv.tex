@@ -1,0 +1,143 @@
+\section{Deciding Order- and Order-Successor-Invariance}
+\label{sec:orderinv}
+
+\newcommand{\oinvFOt}{{\lesseq}\text{-inv}\,\FOt}         %
+\newcommand{\osinvFOt}{{(\lesseq,\pS)}\text{-inv}\,\FOt}  %
+\newcommand{\swapped}[1]{#1^{\ela\elb}}  %
+\newcommand{\thle}{\theta_{\lesseq}}     %
+\newcommand{\thS}{\theta_{\pS}}          %
+
+% lax begin Lax238815.Invariance
+\noindent A sentence $\varphi \in \FOt[\set{\lesseq, \pS}]$ is
+\emph{order-successor-invariant}, written $\varphi \in \osinvFOt$, if, for every
+structure~$\strA$ without distinguished relations, the truth of~$\varphi$ in the
+expansion
+$(\strA, \lesseq, \pS)$ of~$\strA$ by a linear order~$\lesseq$ on~$\domA$ and
+its successor~$\pS$ does not depend on the choice of~$\lesseq$.
+If $\pS$ does not occur in~$\varphi$, we speak of \emph{order-invariance} and
+write $\varphi \in \oinvFOt$; if $\lesseq$ does not, we speak of
+\emph{successor-invariance}.
+% lax end
+Recall that $\varphi$ is order-invariant if and only if
+$\varphi_1 \land \neg\varphi_2$ has no finite ordered model, where
+$\varphi_i \deff \varphi[{\lesseq}{/}{\lesseq_i}]$~\cite[\S1]{ZeumeH16}; with a
+successor, the analogous formula lands in an undecidable
+fragment~\cite[Thm.~4]{Manuel10}.
+The following theorem settles the decidability of membership
+in~$\osinvFOt$~\cite[\S7, Question~3]{ZeumeH16} and also reproves the optimal
+bound for~$\oinvFOt$~\cite[Thm.~3.7]{BednarczykG25}.
+
+% lax begin Lax238815.Orderinv
+\begin{theorem}\label{thm:orderinv}
+  Deciding whether an $\FOt[\set{\lesseq, \pS}]$-sentence is
+  order-successor-invariant is $\coNExpTime$-complete.
+  The same holds for order-invariance
+  of~$\FOt[\set{\lesseq}]$-sentences.
+\end{theorem}
+% lax end
+
+\noindent The proof is short and elementary.
+We reduce non-invariance to finite satisfiability of~$\FOt$ with a single linear
+order and its successor, which is known to be
+in~$\NExpTime$~\cite[Thm.~3]{ZeumeH16}.
+% lax begin Lax238815.SwappedOrder
+For elements $\ela, \elb$ with $\pS(\ela, \elb)$, let $\swapped{\lesseq}$ be
+$\lesseq$ with $\ela$ and~$\elb$ swapped, and let $\swapped{\pS}$ be
+its~successor.
+% lax end
+
+% lax begin Lax238815.AdjacentSwap
+\begin{observation}\label{obs:adjacent-swap}
+  A sentence $\varphi$ is order-successor-invariant if and only if
+  $(\strA, \lesseq, \pS) \models \varphi$ implies
+  $(\strA, \swapped{\lesseq}, \swapped{\pS}) \models \varphi$ for all structures
+  $\strA$, orders~$\lesseq$,~and
+  elements~$\ela, \elb$~satisfying~$\pS(\ela, \elb)$.
+\end{observation}
+% lax end
+
+% lax begin Lax238815Proofs.AdjacentSwap
+\noindent Indeed, bubble sort turns any linear order into any other by swaps
+of~neighbours.
+% lax end
+% lax begin Lax238815Proofs.SwapDefinable
+Such swaps are local: $\swapped{\lesseq}$ differs from~$\lesseq$ on the
+pair~$\ela, \elb$ alone, and, writing $\ela^{-}$ for the predecessor of~$\ela$
+and $\elb^{+}$ for the successor of~$\elb$ (if they exist), $\swapped{\pS}$
+replaces the pairs $(\ela^{-}, \ela)$, $(\ela, \elb)$, $(\elb, \elb^{+})$
+of~$\pS$ by $(\ela^{-}, \elb)$, $(\elb, \ela)$, $(\ela, \elb^{+})$.
+% lax end
+% lax begin Lax238815.SwapFormulas
+Once fresh constants $\pc, \pd$ name the elements~$\ela, \elb$, both relations
+become definable by the following quantifier-free~formul{\ae}:
+\begin{align*}
+  \thle(\varx, \vary) & \deff
+    \big(\varx \lesseq \vary \land \neg(\varx = \pc \land \vary = \pd)\big)
+    \lor (\varx = \pd \land \vary = \pc), \\
+  \thS(\varx, \vary) & \deff
+    \big(\pS(\varx, \vary) \land \varx, \vary \notin \set{\pc, \pd}\big)
+    \lor \big(\pS(\varx, \pc) \land \vary = \pd\big) \\
+  & \quad \lor (\varx = \pd \land \vary = \pc)
+    \lor \big(\varx = \pc \land \pS(\pd, \vary)\big),
+\end{align*}
+where $\varx, \vary \notin \set{\pc, \pd}$ abbreviates four disequalities.
+Replacing in~$\varphi$ every atom $t \lesseq t'$ by~$\thle(t, t')$ and every
+$\pS(t, t')$ by~$\thS(t, t')$ yields an $\FOt$-sentence
+$\varphi[{\lesseq}{/}\thle, \pS{/}\thS]$ of size~$O(|\varphi|)$.
+% lax end
+
+% lax begin Lax238815Proofs.Orderinv
+\begin{proof}[Proof of Theorem~\ref{thm:orderinv}]
+% lax begin Lax238815.NonInvariance
+% lax begin Lax238815Proofs.NonInvariance
+Let $\varphi \in \FOt[\set{\lesseq, \pS}]$, and let $\pc, \pd$ be fresh
+constants.
+% lax begin Lax238815.SwapDefinable
+In every ordered structure with $\pS(\pc, \pd)$, the formul{\ae} $\thle$
+and~$\thS$ define $\lesseq^{\pc\pd}$ and~$\pS^{\pc\pd}$.
+% lax end
+By Observation~\ref{obs:adjacent-swap}, $\varphi$ is thus
+order-successor-invariant if and only if
+$\psi_{\varphi} \deff \pS(\pc, \pd) \land \varphi \land
+\neg\varphi[{\lesseq}{/}\thle, \pS{/}\thS]$ is not finitely satisfiable.
+% lax end
+% lax end
+As $\psi_{\varphi}$ has polynomial size and finite satisfiability of
+$\FOt[\set{\lesseq, \pS}]$ is in~$\NExpTime$~\cite[Thm.~3]{ZeumeH16}, also with
+constants (by Fact~\ref{fact:scott}, or by Theorem~\ref{thm:one-order-one-succ}
+and the observation closing Section~\ref{sec:one-order-one-succ}), the upper
+bound follows.
+% lax begin Lax238815.OrderNonInvariance
+For order-invariance alone, $\pS$ is unnecessary: replace $\pS(\pc, \pd)$
+in~$\psi_{\varphi}$ by
+$\pc \less \pd \land \neg\exists\varx\,(\pc \less \varx \land \varx \less \pd)$.
+% lax end
+% lax begin Lax238815.OrderInvarianceHardness
+Hardness is inherited from order-invariance~\cite[Thm.~3.2]{BednarczykG25}, as
+both problems coincide on $\pS$-free~sentences.
+% lax end
+\end{proof}
+% lax end
+
+% lax begin Lax238815Proofs.Counting
+\noindent Nothing here is specific to two variables: the argument works for any
+logic with equality and constants that is closed under Boolean connectives and
+under substituting quantifier-free formul{\ae} for atoms.
+% lax begin Lax238815.CountingOrderSuccessor
+Consider~$\Logic{C}^2$, which extends~$\FOt$ by the counting
+quantifiers~$\exists^{\geqslant n}$.
+As in Fact~\ref{fact:scott}, we may eliminate constants and predicates of arity
+other than~$1$ and~$2$
+(see~\appref{Corollary~\ref{cor:counting-signatures}}{Cor.~A.2}).
+Its finite satisfiability over a linear order and its successor is then
+decidable~\cite[Thm.~6.20]{CharatonikW16}, so we can answer a question of
+Bednarczyk and Grange~\cite[\S6]{BednarczykG25}.
+% lax end
+% lax end
+
+% lax begin Lax238815.Counting
+\begin{corollary}\label{cor:counting}
+  Successor-, order-, and order-successor-invariance are decidable
+  for~$\Logic{C}^2$.
+\end{corollary}
+% lax end

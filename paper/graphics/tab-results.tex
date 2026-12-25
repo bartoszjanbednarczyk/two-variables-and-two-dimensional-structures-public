@@ -1,0 +1,77 @@
+\begin{table}[!ht]
+\centering
+\caption{Complexity of finite satisfiability for~$\FOt[\rmO]$.
+Our results are highlighted and marked by~$\bigstar$, with the previous best
+bounds in grey.
+Lower bounds carry over from unary to arbitrary signatures, and every
+$\NExpTime$ one is inherited from~$\FOt$~\cite[Cor.~5.4]{GraedelKV97}.
+Symmetric cases are omitted.
+$\Vass$ is reachability in vector addition systems,
+Ackermann-complete~\cite[Cor.~2]{CzerwinskiO21}\cite[Thm.~18]{Leroux21} and
+equivalent to emptiness of multicounter
+automata~\cite[p.~27:2]{BojanczykDMSS11}; $\Vass$-completeness is under
+elementary reductions~\cite[Fig.~3]{ManuelZ13}.}
+\label{tab:results}
+\newcommand{\tabhead}[1]{\textsf{\textbf{#1}}}                 %
+\newcommand{\tabgroup}[1]{\multicolumn{3}{l}{\textcolor{lipicsGray}{%
+  \textsf{\textbf{#1}}}}}                                    %
+\newcommand{\bound}[2]{#1\hfill#2}                          %
+\newcommand{\ours}[2]{#1~$\bigstar$\hfill#2}                %
+\newcommand{\prev}[2]{\textcolor{black!55}{was: #1\hfill#2}} %
+\newcommand{\newrow}{\rowcolor{lipicsYellow!18}}            %
+\newcommand{\twothms}{Thms.~\ref{thm:expspace-hardness},
+  \ref{thm:expspace-membership}}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{6.9pt}
+\begin{tabularx}{\dimexpr\textwidth-0.01pt}{lXX}
+\toprule
+\tabhead{Symbols}~$\rmO$ & \tabhead{Unary auxiliary symbols} ($\Logic{EMSO}^2$)
+  & \tabhead{Arbitrary auxiliary symbols} ($\Logic{ESO}^2$) \\
+\midrule
+\tabgroup{One linear order or successor} \\
+$\set{\pS}$
+  & \bound{$\NExpTime$-complete}{\cite[\S5.1]{EtessamiVW02}}
+  & \bound{$\NExpTime$-complete}{\cite[Thm.~3]{ZeumeH16}} \\
+$\set{\lesseq}$
+  & \bound{$\NExpTime$-complete}{\cite[\S5.1]{EtessamiVW02}}
+  & \bound{$\NExpTime$-complete}{\cite[Cor.~3.7]{Otto01}} \\
+$\set{\lesseq, \pS}$
+  & \bound{$\NExpTime$-complete}{\cite[\S5.1]{EtessamiVW02}}
+  & \bound{$\NExpTime$-complete}{\cite[Thm.~3]{ZeumeH16}} \\
+\midrule
+\tabgroup{Two linear orders or successors} \\
+$\set{\pS_1, \pS_2}$
+  & \bound{$\NExpTime$-complete}{\cite[Thm.~2]{CharatonikW13}\cite{Figueira12}}
+  & \bound{$\NExpTime$-complete}{\cite[Thm.~2]{CharatonikW13}} \\
+\newrow
+% lax begin Lax238815.OneOrderOneSuccUnary
+$\set{\lesseq_1, \pS_2}$
+  & \ours{$\NExpTime$-complete}{Thm.~\ref{thm:one-order-one-succ}}
+  & \ours{$\NExpTime$-complete}{Thm.~\ref{thm:one-order-one-succ}}%
+% lax end
+\\
+\newrow
+  & \prev{in $\ExpSpace$}{\cite[Thm.~3.1]{SchwentickZ12}}
+  & \prev{in $\TwoNExpTime$}{\cite[Thm.~7]{ZeumeH16}} \\
+\newrow $\set{\lesseq_1, \lesseq_2}$
+  & \ours{$\ExpSpace$-complete}{\twothms}
+  & \ours{$\ExpSpace$-complete}{\twothms} \\
+\newrow
+  & \prev{in $\ExpSpace$}{\cite[Thm.~3.1]{SchwentickZ12}\cite{LabaiKOV20}}
+  & \prev{in $\TwoNExpTime$}{\cite[Thm.~7]{ZeumeH16}} \\
+\newrow $\set{\lesseq_1, \pS_1, \lesseq_2}$
+  & \ours{$\ExpSpace$-complete}{\twothms}
+  & \ours{$\ExpSpace$-complete}{\twothms} \\
+\newrow
+  & \prev{in $\ExpSpace$}{\cite[Thm.~3.1]{SchwentickZ12}\cite{LabaiKOV20}}
+  & \prev{in $\TwoNExpTime$}{\cite[Thm.~7]{ZeumeH16}} \\
+$\set{\pS_1, \lesseq_2, \pS_2}$
+  & \bound{$\Vass$-complete}{\cite[Cor.~11, Thm.~15]{ManuelZ13}}
+  & \bound{$\Vass$-complete}{\cite[Thm.~9]{ZeumeH16}} \\
+$\set{\lesseq_1, \pS_1, \lesseq_2, \pS_2}$
+  & \bound{undecidable}{\cite[Thm.~4]{Manuel10}}
+  & \bound{undecidable}{\cite[Thm.~4]{Manuel10}} \\
+\bottomrule
+\end{tabularx}
+\end{table}

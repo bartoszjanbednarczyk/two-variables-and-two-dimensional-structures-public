@@ -1,1 +1,3 @@
-A formalization of the results of the paper "Two Variables and Two-Dimensional Structures".
+A formalization of the results of the paper "Two Variables and Two-Dimensional Structures" (STACS 2027; full version: arXiv:2610.20937).
+
+One known result is stated and left open: finite satisfiability of the two-variable fragment with counting $\mathrm{C}^2$ over a linear order and its successor is decidable, for sentences without constants whose predicates have arity $1$ or $2$ (Charatonik and Witkowski, *Two-Variable Logic with Counting and a Linear Order*, 2016, Theorem 6.20). Four statements, all in the two corollaries on counting, are proved relative to it. All other statements are proved outright.

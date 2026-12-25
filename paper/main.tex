@@ -1,0 +1,82 @@
+
+
+\documentclass[a4paper,UKenglish,cleveref,numberwithinsect,pdfa]{lipics-v2021}
+\pdfoutput=1
+\bibliographystyle{plainurl}
+\input{settings/paper-info}
+\relatedversiondetails[cite=BednarczykKS26]{Full Version}
+{https://arxiv.org/abs/2610.20937}
+\acknowledgements{Results from Sections~3 and~4 were presented in the
+bachelor's thesis of Krzysztof \mbox{Szymański}, supervised by Bartosz Jan
+Bednarczyk at~the University of~Wrocław
+(\href{https://apd.uwr.edu.pl/diplomas/86023/}{APD}).
+We~developed the main results and first versions of most proofs without AI
+assistance.
+Claude Opus~5.5~and~5.6 helped us extensively with writing, editing and
+reviewing,
+and drew Figures~1--4.
+It~also~found minor errors and small gaps in our earlier proofs,
+and suggested the fixes we adopted.
+It~wrote all three appendices of the full version: Appendix~A closely follows
+Pratt-Hartmann's textbook~\cite{PrattHartmann23}, and Appendix~B is~based on our
+drafts and Kieroński's paper~\cite{Kieronski06}.
+We~claim novelty in neither.
+We~also used Claude (Fable~5.2, Opus~5.6) to autoformalise all results of this
+paper in~Lean~4 with Mathlib (Section~7\ifappendix, Appendix~C\fi).
+We~reviewed all of its output and obviously take full responsibility for~it.}
+\EventLongTitle{To appear in International Symposium on Theoretical Aspects of
+Computer Science (STACS 2027)}
+\input{settings/settings}
+\input{settings/macros}
+
+\newif\ifappendix
+\appendixtrue
+\newcommand{\appref}[2]{\ifappendix#1\else
+  the full version~\cite[#2]{BednarczykKS26}\fi}
+
+\ifappendix
+\makeatletter
+\AtBeginDocument{\definecolor[named]{lipicsYellow}{HTML}{B31B1B}}
+\@namedef{arxivwhite@section}{}%
+\def\@seccntformat#1{\@ifundefined{arxivwhite@#1}{}{\color{white}}%
+  \csname the#1\endcsname}
+\DeclareCaptionLabelFormat{boxed}{%
+  \kern0.05em{\color{lipicsYellow}\rule{0.73em}{0.73em}}%
+  \hspace*{0.67em}\bothIfFirst{#1}{~}#2}
+\def\@evenhead{\large\sffamily\bfseries
+  \llap{\hbox to0.5\oddsidemargin{ \thepage\hss}}%
+  \leftmark{} (arXiv version)\hfil}
+\def\@oddhead{\large\sffamily\bfseries\rightmark\hfil
+  \rlap{\hbox to0.5\oddsidemargin{\hss\thepage}}}
+\def\@oddfoot{\hfil\rlap{\vtop{\vskip10mm
+  \colorbox{lipicsYellow}{\@tempdima\evensidemargin
+    \advance\@tempdima1in \advance\@tempdima\hoffset
+    \hb@xt@\@tempdima{\hfil\hfil
+      \raisebox{-4.1pt}[0pt][0pt]{%
+        \includegraphics[height=13pt]{graphics/arxiv-logo}}%
+      \hfil\strut}}}}}
+\makeatother
+\fi
+\nolinenumbers%
+
+\begin{document}
+\maketitle
+\input{sections/00-abstract.tex}
+\clearpage %
+\input{sections/01-introduction.tex}
+\input{sections/02-preliminaries.tex}
+\input{sections/03-one-order-one-succ.tex}
+\input{sections/04-orderinv.tex}
+\input{sections/05-lower-bound.tex}
+\input{sections/06-expspace-upper.tex}
+\input{sections/07-conclusions.tex}
+\input{sections/09-autoformalisation.tex}
+\bibliography{references}
+\ifappendix
+\clearpage
+\appendix
+\input{appendix/appendix-scott.tex}
+\input{appendix/appendix-runs.tex}
+\input{appendix/appendix-lean.tex}
+\fi
+\end{document}

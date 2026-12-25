@@ -1,0 +1,452 @@
+\section{The Lean Formalisation: What Is Proved and How to Read It}
+\label{app:lean}
+
+\noindent Together with Claude, we formalised the definitions, the results
+and the proofs of this paper (including Appendices~\ref{app:scott}
+and~\ref{app:runs}) in Lean~4 with Mathlib.
+The formalisation is available on Lax, an archive of Lean formalisations of
+papers (\url{https://laxarchive.org/lax-238815/}).
+We explain below what exactly is proved (and what is only assumed), how
+complexity is stated and how the known results are proved, how to read the
+code, how it was made, which slips it revealed in our sources, and what the
+reader has~to~trust.
+
+\subparagraph*{What is proved and what is assumed.}
+The development has two parts.
+The \emph{statements} part consists of 76~modules (Lean files), 24 of which
+contain only definitions.
+Note that every definition of the paper is a Lean definition, not an axiom.
+The other 52 modules state the claims of the paper, and of the results that
+it cites, as 92~statements, each declared by the keyword \texttt{axiom},
+without a proof.
+The \emph{proofs} part declares no axiom, and proves 91 of the statements as
+theorems, checked by Lean's kernel.
+A~proof may use other statements, and in Lean it then uses their axioms.
+Hence, for each proof, the command \texttt{\#print axioms} lists the
+statements that the proof uses.
+
+The only unproved statement is the decidability of finite satisfiability
+for~$\Logic{C}^2$ with a linear order and its
+successor~\cite[Thm.~6.20]{CharatonikW16}, which reads in Lean as follows.
+{\frenchspacing
+\[
+  \begin{array}{@{}l@{}}
+  \texttt{DecidableSet }\{\varphi\texttt{ : Formula }\N\ \N \mid{}\\
+  \quad\varphi \in \texttt{(C2 }\{\texttt{OrdSym.le 1, OrdSym.succ 1}\}
+    \texttt{ : Set (Formula }\N\ \N\texttt{))}
+    \ \wedge{}\\
+  \quad\varphi\texttt{.UnaryBinary}\ \wedge\
+    \texttt{FinSat }\{\texttt{OrdSym.le 1, OrdSym.succ 1}\}\ \varphi\}.
+  \end{array}
+\]}%
+Here \texttt{OrdSym.le~1} and \texttt{OrdSym.succ~1} are the
+symbols~$\lesseq_1$ and~$\pS_1$.
+The set \texttt{C2~O} holds the sentences of~$\Logic{C}^2$ whose
+distinguished symbols belong to~\texttt{O}, and \texttt{UnaryBinary} says that
+a sentence has no constants and only predicates of arity~$1$ or~$2$.
+A~set of sentences is a \texttt{DecidableSet} if Mathlib's
+\texttt{ComputablePred} holds for the set of their codes.
+
+Following the uses back from any statement, we reach only this theorem and the
+three standard axioms of Lean (\texttt{propext}, \texttt{Quot.sound},
+and \texttt{Classical.choice}).
+Only the three statements of Corollary~\ref{cor:counting} and the last
+statement of Corollary~\ref{cor:counting-signatures} reach the assumed
+theorem.
+The remaining 87 proved statements need the standard axioms alone.
+Consult Figure~\ref{fig:lean-dependencies} for the results that the Lean
+proofs of each numbered result use (the assumed theorem is the dashed box).
+No proof uses \texttt{sorry} (Lean's placeholder for a missing proof) or
+\texttt{native\_decide} (which would let compiled code decide a claim in place
+of the kernel).
+No tool checks that our Lean definitions and statements say what the paper
+says; we describe below how we~checked~it.
+
+\subparagraph*{What the build checks.}
+The command \texttt{lax build} rebuilds the development.
+For every proof, it checks that the type of the theorem is definitionally
+equal to its statement, computes the set of statements that the proof uses,
+and rejects every axiom other than these statements and the three standard
+axioms.
+Lax counts a statement as proved if some proof of it uses only statements
+that already count as proved, so statements in a cycle do not prove each
+other.
+By this rule, Lax counts 87~statements as proved, and the four that reach the
+assumed theorem as proved relative to it.
+Moreover, the docstring of a proof may list the statements that the proof
+uses, and the build checks that such a list is exact.
+The docstrings of 44~proofs carry such a list.
+For the other 47~proofs, the build finds that they use
+no~statement~at~all.
+
+\input{graphics/fig-lean-dependencies.tex}
+
+\subparagraph*{Complexity in Lean.}
+The paper speaks of sentences and procedures, but Turing machines work on
+words.
+Hence, we had to fix a coding of sentences, which the paper leaves open.
+A~sentence is written in prefix notation over 17~tokens of five bits each.
+Names of predicates and constants, the indices of~$\lesseq_i$ and~$\pS_i$, and
+the thresholds of counting quantifiers are natural numbers written in binary.
+A~decision problem is then a set of binary words.
+For instance, for a set~$\rmO$ of distinguished symbols,
+\texttt{finSatProblem~O} is the set of the codes of $\FOt[\rmO]$-sentences
+having a finite model that is ordered with respect to~$\rmO$.
+Note that a word that codes no such sentence is a negative instance.
+
+Reductions are polynomial-time many-one reductions, computed by the
+multi-stack Turing machines of Mathlib
+(\texttt{Turing.TM2ComputableInPolyTime}).
+For the complexity classes we build on \texttt{lax-434930}
+(\emph{Classical Complexity Classes}, by \'E.~Bonnet and Codex), another
+formalisation archived on Lax, and use its machines.
+Such machines have a read-only input tape and one work tape, and may be
+nondeterministic.
+The classes $\NExpTime$ and $\ExpSpace$ are written \texttt{NEXPTIME} and
+\texttt{EXPSPACE} in Lean, and likewise for the other classes.
+A~language is in \texttt{NEXPTIME} if some machine decides it and every
+computation branch on a word of length~$n$ has at most~$2^{p(n)}$ steps, for
+a fixed polynomial~$p$.
+We define \texttt{NEXPSPACE} and \texttt{EXPSPACE} likewise from space
+bounds (the latter with deterministic machines), \texttt{coNEXPTIME} by
+complement, and \texttt{AEXPTIME} with alternating machines of our own.
+\texttt{Hard C B} says that every language of~\texttt{C} reduces
+to~\texttt{B}, and \texttt{Complete C B} adds that
+\texttt{B}~is~in~\texttt{C}.
+
+With these notions, Theorems~\ref{thm:one-order-one-succ},
+\ref{thm:orderinv}, \ref{thm:expspace-hardness}
+and~\ref{thm:expspace-membership} read in Lean as follows.
+\[
+  \begin{array}{@{}ll@{}}
+  \text{\ref{thm:one-order-one-succ}} &
+    \texttt{Complete NEXPTIME (finSatProblem }
+    \{\texttt{OrdSym.le 1, OrdSym.succ 2}\}\texttt{)}\\
+  \text{\ref{thm:orderinv}} &
+    \texttt{Complete coNEXPTIME (invarianceProblem }
+    \{\texttt{OrdSym.le 1, OrdSym.succ 1}\}\texttt{)}\\
+   & \texttt{Complete coNEXPTIME (invarianceProblem }
+    \{\texttt{OrdSym.le 1}\}\texttt{)}\\
+  \text{\ref{thm:expspace-hardness}} &
+    \texttt{Hard EXPSPACE (unaryFinSatProblem }
+    \{\texttt{OrdSym.le 1, OrdSym.le 2}\}\texttt{)}\\
+  \text{\ref{thm:expspace-membership}} &
+    \texttt{finSatProblem }
+    \{\texttt{OrdSym.le 1, OrdSym.succ 1, OrdSym.le 2}\}
+    \in \texttt{EXPSPACE}
+  \end{array}
+\]
+Recall that in an ordered model every~$\lesseq_i$ in~$\rmO$ is a linear
+order, and every~$\pS_i$ in~$\rmO$ is the successor of some linear order.
+This order is~$\lesseq_i$ if $\lesseq_i$ belongs to~$\rmO$.
+Otherwise, Lean only asks that such an order exists.
+The problem \texttt{invarianceProblem~O} consists of the codes of the
+$\FOt[\rmO]$-sentences that are invariant in the sense
+of~Section~\ref{sec:orderinv}.
+The problem \texttt{unaryFinSatProblem} restricts \texttt{finSatProblem} to
+sentences without constants whose predicates all have arity~$1$ (equality is
+allowed).
+This is how we read \enquote{unary auxiliary symbols}.
+Theorem~\ref{thm:expspace-hardness} is also stated for \texttt{finSatProblem}.
+
+Of the six starred entries of Table~\ref{tab:results}, one is
+Theorem~\ref{thm:one-order-one-succ}, and the other five are statements of
+their own.
+Their proofs combine the statements above with four general facts:
+(i)~$\NExpTime$ and $\ExpSpace$ are closed under polynomial-time reductions,
+(ii)~hardness transfers along such reductions, (iii)~the problem with unary
+auxiliary symbols reduces to the unrestricted one, and (iv)~enlarging~$\rmO$
+does not change whether a sentence that avoids the new symbols has a finite
+ordered model.
+The proof for the unary entry of~$\set{\lesseq_1, \pS_2}$ also uses the
+hardness of unary~$\FOt$, discussed~below.
+
+\subparagraph*{Where Lean is more explicit than the paper.}
+Lean forces us to spell out a few conventions of the paper, and to fix a few
+details that it leaves open.
+As in the paper, all structures are finite and non-empty, but Lean makes this
+an explicit hypothesis.
+A~predicate is a name with an arity, and $|\varphi|$ counts a name as one
+symbol and a threshold by its binary digits.
+The constant hidden in a bound such as~$2^{O(|\varphi|)}$ is chosen before the
+sentence and its signature.
+A~symbol without an index is~$\lesseq_1$ or~$\pS_1$.
+The existential conjuncts of a Scott normal form are indexed from~$0$
+to~$m{-}1$, and there may be none.
+
+Where the paper says that a formula has polynomial size, Lean has an explicit
+polynomial bound or a polynomial-time map on codes.
+A~procedure that guesses is a polynomial-time function of the input and of a
+word of polynomially many guessed bits.
+In the proof of Theorem~\ref{thm:expspace-hardness}, Lean takes one
+alternating machine for each language of~$\ExpSpace$, whereas the paper takes
+a single machine with a hard acceptance problem.
+We record such choices in the notes of the module~concerned.
+
+\subparagraph*{Known results.}
+Our proofs rely on five results from the literature.
+We prove four of them in Lean, from the definitions of the machines up, and
+assume one:
+\begin{center}
+\footnotesize
+\leantable
+\begin{tabular}{lllr}
+\toprule
+\leanhead \textsf{\textbf{Result}} & \textsf{\textbf{Source}} &
+  \textsf{\textbf{In Lean}} & \textsf{\textbf{Lines}}\\
+\midrule
+$\AExpTime = \ExpSpace$ & \cite[Cor.~3.6]{ChandraKS81} & proved & 6\,800\\
+\leanstripe Savitch's theorem for exponential space & \cite[Thm.~1]{Savitch70} &
+  proved & 300\\
+$\NExpTime$-hardness of unary~$\FOt$ &
+  \cite[pp.~65--66]{GraedelKV97} & proved & 9\,700\\
+\leanstripe $\coNExpTime$-hardness of order-invariance &
+  \cite[Thm.~3.2]{BednarczykG25} & proved & \emph{shared}\\
+Decidability of $\Logic{C}^2$ with $\lesseq$ and $\pS$ &
+  \cite[Thm.~6.20]{CharatonikW16} & assumed & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts the lines of the proof, together with the files of
+the proofs part that it imports.
+The two hardness proofs share all but a few dozen of these lines, so we
+give their count once.
+The 300 lines for Savitch's theorem only instantiate, at an exponential
+bound, the theorem proved in \texttt{lax-434930}.
+Its lines are not counted, and its proof, too, needs the standard
+axioms~alone.
+
+Our proof of $\AExpTime = \ExpSpace$ follows the two simulations of Chandra,
+Kozen and Stockmeyer~\cite[Thms.~3.1 and~3.2]{ChandraKS81}.
+
+For the hardness of~$\FOt$ we follow the reduction from bounded tilings in
+Pratt-Hartmann's
+textbook~\cite[Lems.~3.16 and~3.17]{PrattHartmann23}; the sentences of this
+reduction use unary predicates only.
+We correct the slips listed below; in particular, we read the initial
+condition of a tiling along the bottom row, as the formul{\ae} of the book
+use it.
+Beyond these corrections, we deliberately depart from the book in two places.
+First, our grids have side~$2^{q(n)}$ for a polynomial~$q$ with
+$q(n) \geqslant n$, whereas the proof of Lemma~3.17 treats side~$2^n$.
+Second, our reductions are polynomial-time maps, not logarithmic-space ones.
+
+The hardness of order-invariance is derived in the source from a known lower
+bound for finite validity and a relativisation argument sketched in a
+footnote~\cite[Thm.~3.2 and footnote~2]{BednarczykG25}.
+We take a more direct route, which needs neither.
+The models built from a tiling have at least two elements, so the negations
+of the tiling sentences show that validity over finite structures with at
+least two elements is $\coNExpTime$-hard.
+The reduction of Bednarczyk and Grange~\cite[Lem.~3.1]{BednarczykG25} turns
+this problem into~order-invariance.
+
+\subparagraph*{How to read it.}
+To see what is proved, the reader needs only the statements part.
+
+\emph{Statements.}
+Each module is named after what it formalises.
+It opens with the corresponding passage of the paper, followed by notes on how
+this passage is encoded, and ends with the Lean definitions and statements.
+For instance, Lemma~\ref{lem:exp-model} (the module \texttt{ExpModel}) reads
+in Lean as follows, where \texttt{O} abbreviates $\set{\lesseq_1, \pS_2}$,
+and $\nu$ and~$\kappa$ are the types of the names of predicates and
+of~constants.
+\input{graphics/fig-lean-anatomy.tex}
+
+\emph{Proofs.}
+The proofs of the statements of a module are in the proof module of the same
+name.
+If a result is proved in the paper, then its Lean proof follows ours sentence
+by sentence, with the same case distinctions and the same intermediate claims.
+Each step comes after the sentence of the paper that it formalises, quoted
+in a comment.
+Below are two steps from the proof of Theorem~\ref{thm:orderinv}.
+The comments quoting the paper are green, and the comment marking a step
+that the paper does not spell out is orange.
+\begin{quote}
+\footnotesize\ttfamily\frenchspacing\microtypesetup{protrusion=false}%
+\noindent \leanpaper{-{}- paper: "the upper bound follows."}\\
+\leanextra{-{}- not in the paper: \textasciigrave NExpTime\textasciigrave{}
+  is closed under polynomial-time reductions}\\
+\leankw{have} hupper : invarianceProblem \{OrdSym.le 1, OrdSym.succ 1\}
+  $\in$ coNEXPTIME :=\\
+\mbox{}\quad Lax238815Proofs.Orderinv.nexptime\_of\_reduces hred hsat\\
+\leanpaper{-{}- paper: "Hardness is inherited from order-invariance
+  [BednarczykG25, Thm.~3.2],"}\\
+\leankw{have} hhard$_0$ : Hard coNEXPTIME
+  (invarianceProblem \{OrdSym.le 1\}) :=\\
+\mbox{}\quad Lax238815Proofs.Orderinv.step5
+\end{quote}
+Many steps are lemmas of their own, such as \texttt{step5} above.
+The docstring of such a lemma quotes its sentence and lists the statements
+that the lemma uses.
+A~step that the paper does not spell out carries the comment
+\leanextra{\texttt{not in the paper}}, as above.
+Such steps occur where the paper states a fact without a reason or leaves a
+conclusion implicit, and where the encoding needs a detail that the paper
+skips.
+
+\emph{The main modules.}
+The table below lists the modules of the main results of the paper and,
+below the rule, those of the known results.
+The notions that their statements use are defined in the modules
+\texttt{Syntax}, \texttt{Semantics}, \texttt{Numbering},
+\texttt{SentenceCodes}, \texttt{DecisionProblems}, \texttt{PolynomialTime},
+\texttt{OrderedStructures}, \texttt{Invariance}, and a~few~others.
+\begin{center}
+\footnotesize
+\leantable
+\begin{tabular}{llll}
+\toprule
+\leanhead \textsf{\textbf{Source}} & \textsf{\textbf{Module}} &
+  \textsf{\textbf{Source}} & \textsf{\textbf{Module}}\\
+\midrule
+Fact~\ref{fact:scott} & \texttt{Scott} &
+  Lemma~\ref{lem:small-lines} & \texttt{SmallLines}\\
+\leanstripe Theorem~\ref{thm:one-order-one-succ} & \texttt{OneOrderOneSucc} &
+  Lemma~\ref{lem:model-line} & \texttt{ModelLine}\\
+Lemma~\ref{lem:exp-model} & \texttt{ExpModel} &
+  Lemma~\ref{lem:model-gluing} & \texttt{ModelGluing}\\
+\leanstripe Lemma~\ref{lem:confine} & \texttt{Confine} &
+  Lemma~\ref{lem:sat-implies-lines} & \texttt{SatImpliesLines}\\
+Lemma~\ref{lem:shrink} & \texttt{Shrink} &
+  Lemma~\ref{lem:lines-imply-sat} & \texttt{LinesImplySat}\\
+\leanstripe Theorem~\ref{thm:orderinv} & \texttt{Orderinv} &
+  Claim~\ref{claim:surrogates} & \texttt{Surrogates}\\
+Observation~\ref{obs:adjacent-swap} & \texttt{AdjacentSwap} &
+  Corollary~\ref{cor:counting-signatures} & \texttt{CountingSignatures}\\
+\leanstripe Corollary~\ref{cor:counting} & \texttt{Counting} &
+  Lemma~\ref{lem:runs-tree} & \texttt{RunsTree}\\
+Theorem~\ref{thm:expspace-hardness} & \texttt{ExpspaceHardness} &
+  Lemma~\ref{lem:pullback} & \texttt{Pullback}\\
+\leanstripe Lemma~\ref{lem:runs} & \texttt{Runs} &
+  Lemma~\ref{lem:tree} & \texttt{Tree}\\
+Lemma~\ref{lem:desc-orders} & \texttt{DescOrders} &
+  Table~\ref{tab:results} ($\ExpSpace$) & \texttt{ExpspaceCompleteness}\\
+\leanstripe Theorem~\ref{thm:expspace-membership} &
+  \texttt{ExpspaceMembership} &
+  Table~\ref{tab:results} ($\NExpTime$) & \texttt{OneOrderOneSuccUnary}\\
+\midrule
+\cite[Thm.~6.20]{CharatonikW16} & \texttt{CountingOrderSuccessor} &
+  \cite[pp.~65--66]{GraedelKV97} & \texttt{TwoVariableHardness}\\
+\leanstripe \cite[Cor.~3.6]{ChandraKS81} & \texttt{AlternatingTime} &
+  \cite[Thm.~3.2]{BednarczykG25} & \texttt{OrderInvarianceHardness}\\
+\cite[Thm.~1]{Savitch70} & \texttt{NondeterministicSpace} & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subparagraph*{How it was made.}
+Claude produced the development in three stages under our supervision.
+
+\emph{Stage~1: statements.}
+Claude translated every definition and every statement into Lean, keeping the
+quantifiers, the hypotheses and, where Lean allows, the names of the paper.
+Each translation was then read independently by two further instances of
+Claude, one against the text of the paper and one without it, both trying to
+refute the translation.
+Every change was read by a new pair.
+The six modules that we added to prove two of the known results had four
+such readers each.
+Finally, B.~J.~Bednarczyk approved the definitions and the statements on the
+basis of review sheets that show every Lean statement next to its passage and
+list the choices made.
+Approved statements are frozen: a script detects every change to a statement
+or to the passage that it formalises, and such a change needs a new approval.
+
+\emph{Stage~2: skeletons.}
+For each proof of the paper, Claude wrote a skeleton, namely the steps of our
+proof in our order, with their justifications left open.
+Two independent reviewers (again instances of Claude) compared every skeleton
+with the paper, one sentence at a time, and a new pair read it after every
+round of corrections.
+B.~J.~Bednarczyk read the skeletons as well, but delegated their approval to
+Claude under a fixed rule.
+A~skeleton was approved once (i)~it compiled with its steps fitting together
+and none of them unused, (ii)~a complete trial filling of it compiled, and
+(iii)~the last pair of reviewers had no open finding.
+
+\emph{Stage~3: filling.}
+Claude proved the open steps, first in a trial copy and then in the approved
+skeleton.
+A~step that could not be proved as written had to be reported to us; Claude
+was not allowed to prove the result along another route.
+One such report exposed an error of translation in a frozen statement, which
+was changed and approved again by B.~J.~Bednarczyk.
+A~script checks that every finished proof of a result of the paper only fills
+the open steps of its approved skeleton and adds helper lemmas, and that a
+lemma for a step uses exactly the statements in the list of its docstring.
+
+The known results have no proof in the paper, and hence no skeleton.
+Their statements went through the first stage.
+Their proofs, like the layer of machines beneath them, were reviewed component
+by component, by two to four reviewers each.
+In the largest components the reviewers divided the files between~them.
+
+\subparagraph*{What the formalisation found.}
+While formalising, we had to read our sources literally, and so found five
+slips.
+Four of them are in the textbook~\cite[pp.~84--92]{PrattHartmann23}.
+First, formul{\ae}~(3.15) and~(3.16) lack the guards~$\lambda_X$
+and~$\lambda_Y$ for the last column and the last row, so that the printed
+sentence is unsatisfiable for some positive instances.
+Second, the initial condition is defined up the left column and used along
+the bottom row in~(3.12).
+Third, an inflationary bound may have $f(n) = n$, but the book defines an
+initial condition of length~$n$ only in a grid of side greater than~$n$, so
+Lemma~3.16 needs $n < f(n)$.
+Fourth, the length-preserving map claimed before Lemma~3.16 need not exist:
+for $f(n) = n{+}1$ and the problem of the non-empty words, it would send the
+empty word (a negative instance) to a positive one.
+Fortunately, each slip has a local repair and none affects the hardness
+results of the book (they use exponential bounds).
+For the first slip, we checked in Lean (outside the archived development)
+that the printed~(3.15) fails in the intended model of a positive instance.
+The other three can be seen by reading the book closely.
+
+The fifth slip is in footnote~2 of the paper of Bednarczyk and
+Grange~\cite[p.~30:5]{BednarczykG25}.
+The footnote claims that a sentence~$\varphi$ is valid over finite structures
+if and only if
+$(\exists\varx\, \pP(\varx) \wedge \exists\varx\, \neg\pP(\varx)) \to
+\varphi^{\pP}$ holds in every finite structure with at least two elements,
+where $\varphi^{\pP}$ is the relativisation of~$\varphi$ to a unary
+predicate~$\pP$ that does not occur in~$\varphi$.
+This fails for some sentences with constants.
+Indeed, for the valid sentence $\varphi \deff \exists\varx\,(\varx = c)$, the
+implication fails in the structure with domain~$\set{\ela, \elb}$,
+$\pP = \set{\ela}$ and $c = \elb$.
+The equivalence holds once the antecedent also places the constants
+$c_1, \ldots, c_k$ of~$\varphi$ in~$\pP$, that is, for the implication
+$\big(\exists\varx\, \pP(\varx) \wedge \exists\varx\, \neg\pP(\varx) \wedge
+\textstyle\bigwedge_{i=1}^{k} \pP(c_i)\big) \to \varphi^{\pP}$.
+In Lean, again outside the archived development, we checked the
+counterexample and this equivalence for $\FOt$-sentences.
+Theorem~3.2 of that paper is not affected, as our Lean proof of it does not
+use the footnote.
+
+We also found and corrected minor errors and small gaps in earlier versions
+of our proofs.
+
+\subparagraph*{Versions and what to trust.}
+The development builds with Lean~4.33.0 and with Mathlib at commit
+\texttt{db584cd}.
+The statements take about 5\,300~lines (including the quoted text of the
+paper).
+The proofs take about 70\,000~lines: about 40\,000 prove the results of this
+paper, about 25\,000 form the layer of machines, classes, and known results,
+and about 5\,700 are helpers shared by several proofs.
+
+Lean's kernel checks every proof, and the Lax build matches the proofs with
+the statements and follows the uses between them.
+We rely on both for the claim that our theorems in Lean follow from the
+assumed theorem and the standard axioms.
+Unfortunately, neither of them can check that the definitions and the
+statements say what the paper says.
+For this we rely on the approvals above and on the readings by the reviewing
+instances of Claude.
+This is why we display the main statements and the assumed theorem above: the
+reader can compare them with the paper and with the source.
+For every other statement, its module quotes the passage that it formalises,
+so the reader can make the same~comparison.

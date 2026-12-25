@@ -3,3 +3,15 @@ paper.pdf
 paper-web.tar
 lake-manifest.json
 .lake/
+.DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/*.vtc
+paper/main.pdf
+arxiv/

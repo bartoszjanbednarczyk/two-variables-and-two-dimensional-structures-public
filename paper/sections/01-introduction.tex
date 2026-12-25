@@ -1,0 +1,209 @@
+\section{Introduction}\label{sec:introduction}
+
+\subparagraph*{Two-variable logic.}
+\looseness=-1
+The two-variable fragment~$\FOt$ of first-order logic~$\FO$ is among its most
+prominent decidable fragments.
+Mortimer showed that it has the finite model property~\cite{Mortimer75}, and
+Gr\"{a}del, Kolaitis and Vardi sharpened this to models of exponential size,
+making its (finite) satisfiability problem
+$\NExpTime$-complete~\cite[Cor.~5.4]{GraedelKV97}.
+It is also reasonably expressive: $\FOt$ embeds many modal and description
+logics~\cite[p.~24]{KieronskiPT18}; over finite words it is as expressive as
+unary temporal logic and remains
+$\NExpTime$-complete~\cite[Thms.~1,~10]{EtessamiVW02}; and over finite trees it
+captures navigational XPath~\cite{MarxR05}, while satisfiability becomes
+$\ExpSpace$-complete~\cite{BenaimBCKLMW16}.
+
+\subparagraph*{Semantic constraints.}
+With only two variables at hand, however, $\FOt$ cannot even say that a
+relation is transitive, let alone that it is an equivalence or a linear
+order~\cite[p.~25]{KieronskiPT18}.
+This has prompted a long line of work on $\FOt$ over structures in which some
+\emph{distinguished} binary symbols have a fixed meaning; see the survey by
+Kiero\'{n}ski, Pratt-Hartmann and Tendera~\cite{KieronskiPT18}.
+Finite satisfiability remains decidable with one or two equivalence
+relations~\cite[Thm.~1]{KieronskiO12}\cite[Thm.~13]{KieronskiT09},
+with one transitive relation~\cite{PrattHartmann18},
+with one~\cite[Thm.~1.2]{Otto01} or two linear
+orders~\cite[Thm.~3.1]{SchwentickZ12}, and with the successor relations of
+two linear orders~\cite[Thm.~2]{CharatonikW13}\cite[Thm.~1]{Figueira12}.
+It becomes undecidable with three equivalence relations~\cite{KieronskiO12},
+with three linear orders~\cite[Thm.~6]{Kieronski11}, and with two linear orders
+together with their successors~\cite[Thm.~4]{Manuel10}.
+Recent work by Fiuk, Kiero\'{n}ski and Michielini extends this line to nested
+equivalences and preorders for hierarchically~organised~data~\cite{FiukKM25}.
+
+\subparagraph*{Data words and the plane.}
+\looseness=-1
+Among all semantic constraints, linear orders have received particular
+attention, much of it sparked by \emph{data
+words}~\cite{BojanczykDMSS11}: words in which every position carries, besides
+a letter, a datum from an infinite domain, modelling, \eg, attribute values of
+XML documents or process identifiers in traces of concurrent systems.
+As structures, data words come with a linear order on positions, possibly its
+successor, and an equivalence relating positions with equal data; $\FOt$ over
+them is decidable, but with the successor as hard as Petri net
+reachability~\cite[Thms.~3,~16]{BojanczykDMSS11}.
+Ordering the data turns the equivalence into a total
+preorder~\cite{SchwentickZ12}, and if all data are moreover distinct, into
+a second linear order.
+Such a structure is best seen as a finite set of points in the plane, sorted
+along the $x$-axis by~$\lesseq_1$ and along the $y$-axis by~$\lesseq_2$ (see
+Figure~\ref{fig:plane}): these are the \emph{two-dimensional structures} of
+our title.
+We write $\FOt[\rmO]$ for $\FOt$ over them, where $\rmO$ lists the
+distinguished symbols available, \ie linear orders~$\lesseq_i$ and
+successor relations~$\pS_i$ (see Section~\ref{sec:preliminaries}); \eg
+$\FOt[\set{\lesseq_1, \lesseq_2}]$ speaks about two linear orders.
+
+\subparagraph*{Auxiliary uninterpreted binary symbols.}
+The results above come in two flavours.
+In the first, a sentence may use only unary predicates besides the
+distinguished symbols; in the second, it may use arbitrary uninterpreted ones,
+of which binary predicates are the interesting case.
+Zeume and Harwath, who call the resulting logics $\Logic{EMSO}^2$
+and~$\Logic{ESO}^2$, point out that the distinction is easily
+overlooked~\cite[\S1]{ZeumeH16}.
+However, many cut-and-paste techniques developed for the unary flavour break
+down in the presence of auxiliary binary symbols, since these can link any two
+points in the plane, no matter how far apart they lie in both~orders.
+For two linear orders, the best known upper bound with auxiliary binary
+symbols~\cite[Thm.~7]{ZeumeH16} is exponentially worse than the one without
+them~\cite[Thm.~3.1]{SchwentickZ12}.
+Toru\'{n}czyk and Zeume directly translate (finite) satisfiability with
+auxiliary binary symbols into (finite) satisfiability without
+them~\cite[Prop.~5.11, Lem.~5.13]{TorunczykZ22}, but by our count the
+translation is doubly exponential, and thus too costly~here.
+Table~\ref{tab:results} collects what is known about~$\FOt[\rmO]$ in both
+flavours: the new results of this paper are marked with~$\bigstar$, and the
+previous best bounds are shown in~grey.
+
+\subparagraph*{Our motivation.}
+Earlier work leaves three gaps in the complexity of~$\FOt$ over two linear
+orders, with or without the successor of one of them (the grey bounds in
+Table~\ref{tab:results}).
+\begin{itemize}
+\item The $\ExpSpace$ upper bound for \emph{two linear orders} without
+  auxiliary binary symbols is due to Schwentick and
+  Zeume~\cite[Cor.~2]{SchwentickZ10}\cite[Thm.~3.1]{SchwentickZ12}
+  and was later reproved with automata~\cite[Cor.~3]{LabaiKOV20},
+  yet the only lower bound is the $\NExpTime$ one inherited from~$\FOt$.
+  The known $\ExpSpace$-hardness proof~\cite[Thm.~4.1]{SchwentickZ12}
+  relies on a preorder, whose classes may be exponentially~large.
+\item For \emph{one linear order and one foreign successor}, namely
+  $\FOt[\set{\lesseq_1, \pS_2}]$, the gap between $\NExpTime$ and $\ExpSpace$
+  is listed as open by Manuel and Zeume~\cite[Fig.~3]{ManuelZ13}.
+\item With \emph{auxiliary binary symbols}, only a $\TwoNExpTime$ upper bound
+  is known for all of the above~\cite[Thm.~7]{ZeumeH16}, while Zeume and
+  Harwath conjecture~$\ExpSpace$~\cite[\S4]{ZeumeH16}.
+\end{itemize}
+
+\input{graphics/tab-results.tex}
+
+\subparagraph*{Order-invariance.}
+\looseness=-1
+Two linear orders on one domain also arise in the study of
+\emph{order-invariance} in finite model theory.
+A sentence is order-invariant if it may use a linear order, but its truth
+does not depend on which linear order is chosen.
+Such sentences are common in descriptive complexity.
+Capturing results assume an ordered structure, but the sentences built in their
+proofs typically use the order as an auxiliary device
+only~\cite[\S1]{ZeumeH16}.
+Order-invariance is undecidable for~$\FO$~\cite[Exer.~9.3]{Libkin04}.
+For~$\FOt$, Zeume and Harwath observed that a sentence fails to be
+order-invariant exactly when some finite structure with two linear orders
+satisfies it under the first order and violates it under the second.
+Order-invariance of~$\FOt$ thus reduces to the complement of the finite
+satisfiability problem for~$\FOt$ over two linear
+orders~\cite[\S1]{ZeumeH16}.
+With a successor at hand, however, the same idea leads to two linear orders
+together with their successors, where satisfiability is
+undecidable~\cite[Thm.~4]{Manuel10}.
+Decidability of order-successor-invariance was thus left
+open~\cite[\S7,~Question~3]{ZeumeH16} and, to the best of our knowledge, is
+not settled by the subsequent progress on both the expressive power and the
+complexity of order-invariant~$\FOt$ by Bednarczyk and
+Grange~\cite{BednarczykG25}.
+They also leave open whether order-invariance is decidable in the presence of
+counting quantifiers~\cite[\S6]{BednarczykG25}; we show that this is indeed
+the case~(Corollary~\ref{cor:counting}).
+
+\subparagraph*{Our results.}
+We close all the gaps above, marked by~$\bigstar$ in Table~\ref{tab:results},
+and settle the question on order-successor-invariance as well.
+In more detail, our contributions are as~follows.
+\begin{enumerate}
+\item \looseness=-1
+  Finite satisfiability of $\FOt[\set{\lesseq_1, \pS_2}]$ is
+  $\NExpTime$-complete, even with arbitrary auxiliary
+  symbols~(Theorem~\ref{thm:one-order-one-succ}), which closes the gap
+  listed by Manuel and Zeume~\cite[Fig.~3]{ManuelZ13}.
+  The proof establishes an exponential-size model property by adapting the
+  circular witnessing scheme of Gr\"{a}del, Kolaitis and
+  Vardi~\cite[\S4]{GraedelKV97} to the plane: we first confine all remote
+  witnesses
+  to a small set of elements, and then cut the model down along~$\lesseq_2$.
+  As a by-product, we reprove $\NExpTime$-completeness of
+  $\FOt[\set{\lesseq, \pS}]$~\cite[Thm.~3]{ZeumeH16} in a slightly simpler way.
+\item Finite satisfiability of $\FOt[\set{\lesseq_1, \lesseq_2}]$ is
+  $\ExpSpace$-hard, already without auxiliary binary
+  symbols~(Theorem~\ref{thm:expspace-hardness}); previously, only the
+  $\NExpTime$ lower bound inherited from~$\FOt$ was~known.
+  We reduce from alternating Turing machines working in exponential
+  time~\cite[Cor.~3.6]{ChandraKS81}.
+  The descendant relation of a tree is definable by two linear orders,
+  namely its pre-order and post-order traversals; this classical fact goes
+  back to Dietz~\cite{Dietz82}.
+  Benaim~\etal\ proved $\ExpSpace$-hardness over finite trees with
+  Kiero\'{n}ski's encoding of
+  runs~\cite[Thm.~3.8]{BenaimBCKLMW16}\cite[Thm.~5]{Kieronski06}, which we also
+  use as a black box, after fixing a minor gap
+  (see~\appref{Appendix~\ref{app:runs}}{App.~B}).
+  Two linear orders need not form a tree, but we observe that the relation they
+  define is always transitive, which is enough for this~encoding.
+\item Finite satisfiability of $\FOt[\set{\lesseq_1, \pS_1, \lesseq_2}]$ is
+  in~$\ExpSpace$, even with arbitrary auxiliary
+  symbols~(Theorem~\ref{thm:expspace-membership}).
+  This exponentially improves the previous $\TwoNExpTime$ bound and
+  confirms the conjecture of Zeume and Harwath~\cite[\S4]{ZeumeH16}.
+  As they hint~\cite[\S4]{ZeumeH16}, we combine their approach with the one
+  without auxiliary~binary~predicates~\cite[\S3.3]{SchwentickZ12}.
+\item In Theorem~\ref{thm:orderinv} we show that both order-invariance and
+  order-successor-invariance of~$\FOt$ are $\coNExpTime$-complete.
+  The proof is strikingly short: swaps of adjacent elements connect any two
+  linear orders, and constants can name the swapped pair, so non-invariance
+  reduces to finite satisfiability of~$\FOt[\set{\lesseq, \pS}]$.
+  This settles the question of Zeume and Harwath on
+  order-successor-invariance~\cite[\S7,~Question~3]{ZeumeH16} and reproves their
+  main result~\cite[Thm.~12]{ZeumeH16} with the optimal bound of Bednarczyk and
+  Grange~\cite[Thm.~3.7]{BednarczykG25}.
+\end{enumerate}
+% lax begin Lax238815.ExpspaceCompleteness
+Together, Items~2 and~3 make $\FOt[\set{\lesseq_1, \lesseq_2}]$ and
+$\FOt[\set{\lesseq_1, \pS_1, \lesseq_2}]$ $\ExpSpace$-complete, with and without
+auxiliary binary symbols; for the second logic, this closes another gap listed
+by Manuel and Zeume~\cite[Fig.~3]{ManuelZ13}.
+% lax end
+In fact, the two columns of Table~\ref{tab:results} now coincide, so auxiliary
+binary symbols come for free in two dimensions, as do constants and higher
+arities~(Fact~\ref{fact:scott}).
+Beyond two dimensions, finite satisfiability with three or more successors
+was recently shown to be decidable~\cite[Thm.~1]{JezMW26}; its exact
+complexity remains open.
+Our proofs need no heavy machinery, so we hope that they are easy to
+build~upon.
+Moreover, all our results have been autoformalised in Lean~4, as we explain at
+the end of~Section~\ref{sec:conclusions}.
+
+\subparagraph*{Organisation.}
+Section~\ref{sec:preliminaries} fixes the notation.
+Section~\ref{sec:one-order-one-succ} proves our first result and shows how we
+cut and rewire models in the plane,
+and Section~\ref{sec:orderinv} deals with order-invariance.
+Sections~\ref{sec:lower-bound} and~\ref{sec:upper-bound} prove the matching
+$\ExpSpace$ lower and upper bounds, and
+Section~\ref{sec:conclusions} discusses open problems.
+The details of Fact~\ref{fact:scott} and Lemma~\ref{lem:runs} are
+in~\appref{Appendices~\ref{app:scott} and~\ref{app:runs}}{Apps.~A and~B}.

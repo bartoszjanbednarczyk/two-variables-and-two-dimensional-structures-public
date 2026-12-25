@@ -1,0 +1,42 @@
+\begin{center}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \node[fo2 lean part=bbeInk!14] (k) at (0,0) {axiom};
+  \node[fo2 lean part=bbeBlue!14] (n) at ($(k.base east)+(3pt,0)$)
+    {exp\_model};
+  \node[fo2 lean part=bbeInk!14] (c) at ($(n.base east)+(3pt,0)$) {:};
+  \node[fo2 lean part=bbeOrange!22] (e) at ($(c.base east)+(3pt,0)$)
+    {$\exists$ c : $\N$,};
+  \node[fo2 lean part=bbeTeal!18] (a) at ($(e.base east)+(3pt,0)$)
+    {$\forall$ \{$\nu$ $\kappa$ : Type\} ($\varphi$ : Formula $\nu$
+     $\kappa$),};
+  \node[fo2 lean part=bbeViolet!16] (h) at (0.6,-0.76)
+    {InNormalForm O $\varphi$ $\to$ FinSat O $\varphi$ $\to$};
+  \node[fo2 lean part=bbeGreen!16] (s) at (0.6,-1.52)
+    {$\exists$ (A : Type) (\_ : Finite A) (\_ : Nonempty A)
+     ($\strA$ : Struct $\nu$ $\kappa$ A),};
+  \node[fo2 lean part=bbeRed!12] (t) at (0.9,-2.28)
+    {Ordered O $\strA$ $\wedge$ $\strA$.Models $\varphi$ $\wedge$
+     Nat.card A $\leqslant$ 2 \textasciicircum{} (c * $\varphi$.size)};
+  \foreach \part/\num in {k/1, n/2, c/3, e/4, a/5, h/6, s/7, t/8}
+    \node[fo2 lean mark, anchor=north] at ($(\part.south)+(0,-1pt)$)
+      {\num};
+  \foreach \num/\row/\gloss in {
+      1/0/{the kind: a claim, proved elsewhere},
+      2/1/{the name of the claim},
+      3/2/{the colon: the statement follows},
+      4/3/{``there is a constant \texttt{c}'', chosen first}}
+    \node[fo2 lean mark] (l\num) at (-1.85,-3.2-0.4*\row) {\num}
+      node[fo2 lean gloss] at ($(l\num.east)+(3pt,0)$) {\gloss};
+  \foreach \num/\row/\gloss in {
+      5/0/{``for all $\nu$, $\kappa$ and every formula $\varphi$'';
+           braces: Lean infers them},
+      6/1/{$\varphi$ is a normal-form sentence with a finite ordered
+           model},
+      7/2/{``there is a structure $\strA$ on a finite non-empty
+           set~\texttt{A}''},
+      8/3/{the conclusion: $\strA$ is ordered, $\strA \models \varphi$,
+           and $|\texttt{A}| \leqslant 2^{\texttt{c}|\varphi|}$}}
+    \node[fo2 lean mark] (l\num) at (3.65,-3.2-0.4*\row) {\num}
+      node[fo2 lean gloss] at ($(l\num.east)+(3pt,0)$) {\gloss};
+\end{tikzpicture}
+\end{center}

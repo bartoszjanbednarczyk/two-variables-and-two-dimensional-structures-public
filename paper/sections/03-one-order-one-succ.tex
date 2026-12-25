@@ -1,0 +1,343 @@
+\section{One Order, One Foreign Successor: Small Models in the Plane}
+\label{sec:one-order-one-succ}
+
+\newcommand{\Wz}{\rmW_{0}}         %
+\newcommand{\Wo}{\rmW_{1}}         %
+\newcommand{\Wt}{\rmW_{2}}         %
+\newcommand{\Rtype}{\rmR_{\alpha}}
+
+\noindent Call a successor relation ${\pS_i} \in \rmO$ \emph{foreign} if the
+linear order~$\lesseq_i$ inducing it is itself absent from~$\rmO$: a sentence
+then sees $\pS_i$-closeness, but has no access to $\lesseq_i$~itself.
+The simplest signature that is really two-dimensional consists of one linear
+order and one foreign successor, and we study it here.
+% lax begin Lax238815.FixedWitnesses
+So let $\rmO \deff \set{\lesseq_1, \pS_2}$, and let $\varphi$ be a sentence in
+Scott normal form~(Fact~\ref{fact:scott}), with universal conjunct~$\chi$ and
+existential conjuncts~$\chi_1, \ldots, \chi_m$, where $m \leqslant |\varphi|$.
+In an ordered structure~$\strA$ we write $\lesseq_2$ for the linear order
+on~$\domA$ that induces~$\pS_2$, unique as $\domA$ is finite.
+As $\lesseq_2$ is not in the signature, types do not mention it, and $\varphi$
+constrains it only through~$\pS_2$.
+Closeness is therefore $\pS_2$-closeness: distinct elements $\ela, \elb$ are
+close exactly when one sits directly above the~other.
+In every model of~$\varphi$ we fix, for each element~$\ela$ and each
+$i \leqslant m$, one witness of~$\ela$ for~$\chi_i$, and regard this choice as
+part of the model.
+From now on, by \emph{witnesses} we mean only these, and whenever we change a
+model, we also say how we choose them anew.
+A witness of~$\ela$, which differs from~$\ela$ by the normal form, is
+called \emph{close} if it is close to~$\ela$, and \emph{remote}~otherwise.
+Let $\rmN_1 \deff |\tpone{\varphi}|$ and $\rmN_2 \deff |\tptwo{\varphi}|$, both
+exponential~in~$|\varphi|$.
+% lax end
+
+% lax begin Lax238815.OneOrderOneSucc
+\begin{theorem}\label{thm:one-order-one-succ}
+  The finite satisfiability problem for $\FOt[\set{\lesseq_1, \pS_2}]$ is
+  $\NExpTime$-complete, even with arbitrary-arity auxiliary predicates and
+  constants.
+\end{theorem}
+% lax end
+
+\noindent This closes the gap listed by Manuel and
+Zeume~\cite[Fig.~3]{ManuelZ13}.
+% lax begin Lax238815.TwoVariableHardness
+Hardness comes from~$\FOt$; the known upper bounds were $\ExpSpace$ without
+extra binary symbols~\cite[Thm.~3.1]{SchwentickZ12} and $\TwoNExpTime$ in
+general~\cite[Thm.~7]{ZeumeH16}.
+% lax end
+Ours relies on an exponential-model~property.
+
+% lax begin Lax238815.ExpModel
+\begin{lemma}\label{lem:exp-model}
+  Let $\varphi$ be an $\FOt[\set{\lesseq_1, \pS_2}]$-sentence in Scott normal
+  form.
+  If $\varphi$ has a finite ordered model, then it has one of
+  size~$2^{O(|\varphi|)}$.
+\end{lemma}
+% lax end
+
+\noindent We adapt the witnessing scheme of Gr\"{a}del, Kolaitis and
+Vardi~\cite[\S4]{GraedelKV97}, as used for two linear
+orders~\cite[Lem.~3.6]{BednarczykG25}.
+We keep the extremal copies of each $1$-type, the \emph{royal court} (theirs
+also holds the witnesses), with two spares on each side, as $\pS_2$ makes at
+most two elements close to a given~one.
+The $2$-type of a remote pair has no $\pS_2$-atom and may be overwritten by any
+such type with the same $1$-types and $\lesseq_1$-atoms without disturbing the
+orders; that of a close pair may not.
+\looseness=-1
+We proceed in two steps, shown in Figure~\ref{fig:warmup}.
+First we \emph{confine} all remote witnesses to an exponentially large
+set~$\rmW$, rewiring only non-distinguished relations~(Lemma~\ref{lem:confine}).
+Then we \emph{shrink} the model until only exponentially many elements lie
+strictly between any two $\lesseq_2$-consecutive members
+of~$\rmW$~(Lemma~\ref{lem:shrink}), which is possible
+precisely because nothing outside~$\rmW$ is still needed as a remote witness.
+The first step refines Otto's treatment of
+$\FOt[\set{\lesseq}]$~\cite[\S3.2]{Otto01}, the second follows the word-based
+arguments for~$\FOt[\set{\pS}]$~\cite[\S4]{EtessamiVW02}.
+Zeume and Harwath take the same two steps
+for~$\FOt[\set{\lesseq, \pS}]$~\cite[Lem.~5]{ZeumeH16}, where every cut
+respects~$\lesseq$.
+
+% lax begin Lax238815.Confine
+\begin{lemma}\label{lem:confine}
+  Let $\strA \models \varphi$.
+  There are a model $\strB \models \varphi$ and a set $\rmW \subseteq \domB$ of
+  size $O(|\varphi|^3 \cdot \rmN_1)$ that contains the bottommost and the
+  topmost element of~$\domB$, and every remote witness in~$\strB$.
+  Moreover, $\domB = \domA$, and $\strA$ and~$\strB$ agree on all $1$-types and
+  on $\lesseq_1$,~$\lesseq_2$~and~$\pS_2$.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.Confine
+\begin{proof}
+We assemble the desired set~$\rmW = \Wz \cupdot \Wo \cupdot \Wt$ in two stages,
+rewire connections of the elements outside~$\Wz \cup \Wo$,
+and finally check that no witness was lost on the~way.
+
+\emph{The royal court.}
+For each $1$-type~$\alpha$ realised
+in~$\strA$, the court~$\Wz$ collects the $m{+}2$ leftmost and the
+$m{+}2$ rightmost realisations of~$\alpha$, or all of them if there are fewer
+than~$2m{+}4$.
+It also contains the bottommost and the topmost element of~$\domA$, so that
+$|\Wz| \leqslant 2(m{+}2)\rmN_1 + 2$.
+Intuitively, $\Wz$ holds enough copies of each $1$-type: an element needs at
+most $m$ witnesses, and at most two copies are close to it and cannot be used in
+the \emph{rebinding}~below.
+
+\emph{Closing under witnesses.}
+Let the set $\Wo$ hold the witnesses of
+the elements of~$\Wz$ that lie outside~$\Wz$, and let $\Wt$ do the same
+for~$\Wo$ outside $\Wz \cupdot \Wo$.
+Put $\rmW \deff \Wz \cupdot \Wo \cupdot \Wt$.
+Every element demands at most $m$ different witnesses,
+hence $|\rmW_{i+1}| \leqslant m|\rmW_i|$ and
+$|\rmW| \leqslant (1{+}m{+}m^2)|\Wz| = O(|\varphi|^3 \rmN_1)$.
+In allocating witnesses we cannot simply stop at $\Wz$ and~$\Wo$.
+The rebinding rewires pairs that enter~$\Wz$ from outside.
+A pair from~$\Wo$ into~$\Wz$, however, may already be fixed as a witness pair of
+its endpoint in~$\Wz$.
+If $\Wo$ were rewired as well, such witnesses would be lost; we therefore spare
+it and~keep~its~own~witnesses~as~$\Wt$.
+
+\input{graphics/fig-warmup.tex}
+
+\emph{Rebinding.}
+The structure~$\strB$ differs from~$\strA$ only in the $2$-types and witnesses
+that we now redefine, for all $\ela \in \domA \setminus (\Wz \cup \Wo)$ at~once.
+Fix such an~$\ela$, write $\elw_i$ for its witness for~$\chi_i$, and discard
+those $i$ for which $\elw_i$ is close to~$\ela$.
+Each remaining $\tp{\strA}{\ela,\elw_i}$ determines the $1$-type of~$\elw_i$ and
+the $\lesseq_1$-side of~$\ela$ on which it lies; we split the indices into
+classes according to this~pair.
+Consider such a class~$\rmJ$, say of $1$-type~$\alpha$ and to the right
+of~$\ela$.
+If $\alpha$ has fewer than $2m{+}4$ realisations, all of them lie in~$\Wz$, the
+$\elw_i$ with $i \in \rmJ$ included, and we leave $\rmJ$ alone.
+Otherwise the $m{+}2$ rightmost realisations of~$\alpha$ form a
+set $\Rtype \subseteq \Wz$, and for $i \in \rmJ$ there are two cases: either
+$\elw_i \in \Rtype$, or $\elw_i$ lies strictly to the left of all of~$\Rtype$
+and then every element of~$\Rtype$ lies to the right of~$\ela$~as~well.
+If the first case holds for all $i \in \rmJ$, we leave $\rmJ$ alone.
+Otherwise all of~$\Rtype$ lies to the right of~$\ela$, and at least $m$ of
+its elements are remote from~$\ela$, while the set
+$\set{\elw_i \mid i \in \rmJ}$ has at most $|\rmJ| \leqslant m$ elements.
+So we may pick an injection $\elw \mapsto \elv_{\elw}$ of this set into the
+elements of~$\Rtype$ remote from~$\ela$ that fixes every $\elw \in \Rtype$,
+redefine
+\[
+  \tp{\strB}{\ela, \elv_{\elw_i}} \deff \tp{\strA}{\ela, \elw_i}
+  \qquad \text{for all } i \in \rmJ ,
+\]
+and fix $\elv_{\elw_i}$ as the new witness of~$\ela$ for~$\chi_i$.
+This is legitimate: the old and the new $2$-type agree on the $1$-types of both
+arguments, both place $\vary$ to the right of~$\varx$, and neither contains an
+$\pS_2$-atom.
+So $\lesseq_1$, $\lesseq_2$, $\pS_2$ and all $1$-types survive, $\strB$ is again
+ordered, and the imposed $2$-type is realised in~$\strA$ and hence
+entails~$\chi$.
+
+\emph{Nothing breaks.}
+Every pair touched above has one endpoint
+outside $\Wz \cup \Wo$ and the other inside~$\Wz$.
+The witnesses of the elements of~$\Wz$ lie in $\Wz \cup \Wo$, those of~$\Wo$
+in~$\rmW$.
+So no witness pair of an element of $\Wz \cup \Wo$ is ever touched,
+and each such element keeps all its witnesses inside~$\rmW$.
+Finally, take an element $\ela$ outside $\Wz \cup \Wo$.
+Its close witnesses survive, since no element close to~$\ela$ is ever
+picked as a target~$\elv_{\elw}$.
+Its remote witnesses now lie in~$\Wz$ and still witness their demands.
+Indeed, distinct witnesses of one class get distinct targets, and distinct
+classes pick targets from disjoint sets: these belong to distinct $1$-types, or,
+for one~$\alpha$ with at least $2m{+}4$ realisations, one set consists of the
+$m{+}2$ leftmost and the other of the $m{+}2$ rightmost~ones.
+Together with $|\rmW| = O(|\varphi|^3\rmN_1)$ this proves~the~lemma.
+\end{proof}
+% lax end
+
+\noindent With all remote witnesses inside~$\rmW$, no element between two
+$\lesseq_2$-consecutive members of~$\rmW$ is anybody's remote witness.
+Such stretches can therefore be shortened by cutting between two
+$\pS_2$-pairs of equal $2$-type, provided that the cut respects~$\lesseq_1$.
+
+% lax begin Lax238815.Shrink
+\begin{lemma}\label{lem:shrink}
+  Let $\strA \models \varphi$ and let $\rmW \subseteq \domA$ contain the
+  bottommost and the topmost element of~$\domA$, and every remote
+  witness in~$\strA$.
+  Then $\varphi$ has a model of size at most~$|\rmW| \cdot (\rmN_2{+}1)^2$.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.Shrink
+\begin{proof}
+As $\rmW$ contains the bottommost and the topmost element, every element
+outside~$\rmW$ lies strictly between two $\lesseq_2$-consecutive members
+of~$\rmW$.
+Fix such members $\elb_1 \less_2 \elb_2$, let
+$\elu_1 \less_2 \cdots \less_2 \elu_n$ be the elements strictly between them,
+and suppose that $n \geqslant (\rmN_2{+}1)^2$.
+For $1 \leqslant s < n$ put $\tau_s \deff \tp{\strA}{\elu_s,\elu_{s+1}}$.
+We shall delete $\elu_{s+1}, \ldots, \elu_t$ for some $s < t$ and give
+$(\elu_s, \elu_{t+1})$ the $2$-type~$\tau_s$.
+This respects $1$-types if $\tau_s = \tau_t$, and it respects~$\lesseq_1$ if
+\[
+  \text{$\elu_{s+1}$ and~$\elu_{t+1}$ lie on the same side of~$\elu_s$
+  (both to its left, or both to its right).}
+  \tag{$\dagger$}
+\]
+If $\pS_2$ were the successor of~$\lesseq_1$, every $\elu_{s+1}$ would lie to
+the right of~$\elu_s$.
+Then all $s < t$ would satisfy~$(\dagger)$, and already
+$n \geqslant \rmN_2{+}2$ would force $\tau_s = \tau_t$ for some $s < t$.
+In general, the pairs $(\elu_s, \elu_{s+1})$ may take the shape
+of a \enquote{ladder} whose \enquote{rungs} keep shifting to the left.
+For example, we may have
+$\elu_3 \less_1 \elu_4 \less_1 \elu_1 \less_1 \elu_2$ and $\tau_1 = \tau_3$;
+then $\elu_2$ lies to the right of~$\elu_1$, but $\elu_4$ to its left.
+So equal $2$-types do not give~$(\dagger)$, but we show that ladders are~short.
+
+\emph{Finding a cut.}
+Suppose that no $s < t$ satisfies
+$\tau_s = \tau_t$ and~$(\dagger)$.
+Let $\beta$ be a $2$-type placing $\vary$ to the right of~$\varx$, and let
+$t_1 < \cdots < t_r$ be the indices~$s$ with $\tau_s = \beta$.
+For all $i < j$, as $\tau_{t_i} = \tau_{t_j}$,
+we see that $(\dagger)$ fails for $t_i$ and~$t_j$.
+Since $\elu_{t_i+1}$ lies to the right of~$\elu_{t_i}$, the element
+$\elu_{t_j+1}$ lies to its left.
+Thus, as in the example above, the pairs of $2$-type~$\beta$ form a ladder:
+\[
+  \elu_{t_j} \less_1 \elu_{t_j+1} \less_1 \elu_{t_i} \less_1 \elu_{t_i+1} .
+  \tag{$\clubsuit$}
+\]
+Now fix $i < r$.
+By~$(\clubsuit)$, $\elu_{t_{i+1}}$ lies to the left of~$\elu_{t_i}$ and
+$\elu_{t_i+1}$ to its right, so $t_i{+}1 < t_{i+1}$.
+Let $s_i < t_{i+1}$ be the largest index such that $\elu_{s_i}$ lies to the
+right of~$\elu_{t_i}$; as $t_i{+}1$ qualifies, $s_i > t_i$.
+Then $\elu_{s_i+1}$ lies to the left of~$\elu_{t_i}$, by the choice of~$s_i$,
+or by~$(\clubsuit)$ if $s_i{+}1 = t_{i+1}$.
+Hence
+\[
+  \elu_{s_i+1} \less_1 \elu_{t_i} \less_1 \elu_{s_i} ,
+  \tag{$\spadesuit$}
+\]
+\ie $(\elu_{s_i}, \elu_{s_i+1})$ jumps leftwards over~$\elu_{t_i}$, and
+$\tau_{s_i}$ places $\vary$ to the left of~$\varx$.
+Moreover, $\tau_{s_i} \neq \tau_{s_j}$ for $i < j < r$.
+Indeed, suppose otherwise.
+As $s_i < t_{i+1} \leqslant t_j < s_j$ and $(\dagger)$ fails for $s_i$
+and~$s_j$, the element $\elu_{s_j+1}$ lies to the right of~$\elu_{s_i}$.
+By $(\spadesuit)$ and~$(\clubsuit)$, it then also lies to the right of
+$\elu_{t_i}$ and of~$\elu_{t_j}$, which contradicts~$(\spadesuit)$~for~$j$.
+Let $p$ and~$q$ be the numbers of $2$-types in~$\tptwo{\varphi}$ placing
+$\vary$ to the right and to the left of~$\varx$, respectively.
+So $\beta$ is taken by at most $q{+}1$ of the~$\tau_s$.
+Symmetrically (reverse~$\lesseq_1$), every $2$-type placing $\vary$ to the
+left of~$\varx$ is taken at most $p{+}1$ times.
+As $p{+}q \leqslant \rmN_2$, counting the $n{-}1$ indices~$s$ by
+$2$-types contradicts $n \geqslant (\rmN_2{+}1)^2$:
+\[
+  n - 1 \;\leqslant\; p(q{+}1) + q(p{+}1) \;\leqslant\;
+  \tfrac{1}{2}\rmN_2^2 + \rmN_2 \;<\; (\rmN_2{+}1)^2 - 1 .
+\]
+
+\emph{Performing the cut.}
+So let $s < t$ satisfy
+$\tau_s = \tau_t$ and~$(\dagger)$.
+Put $\ela_1 \deff \elu_s$, $\ela_2 \deff \elu_{s+1}$, $\elc_1 \deff \elu_t$
+and $\elc_2 \deff \elu_{t+1}$, where possibly $\ela_2 = \elc_1$.
+Let $\strC$ arise from~$\strA$ by deleting every $\elu$ with
+$\ela_2 \lesseq_2 \elu \less_2 \elc_2$ and setting
+$\tp{\strC}{\ela_1, \elc_2} \deff \tau_s$, inheriting all else from~$\strA$.
+Now $\elc_2$ sits directly above~$\ela_1$, and no other pair changes its
+closeness.
+The type~$\tau_s$ contains $\pS_2(\varx,\vary)$, as $\elu_{s+1}$ sits
+directly above~$\elu_s$.
+It agrees with the $1$-types of $\ela_1$ and~$\elc_2$, as $\tau_s = \tau_t$.
+It places $\vary$ to the right of~$\varx$ exactly when $\ela_2$ lies to the
+right of~$\ela_1$, \ie by~$(\dagger)$, exactly when $\elc_2$ does.
+So $\strC$ is~ordered.
+
+\emph{Nothing breaks.}
+Every $1$-type and every $2$-type
+realised in~$\strC$ is realised in~$\strA$, and thus entails~$\chi$.
+Remote witnesses lie in~$\rmW$, which contains neither $\ela_1$ nor $\elc_2$ nor
+any deleted element.
+So they survive and serve the same demands.
+Only $\ela_1$ and~$\elc_2$ can lose close witnesses.
+Since $(\ela_1, \elc_2)$ now realises $\tau_s = \tau_t$, the element $\elc_2$
+replaces~$\ela_2$ as a witness of~$\ela_1$, and $\ela_1$ replaces $\elc_1$ as a
+witness of~$\elc_2$.
+Thus $\strC \models \varphi$, and $\strC$ and~$\rmW$ meet the assumptions of
+the lemma.
+We repeat such cuts until fewer than $(\rmN_2{+}1)^2$ elements lie between any
+two $\lesseq_2$-consecutive members of~$\rmW$.
+Then at most $|\rmW| + (|\rmW|{-}1)\big((\rmN_2{+}1)^2{-}1\big) \leqslant{}$
+\mbox{$|\rmW| \cdot (\rmN_2{+}1)^2$}~elements~remain.
+\end{proof}
+% lax end
+
+% lax begin Lax238815Proofs.ExpModel
+\begin{proof}[Proof of Lemma~\ref{lem:exp-model}]
+Let $\strA \models \varphi$ be finite.
+Lemma~\ref{lem:confine} provides $\strB \models \varphi$ and a set~$\rmW$ of
+size $O(|\varphi|^3\rmN_1)$ holding every remote witness and the bottommost and
+the topmost element of~$\domB$.
+Lemma~\ref{lem:shrink} then yields a model of size
+$O(|\varphi|^3 \cdot \rmN_1 \cdot \rmN_2^2)$,
+which~is~$2^{O(|\varphi|)}$.
+\end{proof}
+% lax end
+
+\noindent It remains to turn the exponential-model property into a decision
+procedure.
+
+% lax begin Lax238815Proofs.OneOrderOneSucc
+\begin{proof}[Proof of Theorem~\ref{thm:one-order-one-succ}]
+Given $\varphi \in \FOt[\set{\lesseq_1,\pS_2}]$, we guess an output~$\psi$ of
+the procedure from Fact~\ref{fact:scott}, then a structure~$\strA$ of
+size~$2^{O(|\psi|)}$~(Lemma~\ref{lem:exp-model} for~$\psi$), and accept whenever
+$\strA \models \psi$.
+For this we check, as in the preliminaries, that $\strA$ is ordered, that
+every realised $1$-type and $2$-type entails the universal conjunct, and that
+every element has its $m$ witnesses.
+This yields the desired $\NExpTime$ procedure.
+\end{proof}
+% lax end
+
+% lax begin Lax238815.ForcedSuccessor
+\noindent Finally, note that the axiom
+$\forall{\varx}\forall{\vary}\,(\pS_2(\varx,\vary) \to \varx \lesseq_1 \vary)$
+forces $\pS_2$ to be the successor of~$\lesseq_1$.
+As~a consequence, Theorem~\ref{thm:one-order-one-succ} reproves
+$\NExpTime$-completeness
+of~\mbox{$\FOt[\set{\lesseq,\pS}]$}~\cite[Thm.~3]{ZeumeH16}.
+% lax end

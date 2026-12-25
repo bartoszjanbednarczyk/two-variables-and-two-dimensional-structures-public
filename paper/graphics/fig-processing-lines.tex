@@ -1,0 +1,61 @@
+\begin{figure}[!ht]
+\centering
+\newcommand{\plframe}[2]{%
+  \draw[fo2 below] (0.5,0.5) rectangle (10.5,#1);
+  \draw[fo2 grid, step=1] (0.5,0.5) grid (10.5,10.5);
+  \draw[fo2 line] (0.5,#1) -- (10.5,#1);
+  \draw[fo2 axis] (0.25,0.25) -- (11.2,0.25);
+  \draw[fo2 axis] (0.25,0.25) -- (0.25,11.2);
+  \node[bbe label, anchor=west]  at (11.1,0.25) {$\lesseq_1$};
+  \node[bbe label, anchor=south] at (0.25,11.0) {$\lesseq_2$};
+  \node[bbe big label] at (5.5,11.6) {$#2$};}
+\begin{tikzpicture}[x=5mm, y=3.6mm]
+  \plframe{4.5}{\lambda_i}
+  \node[fo2 max]        at (10,1) {};
+  \node[fo2 min]        at (8,2)  {};
+  \node[fo2 min]   (l3) at (7,3)  {};
+  \node[fo2 max]   (la) at (9,4)  {};
+  \node[fo2 max]   (ln) at (6,5)  {};
+  \node[fo2 min]        at (1,6)  {};
+  \node[bbe ghost]      at (4,7)  {};
+  \node[fo2 max]        at (5,8)  {};
+  \node[bbe world] (lw) at (3,9)  {};
+  \node[fo2 min]        at (2,10) {};
+  \node[bbe label, fo2 on shade, anchor=west] at (8.35,2) {$\elb$};
+  \node[bbe label, fo2 on shade, anchor=west] at (9.35,4) {$\ela_i$};
+  \node[bbe label, fo2 on grid,  anchor=east] at (5.65,5) {$\ela_{i+1}$};
+  \node[bbe note,  fo2 on grid,  anchor=east] at (3.65,7) {$\elc$};
+  \node[bbe label, fo2 on grid,  anchor=east] at (2.65,9) {$\elw$};
+  \draw[fo2 r] (la) to[out=95, in=-5, looseness=0.95] (lw);
+  \draw[fo2 r] (ln) to[bend right=12] (l3);
+\end{tikzpicture}\hfill
+\begin{tikzpicture}[x=5mm, y=3.6mm]
+  \plframe{5.5}{\lambda_{i+1}}
+  \node[fo2 max]        at (10,1) {};
+  \node[bbe ghost]      at (8,2)  {};
+  \node[fo2 min]   (r3) at (7,3)  {};
+  \node[fo2 max]   (ra) at (9,4)  {};
+  \node[fo2 min]   (rn) at (6,5)  {};
+  \node[fo2 min]        at (1,6)  {};
+  \node[fo2 max]        at (4,7)  {};
+  \node[fo2 max]        at (5,8)  {};
+  \node[bbe world] (rw) at (3,9)  {};
+  \node[fo2 min]        at (2,10) {};
+  \node[bbe note,  fo2 on shade, anchor=west] at (8.35,2) {$\elb$};
+  \node[bbe label, fo2 on shade, anchor=west] at (9.35,4) {$\ela_i$};
+  \node[bbe label, fo2 on shade, anchor=east] at (5.65,5) {$\ela_{i+1}$};
+  \node[bbe label, fo2 on grid,  anchor=east] at (3.65,7) {$\elc$};
+  \node[bbe label, fo2 on grid,  anchor=east] at (2.65,9) {$\elw$};
+  \draw[fo2 r] (ra) to[out=95, in=-5, looseness=0.95] (rw);
+  \draw[fo2 r] (rn) to[bend right=12] (r3);
+\end{tikzpicture}
+\caption{Two consecutive lines for one $1$-type and one demand~$\pR$ (red), so
+$m = 1$; we omit the $\pS_2$-edges and most $\pR$-edges.
+Violet elements are in~$\domB^{\delta,\min}$, orange ones
+in~$\domB^{\delta,\max}$, and pale ones are not in the processing line; the part
+below the dashed line is shaded.
+When $\ela_{i+1}$ crosses the line, it replaces~$\elb$
+in~$\domB^{\downarrow,\min}$, and $\elc$ enters~$\domB^{\uparrow,\max}$, while
+$\ela_i$ keeps its non-extremal witness~$\elw$.}
+\label{fig:processing-lines}
+\end{figure}

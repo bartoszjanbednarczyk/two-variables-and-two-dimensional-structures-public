@@ -1,0 +1,296 @@
+\begin{thebibliography}{10}
+
+\bibitem{BednarczykG25}
+Bartosz Bednarczyk and Julien Grange.
+\newblock {About the Expressive Power and Complexity of Order-Invariance with
+  Two Variables}.
+\newblock {\em Logical Methods in Computer Science}, 21(1):30:1--30:28, 2025.
+\newblock \href {https://doi.org/10.46298/LMCS-21(1:30)2025}
+  {\path{doi:10.46298/LMCS-21(1:30)2025}}.
+
+\bibitem{BednarczykKS26}
+Bartosz~Jan Bednarczyk, Daumantas Kojelis, and Krzysztof Szyma{\'n}ski.
+\newblock {Two Variables and Two-Dimensional Structures}.
+\newblock {\em CoRR}, 2026.
+\newblock \href {https://arxiv.org/abs/2610.20937} {\path{arXiv:2610.20937}},
+  \href {https://doi.org/10.48550/arXiv.2610.20937}
+  {\path{doi:10.48550/arXiv.2610.20937}}.
+
+\bibitem{BenaimBCKLMW16}
+Saguy Benaim, Michael Benedikt, Witold Charatonik, Emanuel Kiero{\'n}ski,
+  Rastislav Lenhardt, Filip Mazowiecki, and James Worrell.
+\newblock {Complexity of Two-Variable Logic on Finite Trees}.
+\newblock {\em ACM Transactions on Computational Logic}, 17(4):32:1--32:38,
+  2016.
+\newblock \href {https://doi.org/10.1145/2996796} {\path{doi:10.1145/2996796}}.
+
+\bibitem{BojanczykDMSS11}
+Miko{\l}aj Boja{\'n}czyk, Claire David, Anca Muscholl, Thomas Schwentick, and
+  Luc Segoufin.
+\newblock {Two-Variable Logic on Data Words}.
+\newblock {\em ACM Transactions on Computational Logic}, 12(4):27:1--27:26,
+  2011.
+\newblock \href {https://doi.org/10.1145/1970398.1970403}
+  {\path{doi:10.1145/1970398.1970403}}.
+
+\bibitem{ChandraKS81}
+Ashok~K. Chandra, Dexter Kozen, and Larry~J. Stockmeyer.
+\newblock {Alternation}.
+\newblock {\em Journal of the ACM}, 28(1):114--133, 1981.
+\newblock \href {https://doi.org/10.1145/322234.322243}
+  {\path{doi:10.1145/322234.322243}}.
+
+\bibitem{CharatonikW13}
+Witold Charatonik and Piotr Witkowski.
+\newblock {Two-Variable Logic with Counting and Trees}.
+\newblock In {\em Proceedings of the Symposium on Logic in Computer Science
+  (LICS)}, pages 73--82. {IEEE}, 2013.
+\newblock \href {https://doi.org/10.1109/LICS.2013.12}
+  {\path{doi:10.1109/LICS.2013.12}}.
+
+\bibitem{CharatonikW16}
+Witold Charatonik and Piotr Witkowski.
+\newblock {Two-Variable Logic with Counting and a Linear Order}.
+\newblock {\em Logical Methods in Computer Science}, 12(2):8:1--8:31, 2016.
+\newblock \href {https://doi.org/10.2168/LMCS-12(2:8)2016}
+  {\path{doi:10.2168/LMCS-12(2:8)2016}}.
+
+\bibitem{CzerwinskiO21}
+Wojciech Czerwi{\'n}ski and {\L}ukasz Orlikowski.
+\newblock {Reachability in Vector Addition Systems is Ackermann-Complete}.
+\newblock In {\em Proceedings of the Symposium on Foundations of Computer
+  Science (FOCS)}, pages 1229--1240. {IEEE}, 2021.
+\newblock \href {https://doi.org/10.1109/FOCS52979.2021.00120}
+  {\path{doi:10.1109/FOCS52979.2021.00120}}.
+
+\bibitem{Dietz82}
+Paul~F. Dietz.
+\newblock {Maintaining Order in a Linked List}.
+\newblock In {\em Proceedings of the Symposium on Theory of Computing (STOC)},
+  pages 122--127. {ACM}, 1982.
+\newblock \href {https://doi.org/10.1145/800070.802184}
+  {\path{doi:10.1145/800070.802184}}.
+
+\bibitem{EtessamiVW02}
+Kousha Etessami, Moshe~Y. Vardi, and Thomas Wilke.
+\newblock {First-Order Logic with Two Variables and Unary Temporal Logic}.
+\newblock {\em Information and Computation}, 179(2):279--295, 2002.
+\newblock \href {https://doi.org/10.1006/inco.2001.2953}
+  {\path{doi:10.1006/inco.2001.2953}}.
+
+\bibitem{Figueira12}
+Diego Figueira.
+\newblock {Satisfiability for Two-Variable Logic with Two Successor Relations
+  on Finite Linear Orders}.
+\newblock {\em CoRR}, 2012.
+\newblock \href {https://arxiv.org/abs/1204.2495} {\path{arXiv:1204.2495}},
+  \href {https://doi.org/10.48550/arXiv.1204.2495}
+  {\path{doi:10.48550/arXiv.1204.2495}}.
+
+\bibitem{FiukKM25}
+Oskar Fiuk, Emanuel Kiero{\'n}ski, and Vincent Michielini.
+\newblock {Two-Variable Logic for Hierarchically Partitioned and Ordered Data}.
+\newblock In {\em Proceedings of the Conference on Principles of Knowledge
+  Representation and Reasoning (KR)}, pages 316--325. {IJCAI} Organization,
+  2025.
+\newblock \href {https://doi.org/10.24963/kr.2025/31}
+  {\path{doi:10.24963/kr.2025/31}}.
+
+\bibitem{GraedelKV97}
+Erich Gr{\"a}del, Phokion~G. Kolaitis, and Moshe~Y. Vardi.
+\newblock {On the Decision Problem for Two-Variable First-Order Logic}.
+\newblock {\em The Bulletin of Symbolic Logic}, 3(1):53--69, 1997.
+\newblock \href {https://doi.org/10.2307/421196} {\path{doi:10.2307/421196}}.
+
+\bibitem{JezMW26}
+Artur Je{\.z}, Jakub Michaliszyn, and Piotr Witkowski.
+\newblock {Finite Satisfiability of Two-Variable Logic with Arbitrarily Many
+  Successors}.
+\newblock {\em CoRR}, 2026.
+\newblock \href {https://arxiv.org/abs/2610.19943} {\path{arXiv:2610.19943}},
+  \href {https://doi.org/10.48550/arXiv.2610.19943}
+  {\path{doi:10.48550/arXiv.2610.19943}}.
+
+\bibitem{Kieronski06}
+Emanuel Kiero{\'n}ski.
+\newblock {On the Complexity of the Two-Variable Guarded Fragment with
+  Transitive Guards}.
+\newblock {\em Information and Computation}, 204(11):1663--1703, 2006.
+\newblock \href {https://doi.org/10.1016/j.ic.2006.08.001}
+  {\path{doi:10.1016/j.ic.2006.08.001}}.
+
+\bibitem{Kieronski11}
+Emanuel Kiero{\'n}ski.
+\newblock {Decidability Issues for Two-Variable Logics with Several Linear
+  Orders}.
+\newblock In {\em Proceedings of the Conference on Computer Science Logic
+  (CSL)}, volume~12 of {\em Leibniz International Proceedings in Informatics
+  (LIPIcs)}, pages 337--351. Schloss Dagstuhl~-- Leibniz-Zentrum f{\"u}r
+  Informatik, 2011.
+\newblock \href {https://doi.org/10.4230/LIPIcs.CSL.2011.337}
+  {\path{doi:10.4230/LIPIcs.CSL.2011.337}}.
+
+\bibitem{KieronskiO12}
+Emanuel Kiero{\'n}ski and Martin Otto.
+\newblock {Small Substructures and Decidability Issues for First-Order Logic
+  with Two Variables}.
+\newblock {\em The Journal of Symbolic Logic}, 77(3):729--765, 2012.
+\newblock \href {https://doi.org/10.2178/jsl/1344862160}
+  {\path{doi:10.2178/jsl/1344862160}}.
+
+\bibitem{KieronskiPT18}
+Emanuel Kiero{\'n}ski, Ian Pratt-Hartmann, and Lidia Tendera.
+\newblock {Two-Variable Logics with Counting and Semantic Constraints}.
+\newblock {\em ACM SIGLOG News}, 5(3):22--43, 2018.
+\newblock \href {https://doi.org/10.1145/3242953.3242958}
+  {\path{doi:10.1145/3242953.3242958}}.
+
+\bibitem{KieronskiT09}
+Emanuel Kiero{\'n}ski and Lidia Tendera.
+\newblock {On Finite Satisfiability of Two-Variable First-Order Logic with
+  Equivalence Relations}.
+\newblock In {\em Proceedings of the Symposium on Logic in Computer Science
+  (LICS)}, pages 123--132. {IEEE}, 2009.
+\newblock \href {https://doi.org/10.1109/LICS.2009.39}
+  {\path{doi:10.1109/LICS.2009.39}}.
+
+\bibitem{LabaiKOV20}
+Nadia Labai, Tomer Kotek, Magdalena Ortiz, and Helmut Veith.
+\newblock {Pebble-Intervals Automata and FO$^2$ with Two Orders}.
+\newblock In {\em Proceedings of the Conference on Language and Automata Theory
+  and Applications (LATA)}, volume 12038 of {\em Lecture Notes in Computer
+  Science}, pages 208--221. Springer, 2020.
+\newblock \href {https://doi.org/10.1007/978-3-030-40608-0_14}
+  {\path{doi:10.1007/978-3-030-40608-0_14}}.
+
+\bibitem{Leroux21}
+J{\'e}r{\^o}me Leroux.
+\newblock {The Reachability Problem for Petri Nets is Not Primitive Recursive}.
+\newblock In {\em Proceedings of the Symposium on Foundations of Computer
+  Science (FOCS)}, pages 1241--1252. {IEEE}, 2021.
+\newblock \href {https://doi.org/10.1109/FOCS52979.2021.00121}
+  {\path{doi:10.1109/FOCS52979.2021.00121}}.
+
+\bibitem{Libkin04}
+Leonid Libkin.
+\newblock {\em {Elements of Finite Model Theory}}.
+\newblock Texts in Theoretical Computer Science. An {EATCS} Series. Springer,
+  2004.
+\newblock \href {https://doi.org/10.1007/978-3-662-07003-1}
+  {\path{doi:10.1007/978-3-662-07003-1}}.
+
+\bibitem{Manuel10}
+Amaldev Manuel.
+\newblock {Two Variables and Two Successors}.
+\newblock In {\em Proceedings of the Symposium on Mathematical Foundations of
+  Computer Science (MFCS)}, volume 6281 of {\em Lecture Notes in Computer
+  Science}, pages 513--524. Springer, 2010.
+\newblock \href {https://doi.org/10.1007/978-3-642-15155-2_45}
+  {\path{doi:10.1007/978-3-642-15155-2_45}}.
+
+\bibitem{ManuelZ13}
+Amaldev Manuel and Thomas Zeume.
+\newblock {Two-Variable Logic on 2-Dimensional Structures}.
+\newblock In {\em Proceedings of the Conference on Computer Science Logic
+  (CSL)}, volume~23 of {\em Leibniz International Proceedings in Informatics
+  (LIPIcs)}, pages 484--499. Schloss Dagstuhl~-- Leibniz-Zentrum f{\"u}r
+  Informatik, 2013.
+\newblock \href {https://doi.org/10.4230/LIPIcs.CSL.2013.484}
+  {\path{doi:10.4230/LIPIcs.CSL.2013.484}}.
+
+\bibitem{MarxR05}
+Maarten Marx and Maarten de~Rijke.
+\newblock {Semantic Characterizations of Navigational XPath}.
+\newblock {\em ACM SIGMOD Record}, 34(2):41--46, 2005.
+\newblock \href {https://doi.org/10.1145/1083784.1083792}
+  {\path{doi:10.1145/1083784.1083792}}.
+
+\bibitem{MichaliszynW26}
+Jakub Michaliszyn and Piotr Witkowski.
+\newblock {Two-Variable Logic with Arbitrarily Many Successor Relations}.
+\newblock {\em CoRR}, 2026.
+\newblock \href {https://arxiv.org/abs/2610.09758} {\path{arXiv:2610.09758}},
+  \href {https://doi.org/10.48550/arXiv.2610.09758}
+  {\path{doi:10.48550/arXiv.2610.09758}}.
+
+\bibitem{Mortimer75}
+Michael Mortimer.
+\newblock {On Languages with Two Variables}.
+\newblock {\em Zeitschrift f{\"u}r Mathematische Logik und Grundlagen der
+  Mathematik}, 21(1):135--140, 1975.
+\newblock \href {https://doi.org/10.1002/malq.19750210118}
+  {\path{doi:10.1002/malq.19750210118}}.
+
+\bibitem{Otto01}
+Martin Otto.
+\newblock {Two Variable First-Order Logic over Ordered Domains}.
+\newblock {\em The Journal of Symbolic Logic}, 66(2):685--702, 2001.
+\newblock \href {https://doi.org/10.2307/2695037} {\path{doi:10.2307/2695037}}.
+
+\bibitem{PrattHartmann18}
+Ian Pratt-Hartmann.
+\newblock {Finite Satisfiability for Two-Variable, First-Order Logic with One
+  Transitive Relation is Decidable}.
+\newblock {\em Mathematical Logic Quarterly}, 64(3):218--248, 2018.
+\newblock \href {https://doi.org/10.1002/malq.201700055}
+  {\path{doi:10.1002/malq.201700055}}.
+
+\bibitem{PrattHartmann23}
+Ian Pratt-Hartmann.
+\newblock {\em {Fragments of First-Order Logic}}, volume~56 of {\em Oxford
+  Logic Guides}.
+\newblock Oxford University Press, 2023.
+\newblock \href {https://doi.org/10.1093/oso/9780192867964.001.0001}
+  {\path{doi:10.1093/oso/9780192867964.001.0001}}.
+
+\bibitem{Savitch70}
+Walter~J. Savitch.
+\newblock {Relationships between Nondeterministic and Deterministic Tape
+  Complexities}.
+\newblock {\em Journal of Computer and System Sciences}, 4(2):177--192, 1970.
+\newblock \href {https://doi.org/10.1016/S0022-0000(70)80006-X}
+  {\path{doi:10.1016/S0022-0000(70)80006-X}}.
+
+\bibitem{SchwentickZ10}
+Thomas Schwentick and Thomas Zeume.
+\newblock {Two-Variable Logic with Two Order Relations}.
+\newblock In {\em Proceedings of the Conference on Computer Science Logic
+  (CSL)}, volume 6247 of {\em Lecture Notes in Computer Science}, pages
+  499--513. Springer, 2010.
+\newblock \href {https://doi.org/10.1007/978-3-642-15205-4_38}
+  {\path{doi:10.1007/978-3-642-15205-4_38}}.
+
+\bibitem{SchwentickZ12}
+Thomas Schwentick and Thomas Zeume.
+\newblock {Two-Variable Logic with Two Order Relations}.
+\newblock {\em Logical Methods in Computer Science}, 8(1):15:1--15:27, 2012.
+\newblock \href {https://doi.org/10.2168/LMCS-8(1:15)2012}
+  {\path{doi:10.2168/LMCS-8(1:15)2012}}.
+
+\bibitem{SzwastT13}
+Wies{\l}aw Szwast and Lidia Tendera.
+\newblock {FO$^2$ with One Transitive Relation is Decidable}.
+\newblock In {\em Proceedings of the Symposium on Theoretical Aspects of
+  Computer Science (STACS)}, volume~20 of {\em Leibniz International
+  Proceedings in Informatics (LIPIcs)}, pages 317--328. Schloss Dagstuhl~--
+  Leibniz-Zentrum f{\"u}r Informatik, 2013.
+\newblock \href {https://doi.org/10.4230/LIPIcs.STACS.2013.317}
+  {\path{doi:10.4230/LIPIcs.STACS.2013.317}}.
+
+\bibitem{TorunczykZ22}
+Szymon Toru{\'n}czyk and Thomas Zeume.
+\newblock {Register Automata with Extrema Constraints, and an Application to
+  Two-Variable Logic}.
+\newblock {\em Logical Methods in Computer Science}, 18(1):42:1--42:38, 2022.
+\newblock \href {https://doi.org/10.46298/LMCS-18(1:42)2022}
+  {\path{doi:10.46298/LMCS-18(1:42)2022}}.
+
+\bibitem{ZeumeH16}
+Thomas Zeume and Frederik Harwath.
+\newblock {Order-Invariance of Two-Variable Logic is Decidable}.
+\newblock In {\em Proceedings of the Symposium on Logic in Computer Science
+  (LICS)}, pages 807--816. {ACM}, 2016.
+\newblock \href {https://doi.org/10.1145/2933575.2933594}
+  {\path{doi:10.1145/2933575.2933594}}.
+
+\end{thebibliography}

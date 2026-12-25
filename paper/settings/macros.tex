@@ -1,0 +1,99 @@
+\newcommand{\complexityclass}[1]{\textnormal{\textsc{#1}}} %
+\newcommand{\ExpTime}{\complexityclass{ExpTime}} %
+\newcommand{\AExpTime}{\complexityclass{AExpTime}} %
+\newcommand{\ExpSpace}{\complexityclass{ExpSpace}} %
+\newcommand{\TwoExpSpace}{\complexityclass{2ExpSpace}} %
+\newcommand{\PSpace}{\complexityclass{PSpace}} %
+\newcommand{\APSpace}{\complexityclass{APSpace}} %
+\newcommand{\NExpTime}{\complexityclass{NExpTime}} %
+\newcommand{\NExp}{\complexityclass{NExp}} %
+\newcommand{\TwoExpTime}{\complexityclass{2ExpTime}} %
+\newcommand{\TwoNExpTime}{\complexityclass{2NExpTime}} %
+\newcommand{\TwoExp}{\complexityclass{2Exp}} %
+\newcommand{\coNExpTime}{\textnormal{co}\NExpTime} %
+\newcommand{\Vass}{\complexityclass{Vass}} %
+\hyphenation{Exp-Time} %
+\hyphenation{NExp-Time} %
+\hyphenation{Exp-Space} %
+
+\newcommand{\deff}{\coloneqq}
+\newcommand{\N}{\mathbb{N}} %
+\newcommand{\Ninf}{\mathbb{N}_{\omega}} %
+\newcommand{\Nplus}{\N_{+}} %
+\newcommand{\Z}{\mathbb{Z}} %
+\newcommand{\Q}{\mathbb{Q}} %
+\newcommand{\set}[1]{\{#1\}} %
+\renewcommand{\iff}{\leftrightarrow} %
+\newcommand{\cupdot}{\mathbin{\mathaccent\cdot\cup}} %
+\newcommand{\lesslex}{<_{\mathrm{lex}}} %
+\newcommand{\lesseqlex}{\leq_{\mathrm{lex}}} %
+\newcommand{\restr}{\!\!\restriction\!\!}
+\newcommand{\powerset}[1]{\mathcal{P}(#1)}
+\newcommand{\lesseq}{\preceq} %
+\newcommand{\less}{\prec} %
+
+\makeatletter %
+\newcommand{\hathat}[1]{%
+\begingroup%
+  \let\macc@kerna\z@%
+  \let\macc@kernb\z@%
+  \let\macc@nucleus\@empty%
+  \hat{\mathchoice%
+    {\raisebox{.2ex}{\vphantom{\ensuremath{\displaystyle #1}}}}%
+    {\raisebox{.2ex}{\vphantom{\ensuremath{\textstyle #1}}}}%
+    {\raisebox{.16ex}{\vphantom{\ensuremath{\scriptstyle #1}}}}%
+    {\raisebox{.14ex}{\vphantom{\ensuremath{\scriptscriptstyle #1}}}}%
+    \smash{\hat{#1}}}%
+\endgroup%
+}
+\makeatother
+
+\newcommand{\Logic}[1]{\ensuremath{\mathrm{#1}}} %
+\newcommand{\FO}{\Logic{FO}}    %
+\newcommand{\FOt}{\Logic{FO}^2} %
+
+\newcommand{\str}[1]{\mathfrak{#1}} %
+\def\mystr#1{\expandafter\def\csname str#1\endcsname{\str{#1}}} 
+\def\mystrall#1{\ifx#1\mystrall\else\mystr#1\expandafter\mystrall\fi}
+\mystrall ABCDEFGHIJKLMNOPQRSTUVWXYZ\mystrall
+
+\newcommand{\dom}[1]{\mathrm{#1}} %
+\def\mydom#1{\expandafter\def\csname dom#1\endcsname{\dom{#1}}} 
+\def\mydomall#1{\ifx#1\mydomall\else\mydom#1\expandafter\mydomall\fi}
+\mydomall ABCDEFGHIJKLMNOPQRSTUVWXYZ\mydomall
+
+\def\myrm#1{\expandafter\def\csname rm#1\endcsname{\mathrm{#1}}}
+\def\myrmall#1{\ifx#1\myrmall\else\myrm#1\expandafter\myrmall\fi}
+\myrmall ABCDEFGHIJKLMNOPQRSTUVWXYZ\myrmall
+
+\newcommand{\pred}[1]{\mathrm{#1}} %
+\def\mypred#1{\expandafter\def\csname p#1\endcsname{\pred{#1}}}
+\def\mypredall#1{\ifx#1\mypredall\else\mypred#1\expandafter\mypredall\fi}
+\mypredall ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghjklmnopqrstuvwxyz \mypredall
+
+\newcommand{\el}[1]{\mathit{#1}} %
+\def\myel#1{\expandafter\def\csname el#1\endcsname{\el{#1}}}
+\def\myelall#1{\ifx#1\myelall\else\myel#1\expandafter\myelall\fi}
+\myelall abcdefghijkmnopqrstuvwxyz\myelall
+
+\newcommand{\aut}[1]{\mathdutchcal{#1}} %
+\def\myaut#1{\expandafter\def\csname aut#1\endcsname{\aut{#1}}} 
+\def\myautall#1{\ifx#1\myautall\else\myaut#1\expandafter\myautall\fi}
+\myautall ABCDEFGHIJKLMNOPQRSTUVWXYZ\myautall
+
+\newcommand{\homo}[1]{\mathfrak{#1}} %
+\newcommand{\homof}{\homo{f}} %
+\newcommand{\homog}{\homo{g}} %
+\newcommand{\homoh}{\homo{h}} %
+\newcommand{\injto}{\hookrightarrow} %
+\newcommand{\sinjto}{%
+  \hookrightarrow\mathrel{\mspace{-15mu}}\rightarrow
+}
+
+\newcommand{\desc}{\mathrel{\downarrow^{+}}} %
+\newcommand{\cell}[2]{#1{\cdot}#2} %
+\newcommand{\sigenc}{\sigma_{\mathrm{enc}}} %
+\newcommand{\sigaux}{\sigma_{\mathrm{aux}}} %
+\newcommand{\phitree}{\varphi_{\mathrm{tree}}} %
+\newcommand{\fNext}{\mathrm{Next}} %
+\newcommand{\fDown}{\mathrm{Down}} %

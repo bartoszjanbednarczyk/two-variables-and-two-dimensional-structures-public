@@ -1,0 +1,228 @@
+\section{Scott Normal Form: Proof of Fact~\ref{fact:scott}}\label{app:scott}
+
+\noindent We closely follow the book of
+Pratt-Hartmann~\cite[Lems.~3.1--3.6, pp.~69--74]{PrattHartmann23}, correcting
+minor errors on the way, and claim no novelty here.
+The book does not speak of orders, so we check that they survive every step.
+We also treat one-element models separately and prove
+Claim~\ref{claim:surrogates}, which the book leaves as~an~exercise.
+
+% lax begin Lax238815Proofs.Scott
+\begin{proof}[Proof of Fact~\ref{fact:scott}]
+Let $\varphi$ be an $\FOt[\rmO]$-sentence.
+The procedure first guesses a one-element ordered structure over the signature
+of~$\varphi$, \ie one truth value for every auxiliary predicate.
+If it satisfies~$\varphi$, the output is~$\forall\varx\forall\vary\, \top$.
+Otherwise, four steps follow, each in polynomial time; only the first of them is
+nondeterministic.
+% lax begin Lax238815.FaithfulSteps
+We call a step \emph{faithful} if, for every finite set~$\domA$ with at least
+two elements, its input has an ordered model with domain~$\domA$ if and only if
+some run of the step outputs a sentence with such a model.
+% lax end
+We show that all four steps are faithful, and that the last one outputs
+sentences in Scott normal form without one-element models.
+Hence $\varphi$ has a finite ordered model if and only if some run outputs a
+sentence that~does.
+No step reinterprets a distinguished symbol, so all structures
+stay~ordered.
+
+\emph{Step~1: equal constants.}
+% lax begin Lax238815.EqualConstants
+We guess which constants of~$\varphi$ denote the same element, \ie an
+equivalence relation on them, and replace every constant by a fixed
+representative of its class~\cite[p.~72]{PrattHartmann23}.
+As every structure matches exactly one guess, this is faithful even if we
+require that distinct constants of the output denote distinct elements.
+% lax end
+% lax begin Lax238815.ArityReduction
+We require this from now on, and identify constants with the elements
+they~denote.
+
+\emph{Step~2: arities.}
+Let $\varphi$ be the current sentence, $\rmC$ the set of its constants, and
+$\Gamma$ the set of its atoms whose predicate has arity at
+least~$3$~\cite[Lem.~3.4]{PrattHartmann23} or~$0$ (the book tries all truth
+values for the latter~\cite[p.~75]{PrattHartmann23}).
+A \emph{substitution} is a map
+$\rho \colon \set{\varx, \vary} \to \rmC \cup \set{\varx, \vary}$; it acts
+letter by letter on words over~$\rmC \cup \set{\varx, \vary}$, leaving
+constants alone, and thus on~atoms.
+Let
+$\Gamma^{+} \deff
+\set{\rho(\gamma) \mid \gamma \in \Gamma, \rho \text{ a substitution}}$.
+This set is closed under substitutions, and
+$|\Gamma^{+}| \leqslant |\varphi| \cdot (|\rmC|{+}2)^2$.
+For every~$\gamma \in \Gamma^{+}$ we take a fresh binary
+predicate~$\pP_{\gamma}$, where $\pP_{\gamma}(\varx, \vary)$ is to
+say~\enquote{$\gamma$~holds}.
+Let $\hat{\varphi}$ be~$\varphi$ with every~$\gamma \in \Gamma$ replaced
+by~$\pP_{\gamma}(\varx, \vary)$.
+The output is the conjunction of $\forall\varx\forall\vary\, \hat{\varphi}$ and
+of the~sentences
+\[
+  \forall\varx\forall\vary\, \big( \pP_{\rho(\gamma)}(\varx, \vary) \iff
+  \pP_{\gamma}(\rho(\varx), \rho(\vary)) \big)
+  \tag{$\heartsuit$}
+\]
+for all~$\gamma \in \Gamma^{+}$ and all substitutions~$\rho$.
+% lax end
+We leave atoms with a constant and a predicate of arity~$1$ or~$2$ to Step~3.
+The book treats them like those in~$\Gamma$~\cite[p.~72]{PrattHartmann23}, which
+is a slip: nothing ties their fresh predicates to the old ones, so the
+unsatisfiable~$\pR(\pc, \pc) \land \forall\varx\, \neg\pR(\varx, \varx)$ would
+become~satisfiable.
+
+% lax begin Lax238815.ArityIntended
+Every ordered model of~$\varphi$ becomes one of the output once we interpret
+the predicates~$\pP_{\gamma}$ as intended.
+Conversely, let $\strB$ be an ordered model of the~output.
+For a word~$w$ over~$\rmC \cup \set{\varx, \vary}$ and a
+pair~$\bar{\elb} \in \domB^2$, let $w[\bar{\elb}]$ be the tuple obtained
+from~$w$ by replacing~$\varx$ by the first element of~$\bar{\elb}$
+and~$\vary$ by the second~one.
+% lax begin Lax238815Proofs.ArityIntended
+If a variable does not occur in~$\gamma$, then the truth
+of~$\pP_{\gamma}[\bar{\elb}]$ does not depend on the corresponding element
+of~$\bar{\elb}$: apply~$(\heartsuit)$ to the substitution that maps both
+variables to the other~one.
+% lax end
+% lax end
+The next claim is the key observation (the book omits the condition
+on~$\Gamma^{+}$, without which the predicates need not~exist).
+
+% lax begin Lax238815.Surrogates
+\begin{claim}\label{claim:surrogates}
+  Let $\pR(w), \pR(w') \in \Gamma^{+}$ and
+  $\bar{\elb}, \bar{\elb}' \in \domB^2$ satisfy
+  $w[\bar{\elb}] = w'[\bar{\elb}']$.
+  Then $\strB \models \pP_{\pR(w)}[\bar{\elb}]$ if and only
+  if~$\strB \models \pP_{\pR(w')}[\bar{\elb}']$.
+\end{claim}
+% lax end
+
+% lax begin Lax238815Proofs.Surrogates
+\begin{claimproof}
+  The tuple~$w[\bar{\elb}]$ contains at most two elements outside~$\rmC$.
+  Replacing one of them by~$\varx$ and the other by~$\vary$ turns it into a
+  word~$\hat{w}$ over~$\rmC \cup \set{\varx, \vary}$ with
+  $\hat{w}[\bar{\ele}] = w[\bar{\elb}]$ for some~$\bar{\ele} \in \domB^2$.
+  We fix one such choice of~$\hat{w}$ and~$\bar{\ele}$ for every tuple.
+  Let $\rho$ map every variable~$z$ of~$w$ to the letter that stands
+  in~$\hat{w}$ at the positions of~$z$ in~$w$ (it is well defined, since
+  $w[\bar{\elb}]$ has the same element at all these positions), and a variable
+  that does not occur in~$w$ to~itself.
+  Then $\rho(w) = \hat{w}$, and, for every variable~$z$ of~$w$, $\rho(z)$
+  denotes under~$\bar{\ele}$ the same element as $z$ under~$\bar{\elb}$.
+  By~$(\heartsuit)$ and the remark above,
+  $\strB \models \pP_{\pR(\hat{w})}[\bar{\ele}]$ if and only
+  if~$\strB \models \pP_{\pR(w)}[\bar{\elb}]$.
+  As $\hat{w}$ and~$\bar{\ele}$ depend only on the tuple~$w[\bar{\elb}]$, the
+  same holds for~$w'$ and~$\bar{\elb}'$.
+\end{claimproof}
+% lax end
+
+% lax begin Lax238815.ArityFaithful
+% lax begin Lax238815Proofs.ArityFaithful
+\noindent We turn $\strB$ into a structure~$\strA$ by interpreting every
+predicate~$\pR$ of~$\varphi$ of arity~$0$ or at least~$3$ as the set of all
+tuples~$w[\bar{\elb}]$ with $\pR(w) \in \Gamma^{+}$ and
+$\strB \models \pP_{\pR(w)}[\bar{\elb}]$.
+By Claim~\ref{claim:surrogates}, $\strA \models \gamma[\bar{\elb}]$ if and only
+if $\strB \models \pP_{\gamma}[\bar{\elb}]$, for all~$\gamma \in \Gamma^{+}$
+and~$\bar{\elb} \in \domB^2$.
+By induction on subformul{\ae}, $\strA \models \varphi$
+follows~from~$\strB \models \forall\varx\forall\vary\, \hat{\varphi}$.
+% lax end
+% lax end
+
+\emph{Step~3: constants.}
+% lax begin Lax238815.ConstantElimination
+% lax begin Lax238815Proofs.ConstantElimination
+Now every predicate has arity~$1$ or~$2$, so an atom with a constant lacks at
+least one of the variables~\cite[Lem.~3.6]{PrattHartmann23}.
+For every constant~$\pc$ we take a fresh unary predicate~$\pP_{\pc}$, which is
+to hold for~$\pc$~only.
+As long as some atom~$\gamma$ contains a constant~$\pc$, we replace~$\gamma$ by
+$\exists u\, (\pP_{\pc}(u) \land \gamma')$, where~$u \in \set{\varx, \vary}$
+does not occur in~$\gamma$, and $\gamma'$ is~$\gamma$ with $\pc$ replaced
+by~$u$.
+Finally, we add the conjuncts $\exists\varx\, \pP_{\pc}(\varx)$ and
+$\forall\varx\forall\vary\, (\pP_{\pc}(\varx) \land \pP_{\pc}(\vary) \to \varx =
+\vary)$ for all constants~$\pc$, and
+$\forall\varx\, \neg(\pP_{\pc}(\varx) \land \pP_{\pd}(\varx))$ for all distinct
+$\pc$ and~$\pd$.
+In every model of these conjuncts, we can read off the constants from the
+predicates~$\pP_{\pc}$, so the step is~faithful.
+% lax end
+% lax end
+
+\emph{Step~4: quantifiers.}
+% lax begin Lax238815.QuantifierElimination
+We are left with a sentence~$\varphi$ without constants whose predicates have
+arity~$1$ or~$2$~\cite[Lems.~3.1 and~3.3]{PrattHartmann23}.
+Read~$\forall$ as~$\neg\exists\neg$.
+As long as $\varphi$ contains a quantifier, we choose a subformula
+$\theta = \exists v\, \eta$ with $\eta$ quantifier-free, let $u$ be the variable
+other than~$v$, replace~$\theta$ by~$\pP_{\theta}(u)$ for a fresh unary
+predicate~$\pP_{\theta}$, and set
+aside~$\forall u\, (\pP_{\theta}(u) \iff \theta)$,~\ie
+\[
+  \forall u \forall v\, \big( \eta \to \pP_{\theta}(u) \big) \land
+  \forall u \exists v\, \big( \pP_{\theta}(u) \to \eta \big).
+\]
+This turns~$\varphi$ into a quantifier-free formula~$\varphi_0$.
+% lax begin Lax238815Proofs.QuantifierElimination
+Every structure expands in exactly one way to a model of the sentences set
+aside, and there~$\varphi_0$ is equivalent to~$\varphi$, whatever the values
+of~$\varx$ and~$\vary$.
+So the conjunction of~$\forall\varx\forall\vary\, \varphi_0$ and of the
+sentences set aside is a faithful output.
+% lax end
+% lax end
+% lax begin Lax238815.Regrouping
+% lax begin Lax238815Proofs.Regrouping
+After renaming and regrouping, it reads
+$\forall\varx\forall\vary\, \chi \land \bigwedge_{i < m} \forall\varx
+\exists\vary\, \eta_i$ with $\chi$ and~$\eta_i$~quantifier-free.
+Over domains with at least two elements,
+$\forall\varx\exists\vary\, \eta_i$ is equivalent
+to~$\forall\varx\exists\vary\, (\varx \neq \vary \land \chi_i)$
+for~$\chi_i \deff \eta_i(\varx, \varx) \lor \eta_i(\varx, \vary)$.
+Replacing the former by the latter and adding one such conjunct
+with~$\chi_m \deff \top$, which rules out one-element models, yields Scott
+normal~form.
+% lax end
+% lax end
+\end{proof}
+% lax end
+
+\noindent Without Step~4, the same procedure works for the two-variable
+fragment~$\Logic{C}^2$ with counting quantifiers, as we need in
+Section~\ref{sec:orderinv}.
+
+% lax begin Lax238815.CountingSignatures
+\begin{corollary}\label{cor:counting-signatures}
+  There is a nondeterministic polynomial-time procedure that, given a
+  $\Logic{C}^2[\rmO]$-sentence~$\varphi$, outputs a
+  $\Logic{C}^2[\rmO]$-sentence~$\psi$ without constants whose predicates have
+  arity~$1$ or~$2$, such that $\varphi$ has a finite ordered model if and only
+  if some run outputs a~$\psi$ that~does.
+  Hence finite satisfiability of~$\Logic{C}^2[\set{\lesseq, \pS}]$ is
+  decidable over arbitrary relational signatures with~constants.
+\end{corollary}
+% lax end
+% lax begin Lax238815Proofs.CountingSignatures
+\begin{proof}
+We run only Steps~1--3.
+Step~1 does not depend on the quantifiers.
+Steps~2 and~3 only replace atoms, and the structures that we construct there
+preserve the domain and the truth value of every atom under every assignment.
+Thus the induction on subformul{\ae} also goes through counting~quantifiers.
+None of the three steps needs a second element in the domain, so one-element
+models require no separate treatment.
+For the second part, we go through all the runs and test each output, which is
+possible by a theorem of Charatonik and
+Witkowski~\cite[Thm.~6.20]{CharatonikW16}.
+\end{proof}
+% lax end

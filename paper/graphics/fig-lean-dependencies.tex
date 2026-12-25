@@ -1,0 +1,75 @@
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=10mm, y=7.5mm]
+  \node[fo2 result] (c43) at (1.25,4) {Cor.~\ref{cor:counting}};
+  \node[fo2 main]   (t41) at (3.3,4)  {Thm.~\ref{thm:orderinv}};
+  \node[fo2 result] (a2)  at (0.67,3)
+    {Cor.~\ref{cor:counting-signatures}};
+  \node[fo2 result] (o42) at (2.38,3) {Obs.~\ref{obs:adjacent-swap}};
+  \node[fo2 main]   (t31) at (5.7,4)
+    {Thm.~\ref{thm:one-order-one-succ}};
+  \node[fo2 result] (l32) at (4.5,3)  {Lem.~\ref{lem:exp-model}};
+  \node[fo2 result, anchor=north] (l33) at (4.5,2.3)
+    {Lem.~\ref{lem:confine}\\ Lem.~\ref{lem:shrink}};
+  \node[fo2 result] (f21) at (6.63,3) {Fact~\ref{fact:scott}};
+  \node[fo2 main]   (t61) at (7.52,4)
+    {Thm.~\ref{thm:expspace-membership}};
+  \node[fo2 result] (l67) at (8.43,3)
+    {Lem.~\ref{lem:sat-implies-lines}};
+  \node[fo2 result] (l68) at (9.86,3)
+    {Lem.~\ref{lem:lines-imply-sat}};
+  \node[fo2 result, anchor=north] (l63) at (8.43,2.3)
+    {Lem.~\ref{lem:small-lines}};
+  \node[fo2 result, anchor=north] (l66) at (9.86,2.3)
+    {Lem.~\ref{lem:model-gluing}};
+  \node[fo2 result] (l65) at (9.86,1) {Lem.~\ref{lem:model-line}};
+  \node[fo2 main]   (t51) at (12.33,4)
+    {Thm.~\ref{thm:expspace-hardness}};
+  \node[fo2 result] (l53) at (11.41,3) {Lem.~\ref{lem:runs}};
+  \node[fo2 result] (l54) at (13.24,3) {Lem.~\ref{lem:desc-orders}};
+  \node[fo2 result, anchor=north] (lb) at (11.41,2.3)
+    {Lem.~\ref{lem:runs-tree}\\ Lem.~\ref{lem:pullback}\\
+     Lem.~\ref{lem:tree}};
+  \node[fo2 assumed, anchor=north] (kc) at (0.84,0.3)
+    {Decidability\\ of $\Logic{C}^2$ with\\ $\lesseq$ and $\pS$};
+  \node[fo2 known, anchor=north]   (ki) at (3.17,0.3)
+    {$\coNExpTime$-\\ hardness of\\ order-invariance};
+  \node[fo2 known, anchor=north]   (kf) at (5.7,0.3)
+    {$\NExpTime$-\\ hardness of\\ unary $\FOt$};
+  \node[fo2 known, anchor=north]   (ks) at (7.65,0.3)
+    {Savitch's\\ theorem};
+  \node[fo2 known, anchor=north]   (ka) at (12.19,0.3)
+    {$\AExpTime = \ExpSpace$};
+  \foreach \a/\b in {t41/o42, t31/l32, l32/l33, t31/f21, t61/f21, t61/l67,
+      l67/l63, l67/l66, l66/l65, t51/l53, t51/l54, l53/lb}
+    \draw[fo2 uses] (\a) -- (\b);
+  \draw[fo2 uses] (t41) -- (t31);
+  \draw[fo2 uses] (t61.east) to[out=0, in=90] (l68.north);
+  \draw[fo2 uses] ([xshift=-4mm]c43.south) -- (a2.north);
+  \draw[fo2 uses] ([xshift=5mm]c43.south)
+    -- ([xshift=-2.5mm]o42.north);
+  \draw[fo2 uses] ([xshift=2.5mm]c43.south)
+    -- ([xshift=2.5mm]c43.south |- kc.north);
+  \draw[fo2 uses] (a2)  -- (a2 |- kc.north);
+  \draw[fo2 uses] (t41) -- (t41 |- ki.north);
+  \draw[fo2 uses] (t31) -- (t31 |- kf.north);
+  \draw[fo2 uses] (t61) -- (t61 |- ks.north);
+  \draw[fo2 uses] (t51) -- (t51 |- ka.north);
+\end{tikzpicture}
+\caption{What the Lean proofs use. An arrow from one result to another says
+that a Lean proof of the first uses the second (directly, or through
+statements that are not drawn).
+We omit an arrow whenever the use that it shows follows from the uses shown
+by other arrows.
+A~box with several lemmas stands for each of them.
+Corollary~\ref{cor:counting} keeps its arrow to the dashed box, as the
+statement of Corollary~\ref{cor:counting-signatures} that it uses does not
+reach that box.
+All numbered results are drawn, except for Claim~\ref{claim:surrogates} (a
+step of the proof of Fact~\ref{fact:scott}, also used in the proof of
+Corollary~\ref{cor:counting-signatures}).
+Thick boxes are the four main theorems.
+The bottom row holds the five known results: grey if proved in Lean,
+and~dashed~if~assumed.}
+\label{fig:lean-dependencies}
+\end{figure}

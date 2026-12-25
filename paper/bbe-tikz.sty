@@ -1,0 +1,140 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bbe-tikz}[2026/11/29 v0.2.1 BBE house style for TikZ figures]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows, arrows.meta, calc, backgrounds,
+  decorations.pathreplacing}
+
+\newif\ifbbe@screen
+\def\bbe@medium{paper}
+\DeclareOption{paper}{\def\bbe@medium{paper}\bbe@screenfalse}
+\DeclareOption{notes}{\def\bbe@medium{notes}\bbe@screentrue}
+\DeclareOption{slides}{\def\bbe@medium{slides}\bbe@screentrue}
+\ProcessOptions\relax
+
+\ifbbe@screen
+  \definecolor{bbeInk}{RGB}{3,63,99}       %
+  \colorlet{bbeEdge}{bbeInk}
+  \colorlet{bbeLabel}{bbeInk}
+  \definecolor{bbeNote}{RGB}{130,132,135}
+  \definecolor{bbeGhost}{RGB}{173,175,178} %
+  \colorlet{bbeShade}{bbeInk!20}
+  \definecolor{bbeBlue}{RGB}{56,96,178}    %
+  \definecolor{bbeRed}{RGB}{212,64,64}     %
+  \definecolor{bbeGreen}{RGB}{64,150,84}   %
+  \definecolor{bbeViolet}{RGB}{128,80,160} %
+  \definecolor{bbeOrange}{RGB}{224,146,44} %
+  \definecolor{bbeTeal}{RGB}{30,140,150}   %
+  \colorlet{bbeHighlight}{bbeOrange!35}
+  \colorlet{bbeHalo}{bbeTeal!22}
+\else
+  \colorlet{bbeInk}{black!65}      %
+  \colorlet{bbeEdge}{black!55}     %
+  \colorlet{bbeLabel}{black!70}    %
+  \colorlet{bbeNote}{black!60}     %
+  \colorlet{bbeGhost}{black!30}    %
+  \colorlet{bbeShade}{black!25}    %
+  \colorlet{bbeBlue}{blue!55!black}
+  \colorlet{bbeRed}{red!70!black}
+  \colorlet{bbeGreen}{green!45!black}
+  \colorlet{bbeViolet}{violet!80!black}
+  \colorlet{bbeOrange}{orange!60!black}
+  \colorlet{bbeTeal}{teal!75!black}
+  \colorlet{bbeHighlight}{orange!35}
+  \colorlet{bbeHalo}{teal!22}
+\fi
+\colorlet{bbePastelA}{yellow!45}
+\colorlet{bbePastelB}{cyan!22}
+\colorlet{bbePastelC}{pink!45}
+\colorlet{bbePastelD}{green!20}
+\colorlet{bbePastelE}{brown!30}
+
+\def\bbe@set#1#2#3#4#5#6#7{%
+  \def\bbe@dot{#1}\def\bbe@out{#2}\def\bbe@vertex{#3}\def\bbe@edgew{#4}%
+  \def\bbe@rolew{#5}\def\bbe@hl{#6}\def\bbe@mark{#7}}
+\def\bbe@tmp{paper}\ifx\bbe@medium\bbe@tmp
+  \bbe@set{6.5pt}{0.5pt}{4.5mm}{0.6pt}{0.8pt}{4.5pt}{3pt}
+  \tikzset{
+    bbe@tip/.style      = {>=stealth},
+    bbe@roletip/.style  = {>=stealth},
+    bbe@font/.style     = {font=\small},
+    bbe@bigfont/.style  = {font=\normalsize},
+    bbe@vfont/.style    = {font=\small},
+    bbe@loop/.style     = {min distance=4mm},
+    bbe@corners/.style  = {rounded corners=2pt},
+  }
+\fi
+\def\bbe@tmp{notes}\ifx\bbe@medium\bbe@tmp
+  \bbe@set{5pt}{0.7pt}{0.55cm}{0.8pt}{1.0pt}{5pt}{3.5pt}
+  \tikzset{
+    bbe@tip/.style      = {>={Latex[length=2mm]}},
+    bbe@roletip/.style  = {>={Latex[length=2.2mm]}},
+    bbe@font/.style     = {font=\footnotesize},
+    bbe@bigfont/.style  = {font=\small},
+    bbe@vfont/.style    = {font=\footnotesize},
+    bbe@loop/.style     = {min distance=0.45cm},
+    bbe@corners/.style  = {rounded corners=4pt},
+  }
+\fi
+\def\bbe@tmp{slides}\ifx\bbe@medium\bbe@tmp
+  \bbe@set{0.30cm}{0.9pt}{0.90cm}{0.9pt}{1.3pt}{8pt}{0.18cm}
+  \tikzset{
+    bbe@tip/.style      = {>={Latex[length=2.4mm]}},
+    bbe@roletip/.style  = {>={Latex[length=2.6mm]}},
+    bbe@font/.style     = {scale=0.80},
+    bbe@bigfont/.style  = {scale=0.90},
+    bbe@vfont/.style    = {scale=0.80},
+    bbe@loop/.style     = {min distance=0.6cm},
+    bbe@corners/.style  = {rounded corners=6pt},
+  }
+\fi
+
+\tikzset{
+  bbe world/.style     = {circle, draw=#1, fill=white, line width=\bbe@out,
+                          inner sep=0pt, minimum size=\bbe@dot},
+  bbe world/.default   = bbeInk,
+  bbe marked/.style    = {bbe world=#1, fill=bbeShade},
+  bbe marked/.default  = bbeInk,
+  bbe root/.style      = {bbe world, line width=1.4*\bbe@out, draw=bbeLabel},
+  bbe ghost/.style     = {bbe world=bbeGhost},
+  bbe vertex/.style    = {circle, draw=#1, fill=white, line width=\bbe@out,
+                          inner sep=0pt, minimum size=\bbe@vertex,
+                          text=bbeLabel, bbe@vfont},
+  bbe vertex/.default  = bbeInk,
+  bbe state/.style     = {bbe vertex},
+  bbe accepting/.style = {bbe vertex, double, double distance=1.2*\bbe@out},
+  bbe initial/.style   = {bbe vertex=bbeOrange, fill=bbeOrange!15},
+  bbe edge/.style       = {->, bbe@tip, draw=bbeEdge, line width=\bbe@edgew},
+  bbe link/.style       = {-, draw=bbeEdge, line width=\bbe@edgew},
+  bbe ghost edge/.style = {bbe edge, draw=bbeGhost},
+  bbe role edge/.style  = {->, bbe@roletip, draw=#1, line width=\bbe@rolew},
+  bbe map/.style        = {->, bbe@tip, draw=#1, line width=\bbe@edgew,
+                           dash pattern=on 3pt off 2pt},
+  bbe map/.default      = bbeBlue,
+  bbe loop/.style       = {bbe@loop, looseness=6},
+  bbe highlight/.style  = {draw=#1, line width=\bbe@hl, line cap=round,
+                           line join=round},
+  bbe highlight/.default = bbeHighlight,
+  bbe region/.style     = {bbe@corners, draw=#1!50, fill=#1!8,
+                           line width=\bbe@out},
+  bbe region/.default   = bbeBlue,
+  bbe bush/.style       = {rounded corners=1pt, draw=bbeGhost, fill=bbeGhost!20,
+                           line width=0.8*\bbe@out},
+  bbe brace/.style      = {decorate, decoration={brace, amplitude=3pt,
+                           raise=4pt}, draw=#1, line width=0.5pt},
+  bbe brace/.default    = bbeOrange,
+  bbe panel/.style      = {bbe@corners, draw=black!22, fill=black!4,
+                           line width=0.4pt},
+  bbe label/.style      = {bbe@font, text=bbeLabel},
+  bbe edge label/.style = {bbe@font, inner sep=1.3pt},
+  bbe big label/.style  = {bbe@bigfont},
+  bbe note/.style       = {bbe@font, text=bbeNote, inner sep=1.2pt},
+  bbe legend/.style     = {bbe@font, anchor=west, inner sep=1.5pt},
+  bbe ok/.pic = {\draw[bbeGreen, line width=1.5*\bbe@out, line cap=round,
+                       line join=round]
+                   (-0.6*\bbe@mark, 0) -- (-0.1*\bbe@mark, -0.6*\bbe@mark)
+                   -- (\bbe@mark, 0.8*\bbe@mark);},
+  bbe no/.pic = {\draw[bbeRed, line width=1.5*\bbe@out, line cap=round]
+                   (-0.6*\bbe@mark, -0.6*\bbe@mark) -- (0.6*\bbe@mark, 0.6*\bbe@mark)
+                   (-0.6*\bbe@mark, 0.6*\bbe@mark) -- (0.6*\bbe@mark, -0.6*\bbe@mark);},
+}
+\endinput

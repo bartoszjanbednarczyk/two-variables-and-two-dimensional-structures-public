@@ -1,0 +1,158 @@
+\section{Preliminaries}\label{sec:preliminaries}
+
+\newcommand{\varx}{\mathit{x}}                      %
+\newcommand{\vary}{\mathit{y}}                      %
+\newcommand{\tp}[2]{\mathrm{tp}^{#1}(#2)}           %
+\newcommand{\tpone}[1]{\boldsymbol{\alpha}_{#1}}    %
+\newcommand{\tptwo}[1]{\boldsymbol{\beta}_{#1}}     %
+
+% lax begin Lax238815.Semantics
+% lax begin Lax238815.Numbering
+% lax begin Lax238815.PolynomialTime
+\noindent We assume familiarity with first-order logic~$\FO$, computability and
+complexity~\cite[Secs.~2.1--2.3]{Libkin04}.
+% lax end
+% lax end
+% lax begin Lax238815.Syntax
+The two-variable fragment~$\FOt$ of~$\FO$ uses only the variables~$\varx$
+and~$\vary$, and $|\varphi|$ is the size of~$\varphi$.
+Our signatures are finite and function-free, but may contain constants and
+predicates of any arity.
+Among their symbols we single out a set~$\rmO$ of \emph{distinguished} binary
+ones: each~$\lesseq_i$ denotes a linear order (we keep~$\leqslant$ for numbers)
+with strict part~$\less_i$, and each~$\pS_i$ its successor relation.
+We write $\FOt[\rmO]$ for the $\FOt$-sentences with distinguished symbols
+in~$\rmO$, and $\varphi[{\lesseq}{/}{\lesseq_i}]$ for~$\varphi$ with
+every~$\lesseq$ replaced by~$\lesseq_i$; indices are dropped if only one
+occurs in~$\rmO$.
+% lax end
+
+\subparagraph*{Structures and types.}
+Structures $\strA, \strB$ are written
+in Fraktur and their domains $\domA, \domB$ in Roman; all of them are
+\emph{finite} and non-empty.
+A formula with free variables~$\varx, \vary$ is written~$\varphi(\varx, \vary)$,
+or~$\varphi(t, t')$ with terms in their place, or~$\varphi[\ela, \elb]$ with
+elements assigned to them; a \emph{sentence} has none.
+% lax end
+We write $\strA \restr \domB$ for the substructure of~$\strA$ induced
+by~$\domB \subseteq \domA$.
+% lax begin Lax238815.Types
+An atomic \emph{$1$-type} (resp.\ \emph{$2$-type}) over a signature~$\sigma$ is
+a maximal set of $\sigma$-literals in~$\varx$ (resp.\ in $\varx, \vary$,
+containing $\varx \neq \vary$) satisfiable in an ordered structure (see below),
+identified with its conjunction; those over the \emph{signature} of~$\varphi$,
+\ie $\rmO$ and the symbols of~$\varphi$, are collected in
+$\tpone{\varphi}$ and~$\tptwo{\varphi}$.
+% lax begin Lax238815.TypeCount
+For~$\varphi$ in Scott normal form, their sizes are exponential
+in~$|\varphi|$.
+% lax end
+Every $\ela \in \domA$ \emph{realises} a unique $1$-type~$\tp{\strA}{\ela}$, and
+every two distinct elements $\ela, \elb$ a unique
+$2$-type~$\tp{\strA}{\ela,\elb}$.
+% lax end
+
+\subparagraph*{Ordered structures and the plane.}
+% lax begin Lax238815.OrderedStructures
+A structure is
+\emph{ordered} if it interprets every~${\lesseq_i} \in \rmO$ as a linear order
+and every~${\pS_i} \in \rmO$ as the successor relation of some linear
+order~$\lesseq_i$ on its domain, namely of~$\lesseq_i$ itself whenever
+${\lesseq_i} \in \rmO$; we identify symbols with their interpretations.
+Distinct elements $\ela, \elb$ are~$\lesseq_i$-\emph{close} if
+$\pS_i(\ela,\elb)$ or $\pS_i(\elb,\ela)$, and $\lesseq_i$-\emph{remote}
+otherwise; they are \emph{close} if they are $\lesseq_i$-close for some~$i$ with
+${\pS_i} \in \rmO$, and \emph{remote} otherwise.
+If $\rmO$ contains~$\pS_i$ but not~$\lesseq_i$, we speak of $\pS_i$-closeness.
+An ordered structure with two linear orders is visualised as a set of
+points in the plane, with $\lesseq_1$ ordering them along the $x$-axis and
+$\lesseq_2$ along the $y$-axis.
+Thus $\ela$ is to the \emph{left} (resp.\ \emph{right}) of~$\elb$ if
+$\ela \less_1 \elb$ (resp.\ $\elb \less_1 \ela$) and \emph{below}
+(resp.\ \emph{above}) it if $\ela \less_2 \elb$ (resp.\ $\elb \less_2 \ela$),
+whence \emph{leftmost}, \emph{rightmost}, \emph{topmost} and \emph{bottommost}
+elements.
+Further, $\elb$ sits \emph{directly above}~$\ela$ if $\ela \less_2 \elb$ and no
+element lies strictly between them, and a $2$-type \emph{places $\vary$ to the
+right} (resp.\ \emph{left}) \emph{of~$\varx$} if it contains
+$\varx \lesseq_1 \vary$ (resp.\ $\vary \lesseq_1 \varx$).
+See~Figure~\ref{fig:plane}.
+% lax end
+
+\input{graphics/fig-plane.tex}
+
+\subparagraph*{Decision problems.}
+% lax begin Lax238815.DecisionProblems
+% lax begin Lax238815.SentenceCodes
+The \emph{finite satisfiability problem}
+for~$\FOt[\rmO]$ asks whether a given $\FOt[\rmO]$-sentence~$\varphi$ has a
+finite ordered model.
+The symbols of~$\varphi$ outside~$\rmO$, called \emph{auxiliary}, are
+interpreted arbitrarily.
+% lax end
+% lax end
+We distinguish the case of unary auxiliary symbols (the
+logic~$\Logic{EMSO}^2$ of Zeume and Harwath~\cite[\S1]{ZeumeH16}) from the
+general one (the logic~$\Logic{ESO}^2$); see Table~\ref{tab:results}.
+
+\subparagraph*{Scott normal form.}
+Passing to a normal form lets us reduce the nesting of quantifiers and dispose
+of constants and of predicates of high arity.
+% lax begin Lax238815.ScottNormalForm
+An $\FOt[\rmO]$-sentence is in \emph{Scott normal form} if its signature is
+constant-free and carries only predicates of arity~$1$ or~$2$, and it~reads
+\[
+\forall{\varx}\forall{\vary}\, \chi \land
+\bigwedge_{i \leqslant m} \forall \varx \exists \vary\,
+(\varx \neq \vary \land \chi_i),
+\]
+with quantifier-free \emph{universal conjunct}~$\chi$ and \emph{existential
+conjuncts}~$\chi_i$.
+% lax end
+This shape~suffices:
+
+% lax begin Lax238815.Scott
+\begin{fact}\label{fact:scott}
+  There is a nondeterministic polynomial-time procedure that,
+  given an $\FOt[\rmO]$-sentence~$\varphi$, outputs an
+  $\FOt[\rmO]$-sentence~$\psi$ in Scott normal form and of polynomial size,
+  such that $\varphi$ has a finite ordered model if and only if some run
+  outputs a~$\psi$~that~does.
+\end{fact}
+% lax end
+
+\begin{proof}[Proof sketch]
+We closely follow
+Pratt-Hartmann~\cite[Lems.~3.1--3.6, pp.~69--74]{PrattHartmann23}.
+The conjuncts $\varx \neq \vary$ preserve satisfiability only over domains of at
+least two elements~\cite[p.~71]{PrattHartmann23}, so we first guess a
+one-element structure, and if it satisfies~$\varphi$, we output a trivially
+satisfiable~$\psi$.
+Otherwise, we guess which constants denote the same element, and keep one of
+each class.
+We need nondeterminism only for these two~guesses.
+Next, we replace every atom whose predicate has arity~$0$ or at least~$3$ by a
+fresh binary predicate applied to~$\varx, \vary$, and relate these predicates by
+polynomially many axioms.
+We also replace each remaining constant by a fresh unary predicate that holds
+for exactly one element.
+Finally, working from the inside out, we replace subformul{\ae}
+$\exists v\, \eta$ with~$\eta$ quantifier-free by fresh unary predicates,
+defined by conjuncts of the desired shape.
+No step reinterprets a distinguished symbol, so models stay ordered.
+Consult~\appref{Appendix~\ref{app:scott}}{App.~A} for a~detailed~proof.
+\end{proof}
+
+% lax begin Lax238815.ThreeConditions
+\noindent\looseness=-1
+From now on, all models are ordered.
+Writing $\psi$ as above, $\strA \models \psi$ thus amounts to three conditions:
+(i)~$\strA$ is ordered; (ii)~every $1$-type realised in~$\strA$
+entails~$\chi(\varx,\varx)$ and every realised \mbox{$2$-type} entails~$\chi$;
+and (iii)~every $\ela \in \domA$ admits \emph{witnesses}
+$\elw_1, \ldots, \elw_m \in \domA \setminus \set{\ela}$ with
+$\strA \models \chi_i[\ela, \elw_i]$.
+% lax end
+A~model is thus a family of types in which every element \emph{demands} a
+witness for each~$\chi_i$.

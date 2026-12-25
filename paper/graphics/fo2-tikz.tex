@@ -1,0 +1,51 @@
+
+\usetikzlibrary{shapes.geometric} %
+
+\tikzset{
+  fo2 axis/.style      = {bbe edge},
+  fo2 grid/.style      = {draw=bbeGhost!55, line width=0.3pt},
+  fo2 on grid/.style   = {fill=white, inner sep=0.7pt},
+  fo2 on shade/.style  = {fill=black!4, inner sep=0.7pt},
+  fo2 s1/.style        = {bbe role edge=bbeBlue},
+  fo2 s2/.style        = {bbe role edge=bbeGreen,
+                          dash pattern=on 2pt off 1.2pt},
+  fo2 s2 cut/.style    = {bbe ghost edge, dash pattern=on 2pt off 1.2pt},
+  fo2 r/.style         = {bbe role edge=bbeRed},
+  fo2 r old/.style     = {bbe role edge=bbeRed,
+                          dash pattern=on 2pt off 1.2pt},
+  fo2 dots/.style      = {bbe link, dash pattern=on 0.6pt off 1.5pt},
+  fo2 shaded/.style    = {fill=bbeShade},
+  fo2 min/.style       = {bbe world=bbeViolet, fill=bbeViolet!25},
+  fo2 max/.style       = {bbe world=bbeOrange, fill=bbeOrange!25},
+  fo2 set/.style       = {bbe region=bbeTeal},
+  fo2 below/.style     = {bbe panel, draw=none, rounded corners=0pt},
+  fo2 line/.style      = {bbe link, dash pattern=on 3pt off 1.5pt},
+  fo2 result/.style    = {draw=bbeInk, fill=white, line width=0.5pt,
+                          rounded corners=1.2pt, inner xsep=2pt,
+                          inner ysep=2.2pt, align=center,
+                          font=\footnotesize},
+  fo2 main/.style      = {fo2 result, draw=bbeLabel, line width=0.9pt},
+  fo2 known/.style     = {fo2 result, fill=black!10},
+  fo2 assumed/.style   = {fo2 result, dash pattern=on 2pt off 1.2pt},
+  fo2 uses/.style      = {bbe edge},
+  fo2 lean part/.style = {fill=#1, rounded corners=1.5pt, inner xsep=1.5pt,
+                          inner ysep=1pt, text height=1.55ex,
+                          text depth=0.45ex,
+                          font=\ttfamily\footnotesize\frenchspacing,
+                          text=black, anchor=base west},
+  fo2 lean mark/.style = {circle, draw=bbeOrange, text=bbeOrange,
+                          font=\sffamily\bfseries\fontsize{5}{5}\selectfont,
+                          inner sep=0.4pt, minimum size=7pt,
+                          line width=0.4pt},
+  fo2 lean gloss/.style= {font=\footnotesize, text=black, inner sep=0pt,
+                          text height=1.5ex, text depth=0.45ex,
+                          anchor=west},
+}
+
+\newcommand{\leanpaper}[1]{\textcolor{bbeGreen}{#1}}  %
+\newcommand{\leanextra}[1]{\textcolor{bbeOrange}{#1}} %
+\newcommand{\leankw}[1]{\textcolor{bbeBlue}{#1}}      %
+\newcommand{\leantable}{\renewcommand{\arraystretch}{1.2}%
+  \setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}}
+\newcommand{\leanhead}{\rowcolor{black!9}}
+\newcommand{\leanstripe}{\rowcolor{black!6}}

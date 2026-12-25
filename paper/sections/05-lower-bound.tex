@@ -1,0 +1,219 @@
+
+\section{Configuration Trees:
+An \texorpdfstring{$\ExpSpace$}{ExpSpace} Lower Bound}
+\label{sec:lower-bound}
+
+\noindent The exact complexity of finite satisfiability
+for~$\FOt[\set{\lesseq_1, \lesseq_2}]$ was open.
+Without auxiliary binary symbols, Schwentick and Zeume placed it
+in~$\ExpSpace$~\cite[Thm.~3.1]{SchwentickZ12} and proved hardness for a
+linear order and a total preorder~\cite[Thm.~4.1]{SchwentickZ12}.
+For two linear orders, only $\NExpTime$-hardness from plain $\FOt$ was known,
+although the problem has been quoted as
+$\ExpSpace$-complete~\cite[p.~74]{CharatonikW13}\cite[p.~318]{SzwastT13}.
+The following theorem closes this~gap.
+Unlike in the setting of data words~\cite[\S5]{SchwentickZ12}, unary predicates
+may hold simultaneously~here.
+
+% lax begin Lax238815.ExpspaceHardness
+\begin{theorem}\label{thm:expspace-hardness}
+  The finite satisfiability problem for $\FOt[\set{\lesseq_1, \lesseq_2}]$ is
+  $\ExpSpace$-hard, already over signatures without auxiliary non-unary
+  predicates or constant~symbols.
+\end{theorem}
+% lax end
+
+\subparagraph*{The reduction.}
+It suffices to encode accepting runs of alternating Turing machines working in
+exponential time~\cite[Cor.~3.6]{ChandraKS81}.
+We lay them out in \emph{configuration trees}, which carry a descendant
+relation~$\desc$.
+To axiomatise the runs, we use a construction of
+Kiero\'{n}ski~\cite[Thm.~5]{Kieronski06} as a black box~(Lemma~\ref{lem:runs}),
+after fixing a minor gap (see~\appref{Appendix~\ref{app:runs}}{App.~B}).
+Benaim~\mbox{\etal}\ already used it to show $\ExpSpace$-hardness over finite
+trees~\cite[Thm.~3.8]{BenaimBCKLMW16}.
+We rely on two facts, both proved in Lemma~\ref{lem:desc-orders}.
+First, $\desc$ is definable by two linear orders, namely the pre-order and the
+post-order traversals of the tree~\cite{Dietz82}.
+Second, the relation defined in this way is transitive for any two linear
+orders, even if they do not come from a tree, and the encoding needs nothing
+else~(Lemma~\ref{lem:runs}(iii)).
+
+\subparagraph*{Configuration trees.}
+% lax begin Lax238815.ConfigurationTree
+Fix~$\rmN$.
+The $\rmN$-configuration tree (Figure~\ref{fig:configuration-tree}) arises
+from the full binary tree of height~$2^{\rmN}{-}1$ by replacing each node~$w$
+with a \emph{configuration} of $2^{\rmN}$~\emph{cells}~$ww'$, where
+$w' \in \set{0,1}^{\rmN}$.
+The cell~$ww'$, also written~$\cell{w}{w'}$, has \emph{depth}~$|w|$ and
+\emph{position}~$p$, the number written~$w'$ in binary; it is the \emph{first}
+cell of its configuration if~$p = 0$, the \emph{last} one if~$p = 2^{\rmN}{-}1$,
+and, if~$p > 0$, the \emph{next} cell after the one of position~$p{-}1$.
+The configurations $w0$ and~$w1$ are the left and the right \emph{child}
+of~$w$, and the \emph{root} configuration is the one with~$w$~empty.
+
+\input{graphics/fig-configuration-tree.tex}
+
+\begin{definition}\label{def:configuration-tree}
+  Let $\sigenc \deff \set{\pD_0, \ldots, \pD_{\rmN{-}1}, \pC_0, \ldots,
+  \pC_{\rmN{-}1}, \pL, \desc}$, with~$\desc$ binary and the rest
+  unary.
+  The \emph{$\rmN$-configuration tree} is the $\sigenc$-structure~$\strA$
+  with domain~$\domA$ of all $ww' \in \set{0,1}^*$ with $|w| < 2^{\rmN}$
+  and~$|w'| = \rmN$, where, numbering bits from~$0$, most significant~first:
+  \begin{itemize}
+    \item $ww' \in \pD_i^{\strA}$ if and only if the $i$-th bit of the depth
+          of~$ww'$ is~$1$;
+    \item $ww' \in \pC_i^{\strA}$ if and only if the $i$-th bit of the
+          position of~$ww'$ is~$1$;
+    \item $ww' \in \pL^{\strA}$ if and only if $w$ ends with~$0$;
+    \item $vv' \desc ww'$ holds if and only if $v$ is a proper prefix of~$w$,
+          or $v = w$ and~$v' \lesslex w'$.
+  \end{itemize}
+\end{definition}
+% lax end
+
+\subparagraph*{Defining configuration trees.}
+% lax begin Lax238815.TreeFormula
+Comparisons of the
+depths~$\pD(\varx)$ and positions~$\pC(\varx)$ encoded at~$\varx$, such as
+$\pD(\varx) = \ell$ or~$\pC(\vary) = \pC(\varx){+}1$, are expressible by
+quantifier-free formul{\ae} of size polynomial in~$\rmN$; \eg
+$\pD(\varx) = \ell$ is the conjunction of~$\pD_i(\varx)$ for the bits~$1$
+of~$\ell$ and~$\neg\pD_i(\varx)$ for its~bits~$0$.
+Adapting Kiero\'{n}ski's axioms~\cite[$\Phi_1$--$\Phi_3$, p.~1672]{Kieronski06},
+we let $\phitree$ be the conjunction~of
+\begin{align*}
+  & \exists\varx\, \big( \pD(\varx) = 0 \land \pC(\varx) = 0 \land
+    \neg\pL(\varx) \big), \\
+  & \forall\varx\, \big( \pC(\varx) \neq 2^{\rmN}{-}1 \to \exists\vary\,
+    ( \varx \desc \vary \land \pD(\vary) = \pD(\varx) \land
+    \pC(\vary) = \pC(\varx){+}1 \land (\pL(\varx) \iff \pL(\vary)) ) \big), \\
+  & \forall\varx\, \big( (\pC(\varx) = 2^{\rmN}{-}1 \land
+    \pD(\varx) \neq 2^{\rmN}{-}1) \\
+  & \qquad\qquad \to \textstyle\bigwedge_{b \in \set{0,1}}
+    \exists\vary\, ( \varx \desc \vary \land \pD(\vary) = \pD(\varx){+}1 \land
+    \pC(\vary) = 0 \land \mu_b(\vary) ) \big),
+\end{align*}
+where $\mu_0 \deff \pL$ and~$\mu_1 \deff \neg\pL$.
+% lax end
+The conjuncts say that the first cell of the root configuration exists, that
+every cell but the last of its configuration has a next cell, and that below
+the last cell of every configuration of depth less than~$2^{\rmN}{-}1$ lie the
+first cells of a left and of a right~child.
+Clearly, $\strA \models \phitree$.
+Models of~$\phitree$ need not be configuration trees, as witnesses may
+coincide, but those interpreting~$\desc$ transitively contain a homomorphic
+image of~$\strA$.
+% lax begin Lax238815.Runs
+This suffices to encode runs in \emph{expansions} of~$\strA$, \ie in~$\strA$
+with further unary predicates.
+
+\begin{lemma}[after Kiero\'{n}ski]\label{lem:runs}
+  Let $\autM$ be an alternating Turing machine with a single tape, working in
+  time~$2^{n^k}$ on inputs of length~$n$, for some~$k \geqslant 1$.
+  There are a constant~$r$, a set~$\sigaux$ of unary predicates, and a
+  polynomial-time procedure computing, from an input~$u$ of length~$n$, an
+  $\FOt$-sentence~$\varphi_{\autM,u}$ over~$\sigenc \cup \sigaux$ such that,
+  for~$\rmN \deff n^k{+}r$, these are equivalent:
+  (i)~$\autM$ accepts~$u$;
+  (ii)~some expansion of~$\strA$ by~$\sigaux$
+  satisfies~$\phitree \land \varphi_{\autM,u}$;
+  (iii)~$\phitree \land \varphi_{\autM,u}$ has a finite model in
+  which~$\desc$ is~transitive.
+\end{lemma}
+% lax end
+
+\begin{proof}
+In~\appref{Appendix~\ref{app:runs}}{App.~B}, we follow
+Kiero\'{n}ski~\cite[Thm.~5]{Kieronski06} to construct a
+sentence~$\varphi_{\autM,u}$ whose negation normal form contains
+neither~$\exists$ nor equality, and~$\desc$ only in literals~$\neg(t \desc t')$
+with~$t, t' \in \set{\varx, \vary}$, and to prove that (i) and~(ii) are
+equivalent.
+As $\strA$ is finite and~$\desc^{\strA}$ is transitive, (ii)~implies~(iii).
+
+Conversely, let $\strB$ be a finite model of $\phitree \land \varphi_{\autM,u}$
+in which~$\desc$ is transitive.
+We define a map $\homoh \colon \domA \to \domB$ by increasing depth and, within
+a configuration, by increasing position, maintaining that every cell agrees
+with its image on the unary predicates of~$\sigenc$.
+Let $\homoh(0^{\rmN})$ be a witness of the first conjunct of~$\phitree$.
+The image of the next cell after~$\ela$ is a witness of the second conjunct
+for~$\homoh(\ela)$, and the images of~$\cell{w0}{0^{\rmN}}$
+and~$\cell{w1}{0^{\rmN}}$ are witnesses of the third one
+for~$\homoh(\cell{w}{1^{\rmN}})$.
+As $\desc^{\strA}$ is the transitive closure of the pairs of cells treated
+here, and $\desc^{\strB}$ is transitive, $\homoh$ preserves~$\desc$.
+
+Now expand~$\strA$ by interpreting every~$\pP \in \sigaux$
+as~$\homoh^{-1}(\pP^{\strB})$.
+Then $\homoh$ preserves and reflects all unary predicates, and every literal
+$\neg(t \desc t')$ true of the images of two cells is true of the cells.
+Hence $\varphi_{\autM,u}$, which has neither~$\exists$ nor equality, holds in
+the expansion, as it holds in~$\strB$, and (ii)~follows
+from~$\strA \models \phitree$.
+\end{proof}
+
+\subparagraph*{Descendants by two linear orders.}
+It remains to define~$\desc$ by two linear orders.
+For this we use the quantifier-free
+formula~$\varx \less_1 \vary \land \vary \less_2 \varx$.
+
+% lax begin Lax238815.DescOrders
+\begin{lemma}\label{lem:desc-orders}
+  In every structure with linear orders~$\lesseq_1$ and~$\lesseq_2$, the
+  formula $\varx \less_1 \vary \land \vary \less_2 \varx$ defines a transitive
+  relation.
+  Moreover, the domain of the $\rmN$-configuration tree~$\strA$ admits linear
+  orders~$\lesseq_1$ and~$\lesseq_2$ such that $\ela \desc \elb$ holds
+  in~$\strA$ if and only if $\ela \less_1 \elb$ and~$\elb \less_2 \ela$.
+\end{lemma}
+% lax end
+
+% lax begin Lax238815Proofs.DescOrders
+\begin{proof}
+  The formula defines the intersection of~$\less_1$ with the converse
+  of~$\less_2$, which is transitive.
+  For the second part, observe that~$\desc^{\strA}$ is the proper-ancestor
+  relation of the rooted tree on~$\domA$ in which the root is~$0^{\rmN}$, the
+  only child of a cell other than the last of its configuration is its next
+  cell, and the children of the last cell~$\cell{w}{1^{\rmN}}$, for
+  $|w| < 2^{\rmN}{-}1$, are $\cell{w0}{0^{\rmN}}$ and~$\cell{w1}{0^{\rmN}}$.
+  Let $\lesseq_1$ and~$\lesseq_2$ be the pre-order and the post-order traversals
+  of this tree, both visiting $\cell{w0}{0^{\rmN}}$
+  before~$\cell{w1}{0^{\rmN}}$.
+  A proper ancestor of a cell precedes it in pre-order and follows it in
+  post-order.
+  Incomparable cells lie in the subtrees of distinct children of their lowest
+  common ancestor, which both traversals visit one after the other, so
+  $\lesseq_1$ and~$\lesseq_2$ order them alike.
+  Hence $\ela \less_1 \elb$ and~$\elb \less_2 \ela$ hold if and only if~$\ela$
+  is a proper ancestor of~$\elb$, \ie if and only if~$\ela \desc \elb$ holds.
+\end{proof}
+% lax end
+
+% lax begin Lax238815Proofs.ExpspaceHardness
+\begin{proof}[Proof of Theorem~\ref{thm:expspace-hardness}]
+% lax begin Lax238815.AlternatingTime
+  As $\AExpTime = \ExpSpace$~\cite[Cor.~3.6]{ChandraKS81}, some alternating
+  Turing machine~$\autM$ with a single tape, working in time~$2^{n^k}$, has an
+  $\ExpSpace$-hard acceptance problem.
+% lax end
+  Given an input~$u$, let $\psi_u$ arise from
+  $\phitree \land \varphi_{\autM,u}$ (Lemma~\ref{lem:runs}) by replacing every
+  atom $t \desc t'$, with $t, t' \in \set{\varx, \vary}$,
+  by~$t \less_1 t' \land t' \less_2 t$.
+  Then $\psi_u$ is an $\FOt[\set{\lesseq_1, \lesseq_2}]$-sentence whose other
+  symbols are unary, and it is computable in polynomial time.
+  If $\autM$ accepts~$u$, equipping the expansion of~$\strA$ from
+  Lemma~\ref{lem:runs}(ii) with the orders of Lemma~\ref{lem:desc-orders}
+  yields a finite ordered model of~$\psi_u$.
+  Conversely, interpreting~$\desc$ by
+  $\varx \less_1 \vary \land \vary \less_2 \varx$ in a finite ordered model
+  of~$\psi_u$ yields a model as in Lemma~\ref{lem:runs}(iii), by
+  Lemma~\ref{lem:desc-orders}; hence $\autM$ accepts~$u$.
+\end{proof}
+% lax end
